@@ -1,0 +1,3901 @@
+{
+ "schemaVersion": "1.0",
+ "preparedBy": "Seth Quest",
+ "buildNumber": 67,
+ "isSample": true,
+ "model": "BCR",
+ "customerDisplayName": "Alex",
+ "access": {
+  "depositRequiredUsd": 50000,
+  "depositReceived": true,
+  "depositReceivedDate": "2025-12-02",
+  "purchaseAgreementSigned": true,
+  "purchaseAgreementSignedDate": "2025-12-02",
+  "sources": [
+   "https://www.truckhouse.co/how-to-purchase",
+   "https://www.truckhouse.co/bcr"
+  ],
+  "lockedLine": "Your build page opens when your $50,000 deposit and signed purchasing agreement are received.",
+  "unlockLine": "Build #67 is officially in the production schedule.",
+  "salesContact": {
+   "phone": "775-234-2158",
+   "email": "sales@truckhouse.co",
+   "source": "https://www.truckhouse.co/faq",
+   "live": false
+  }
+ },
+ "privacy": {
+  "showVin": true,
+  "displayName": "Alex",
+  "note": "Sample page. Real customer pages need a private link token or login, the build number only by default, and the VIN hidden by default."
+ },
+ "vin": {
+  "value": "1SAMPLE00TH000067",
+  "isSample": true,
+  "label": "Sample VIN, not a real vehicle"
+ },
+ "baseTruck": {
+  "model": "AEV Prospector XL (RAM 3500)",
+  "cab": "Crew (4-door)",
+  "engine": "Cummins (Diesel)",
+  "trim": null,
+  "isSample": true,
+  "detailsPending": true
+ },
+ "config": {
+  "cab": "crew",
+  "engine": "diesel",
+  "trim": null,
+  "paint": {
+   "name": "Sample stone",
+   "hex": "#aaa69d",
+   "placeholder": true
+  },
+  "toilet": "composting",
+  "cabinetFinish": "tan-light-oak",
+  "options": {
+   "passThrough": true,
+   "digitalMirror": true,
+   "sportHood": false,
+   "aevLeatherCordura": true,
+   "aevPremiumLeather": false,
+   "aevF1Leather": false,
+   "solar600": true,
+   "ac48v": true,
+   "heatedFloors": true,
+   "swivelTv": false,
+   "starlink": true,
+   "winch": true,
+   "brushGuard": false,
+   "ledLights": true,
+   "intercoolerSkid": true,
+   "snorkel": true,
+   "rubRails": true,
+   "storageBox": false,
+   "expeditionRecovery": true
+  }
+ },
+ "price": {
+  "text": "Starting at $510,000 including the truck chassis",
+  "source": "https://www.truckhouse.co/bcr"
+ },
+ "schedule": {
+  "isAssumption": true,
+  "estimateLabel": "Schedule shown is an estimate.",
+  "targetHandoff": "December 2027",
+  "shopStart": "July 2027",
+  "reviewedOn": "2027-09-01",
+  "reviewedBy": "Sample Concierge",
+  "showBuildsAhead": false,
+  "buildsAhead": null,
+  "showHandoffWindow": true,
+  "context": [
+   {
+    "text": "Customer wait: about two years, with 12 trucks in various stages of being built.",
+    "source": "https://renonr.com/2026/08/27/on-nevada-business-truckhouse-the-nations-premiere-overland-truck-builder-is-based-here-in-reno/"
+   },
+   {
+    "text": "Shop build: about 5 to 6 months, in a staggered production stack.",
+    "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+   }
+  ],
+  "internal": {
+   "note": "Internal working assumption only. Never rendered in the client view.",
+   "queueMonths": [
+    1,
+    18
+   ],
+   "shopMonths": [
+    19,
+    24
+   ],
+   "demoMonth": 21
+  }
+ },
+ "lastUpdated": "2027-09-02",
+ "lastPostedBy": "Sample Concierge",
+ "people": {
+  "concierge": {
+   "name": "Sample Concierge",
+   "firstName": "Sam",
+   "role": "Build Concierge",
+   "portrait": "media/people/concierge.svg",
+   "line": "I will post a letter on the first of every month and call you before every decision.",
+   "phone": "Sample phone",
+   "email": "Sample email",
+   "replyPromise": "Replies within one working day.",
+   "placeholder": true,
+   "flags": [
+    "PROPOSAL"
+   ]
+  },
+  "photographer": {
+   "name": "Sample Photographer",
+   "role": "Floor photographer",
+   "placeholder": true,
+   "flags": [
+    "PROPOSAL"
+   ]
+  },
+  "craftspeople": []
+ },
+ "story": {
+  "stills": [
+   "media/story/story-0.webp",
+   "media/story/story-1.webp",
+   "media/story/story-2.webp",
+   "media/story/story-3.webp",
+   "media/story/story-4.webp",
+   "media/story/story-5.webp",
+   "media/story/story-6.webp"
+  ],
+  "headline": "Build #67. Alex's.",
+  "subhead": "From a bare chassis to a carbon fiber expedition vehicle, made by Sam and the team in Reno.",
+  "alternatives": [
+   "This is the one that is yours.",
+   "One truck. Yours. Built by hand in Reno."
+  ],
+  "cue": "Scroll to follow your build"
+ },
+ "phases": [
+  {
+   "id": "phase-1",
+   "number": 1,
+   "name": "Get the truck",
+   "processes": [
+    1,
+    2
+   ],
+   "craftNote": "AEV builds your Prospector XL before it ships to Reno, where TruckHouse metal fab welds your subframe rails in house.",
+   "craftSources": [
+    "https://www.truckhouse.co/faq",
+    "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+   ],
+   "state": "complete"
+  },
+  {
+   "id": "phase-2",
+   "number": 2,
+   "name": "Build the carbon fiber shell",
+   "processes": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "craftNote": "Over 200 hours of CNC machining for one foam core kit, 288 stainless steel hard points with no through-bolts, and vacuum infusion at about 14 PSI into a one-piece monocoque, nominally 2 inches thick.",
+   "craftSources": [
+    "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+   ],
+   "state": "in_progress"
+  },
+  {
+   "id": "phase-3",
+   "number": 3,
+   "name": "Install electrical and mechanical systems",
+   "processes": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "craftNote": "A 48 volt architecture with a 10,240Wh lithium battery bank under the floor, and hydronic heat for the cabin and the water. No propane, no generator.",
+   "craftSources": [
+    "https://www.truckhouse.co/bcr",
+    "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+   ],
+   "state": "upcoming"
+  },
+  {
+   "id": "phase-4",
+   "number": 4,
+   "name": "Finishing",
+   "processes": [
+    20,
+    21,
+    22
+   ],
+   "craftNote": "Composite cabinets infused in their own molds and faced with hand-sawn thermally modified ash, stainless soft-close drawers, and steel racks and swing outs built in house.",
+   "craftSources": [
+    "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+   ],
+   "state": "upcoming"
+  }
+ ],
+ "beats": [
+  {
+   "id": "design-signoff",
+   "name": "Design-and-engineering sign-off",
+   "kind": "gate",
+   "processes": [],
+   "afterProcess": 2,
+   "state": "confirmed",
+   "date": "2027-07-08",
+   "flags": [
+    "PROPOSAL"
+   ],
+   "note": "Your configuration and the engineering are signed off before the shell is built. It draws on your kickoff choices and the pass-through decision.",
+   "proposalNote": "TruckHouse has not published a design-and-engineering sign-off. What is signed, and by whom, is to be confirmed with TruckHouse."
+  },
+  {
+   "id": "test-handover",
+   "name": "Test and handover",
+   "kind": "beat",
+   "processes": [
+    23,
+    24
+   ],
+   "state": "upcoming",
+   "flags": [
+    "PROPOSAL"
+   ],
+   "craftNote": "Every system tested and the results shown to you, then your walkthrough and your keys."
+  }
+ ],
+ "processes": [
+  {
+   "id": 1,
+   "slug": "deposit-purchase-aev",
+   "title": "Deposit / Purchase truck / AEV build-out",
+   "phase": "phase-1",
+   "status": "complete",
+   "description": "Your $50,000 deposit and signed purchasing agreement opened this page. Your new Ram 3500 cab-chassis was bought through a dealership, with TruckHouse connecting you to AEV, and AEV completed its Prospector XL build-out before your chassis shipped to Reno.",
+   "closesWhen": "Deposit received and agreement signed; engine and cab chosen; truck purchased and VIN recorded; AEV build-out complete.",
+   "components": [
+    {
+     "name": "AEV Prospector XL (RAM 3500)",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-21"
+    },
+    {
+     "name": "Engine: Cummins (Diesel) or Hemi (Gasoline)",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-21",
+     "choice": "Cummins (Diesel), sample choice"
+    },
+    {
+     "name": "Cab: Crew (4-door) or Regular (2-door)",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-21",
+     "choice": "Crew (4-door), sample choice"
+    },
+    {
+     "name": "Fuel Capacity: 74 Gallons",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-21"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p01.webp",
+     "caption": "Your truck after AEV's Prospector XL build-out, before the drive to Reno.",
+     "alt": "The bare AEV Prospector XL Ram 3500 cab-chassis in a dark studio, front three-quarter view from the driver side, on 40 inch tires.",
+     "date": "2027-06-21",
+     "posted": "2027-06-23",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    },
+    {
+     "type": "photo",
+     "src": "media/proof/p01-vin-plate.webp",
+     "caption": "Your VIN, recorded when the truck was purchased. Sample VIN, not a real vehicle.",
+     "alt": "A brushed metal plate engraved with the sample VIN 1SAMPLE00TH000067.",
+     "date": "2027-04-12",
+     "posted": "2027-04-14",
+     "photographer": "Sample Photographer",
+     "angle": "detail",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "signedOffDate": "2027-06-21",
+   "startedDate": "2025-12-02",
+   "assumptionNote": "When in the wait the truck is bought is not published. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "TruckHouse builds only on a brand new AEV Prospector XL Ram 3500 cab-chassis, 60 inch cab to axle, any trim, gas or diesel, regular or crew cab.",
+   "sourceIds": [
+    "faq",
+    "purchase",
+    "bcr"
+   ],
+   "milestones": [
+    "Your deposit is confirmed",
+    "Your truck has been ordered",
+    "Your truck is in the AEV build-out"
+   ],
+   "testDrive": {
+    "text": "Optional: a test drive of a TruckHouse rig, offered to customers who have placed a deposit.",
+    "source": "https://www.truckhouse.co/faq"
+   }
+  },
+  {
+   "id": 2,
+   "slug": "chassis-arrival-prep",
+   "title": "Chassis arrival and prep",
+   "phase": "phase-1",
+   "status": "complete",
+   "description": "Your AEV-upfitted chassis arrived in Reno and was checked in. TruckHouse metal fab welded the subframe rails that tie your house to the truck, in house.",
+   "closesWhen": "Chassis intake check completed and logged; subframe rails fabricated.",
+   "components": [
+    {
+     "name": "AEV Low Tube Front Bumper",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "AEV HighMark Fender Flares",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "AEV/PSC Hydraulic-Assist Steering Upgrade",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "AEV/BILSTEIN XP8100 Shock Upgrade",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "AEV 3\" Suspension Lift",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "AEV 18\" Salta XD Wheels",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "BFGoodrich 40\" HD-Terrain TA/KT tire",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "Full-Size Spare Wheel/Tire",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "2.5\" Tow Hitch Receiver w/ Dual 2\" Auxiliary Receivers",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "30,000 lb Rated Front and Rear Nodular Iron Recovery Points",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28"
+    },
+    {
+     "name": "Digital Rearview Mirror*",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28",
+     "optional": true,
+     "option": "digitalMirror"
+    },
+    {
+     "name": "RAM Sport Hood*",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28",
+     "optional": true,
+     "option": "sportHood"
+    },
+    {
+     "name": "AEV Leather / CORDURA Interior*",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28",
+     "optional": true,
+     "option": "aevLeatherCordura"
+    },
+    {
+     "name": "AEV Premium Leather Interior Upgrade*",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28",
+     "optional": true,
+     "option": "aevPremiumLeather"
+    },
+    {
+     "name": "AEV F-1 Leather Interior Upgrade*",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-06-28",
+     "optional": true,
+     "option": "aevF1Leather"
+    },
+    {
+     "name": "Subframe rails, welded in house (MIG and TIG; aluminum, stainless, and mild steel)",
+     "status": "installed",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "date": "2027-07-06"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p02.webp",
+     "caption": "Your chassis in the yard in Reno, on its 40 inch tires.",
+     "alt": "The AEV-upfitted cab-chassis parked in the shop, front three-quarter view from the driver side, bare frame rails behind the cab.",
+     "date": "2027-06-28",
+     "posted": "2027-06-30",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    },
+    {
+     "type": "photo",
+     "src": "media/proof/p02-subframe.webp",
+     "caption": "Your subframe rails on the metal fab fixture table.",
+     "alt": "Two long aluminum subframe rails clamped on a steel fixture table, weld beads visible at the mounts.",
+     "date": "2027-07-06",
+     "posted": "2027-07-08",
+     "photographer": "Sample Photographer",
+     "angle": "detail",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "signedOffDate": "2027-07-07",
+   "startedDate": "2027-06-28",
+   "assumptionNote": "Matt Linder lists weldments last in his process order, so subframe fabrication may happen later. Whether AEV fits every listed AEV item before delivery is not stated per item. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "Your chassis was made in Detroit and sent to Reno.",
+   "sourceIds": [
+    "rnr",
+    "tour",
+    "bcr"
+   ]
+  },
+  {
+   "id": 3,
+   "slug": "foam-core",
+   "title": "Foam core kitting and insulation",
+   "phase": "phase-2",
+   "status": "complete",
+   "description": "The core kit for your shell was CNC machined from aerospace grade structural foam of varying densities and thicknesses. The foam is both the insulation and the structural web of the sandwich, like the web of an I-beam.",
+   "closesWhen": "Core kit complete and kitted for composites.",
+   "components": [
+    {
+     "name": "Structural foam core kit (four-season insulation)",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-07-26"
+    },
+    {
+     "name": "Foam pieces for the HiPR Foil and window surrounds",
+     "status": "installed",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "date": "2027-07-26"
+    },
+    {
+     "name": "Thicker-core power beams in the cabover",
+     "status": "installed",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "date": "2027-07-26"
+    }
+   ],
+   "flags": [
+    "INFERRED"
+   ],
+   "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p03-foam-core.webp",
+     "caption": "Your shell's foam core on the vacuum fixture table.",
+     "alt": "Pale curved foam core pieces held on a perforated vacuum table, fine toolpath lines across their surfaces.",
+     "date": "2027-07-26",
+     "posted": "2027-07-28",
+     "photographer": "Sample Photographer",
+     "angle": "detail",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "signedOffDate": "2027-07-26",
+   "startedDate": "2027-07-08",
+   "assumptionNote": "Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "Over 200 hours of machining go into one core kit, on a machine run about 80 hours a week. Some pieces start 8 inches thick and are machined to net shape on both sides.",
+   "sourceIds": [
+    "tour",
+    "bcr"
+   ],
+   "notFound": "Foam brand, exact densities, and insulation R-value."
+  },
+  {
+   "id": 4,
+   "slug": "cnc-hard-points",
+   "title": "CNC-machined components and hard points",
+   "phase": "phase-2",
+   "status": "complete",
+   "description": "Your core was pocketed for hard points, because TruckHouse does not through-bolt the shell. Stainless steel threaded inserts were set into the foam before infusion.",
+   "closesWhen": "All hard points placed and the kit released to composites.",
+   "components": [
+    {
+     "name": "Stainless steel hard-point inserts (288 exterior fastener points)",
+     "status": "installed",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "date": "2027-07-30"
+    },
+    {
+     "name": "3D-printed through-bag infusion ports",
+     "status": "installed",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "date": "2027-07-30"
+    },
+    {
+     "name": "Molded truck-to-house pass-through part (tooling)",
+     "status": "installed",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "date": "2027-07-30",
+     "optional": true,
+     "option": "passThrough"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p04-hard-points.webp",
+     "caption": "Hard points set into your core, ready for infusion.",
+     "alt": "Close view of a pocketed foam core panel with round stainless steel threaded inserts set flush in a row.",
+     "date": "2027-07-30",
+     "posted": "2027-08-02",
+     "photographer": "Sample Photographer",
+     "angle": "detail",
+     "placeholder": true,
+     "representative": false
+    },
+    {
+     "type": "video",
+     "src": "media/proof/p04-etched-67.mp4",
+     "caption": "Demo concept: etched build number. Placeholder video.",
+     "alt": "A CNC spindle engraves the number 67 into a pale foam panel under a fine light.",
+     "date": "2027-07-28",
+     "posted": "2027-08-02",
+     "photographer": "Sample Photographer",
+     "angle": "detail",
+     "placeholder": true,
+     "representative": false,
+     "provenance": "requested_demo_element",
+     "label": "Demo concept: etched build number. Placeholder video.",
+     "poster": "media/proof/p04-etched-67.webp",
+     "duration": "0:08"
+    }
+   ],
+   "signedOffDate": "2027-07-30",
+   "startedDate": "2027-07-27",
+   "assumptionNote": "That every insert goes in during kitting rather than later in prep is partly inferred. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "There are 288 fasteners on the outside of the shell and none passes through the foam, so there is no thermal bridge.",
+   "sourceIds": [
+    "tour"
+   ]
+  },
+  {
+   "id": 5,
+   "slug": "dry-layup",
+   "title": "Carbon fiber panel work, dry layup",
+   "phase": "phase-2",
+   "status": "complete",
+   "description": "In composites, your mold was released and sprayed with an in-mold coating. Dry carbon went in, then your foam core, then more dry carbon, cut on the cut table by load path, with extra reinforcement in the floor and the cantilevered cabover.",
+   "closesWhen": "Layup complete and bagged for infusion.",
+   "components": [
+    {
+     "name": "Vacuum-Infused Monocoque Carbon Fiber House (layup)",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-08-05"
+    },
+    {
+     "name": "Carbon floor reinforcement for the Torsion-Free System",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-08-05"
+    }
+   ],
+   "flags": [
+    "INFERRED"
+   ],
+   "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p05-layup.webp",
+     "caption": "Dry carbon laid over your foam core in the mold.",
+     "alt": "Woven carbon fabric smoothed over a curved shell mold, the twill pattern catching the light.",
+     "date": "2027-08-05",
+     "posted": "2027-08-07",
+     "photographer": "Sample Photographer",
+     "angle": "detail",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "signedOffDate": "2027-08-05",
+   "startedDate": "2027-08-02",
+   "assumptionNote": "Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "Biaxial plus and minus 45 degree carbon and 2x2 twill, stacked into a quad stack. TruckHouse controls the laminate schedule in house.",
+   "sourceIds": [
+    "tour",
+    "bcr"
+   ],
+   "notFound": "Carbon fabric weights and ply counts."
+  },
+  {
+   "id": 6,
+   "slug": "vacuum-infusion",
+   "title": "Vacuum infusion",
+   "phase": "phase-2",
+   "status": "complete",
+   "description": "Air was pulled from your bagged shell, then the valves opened and degassed epoxy flowed through the dry stack. The resin never hits the air. Your shell was infused as one piece, with its inserts.",
+   "closesWhen": "Shell infused and curing in the mold.",
+   "components": [
+    {
+     "name": "One-piece monocoque shell (infusion)",
+     "status": "installed",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "date": "2027-08-10"
+    },
+    {
+     "name": "Molded Single-Piece Cabinetry (infusion of cabinet parts)",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-08-11"
+    },
+    {
+     "name": "Carbon fiber doors for the exterior storage compartments (infusion)",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-08-11"
+    }
+   ],
+   "flags": [
+    "INFERRED"
+   ],
+   "artifacts": [
+    {
+     "type": "video",
+     "src": "media/proof/p06-infusion.mp4",
+     "caption": "Resin moving through your bagged shell during infusion.",
+     "alt": "A resin front moves slowly across a vacuum-bagged carbon panel, darkening the fabric as it goes.",
+     "date": "2027-08-10",
+     "posted": "2027-08-12",
+     "photographer": "Sample Photographer",
+     "angle": "detail",
+     "placeholder": true,
+     "representative": false,
+     "poster": "media/proof/p06-infusion.webp",
+     "duration": "0:10"
+    }
+   ],
+   "signedOffDate": "2027-08-10",
+   "startedDate": "2027-08-09",
+   "assumptionNote": "Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "At about 14 PSI over the part, the resin to fiber ratio is flipped compared with hand layup, which runs about 65 to 70 percent resin.",
+   "sourceIds": [
+    "tour",
+    "bcr"
+   ],
+   "notFound": "Resin brand and in-mold cure schedule."
+  },
+  {
+   "id": 7,
+   "slug": "raw-shell",
+   "title": "Raw shell: demold, trim, post-cure",
+   "phase": "phase-2",
+   "status": "complete",
+   "description": "Your shell came out of the mold with its window openings and hinge insets molded in. It was trimmed, then post-cured in the spray booth before bodywork. This is your raw carbon house.",
+   "closesWhen": "Post-cure complete and shell released to bodywork.",
+   "components": [
+    {
+     "name": "Vacuum-Infused Monocoque Carbon Fiber House",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-08-14"
+    },
+    {
+     "name": "HiPR Foils",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-08-14"
+    },
+    {
+     "name": "Molded-in fender flares",
+     "status": "installed",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "date": "2027-08-14"
+    },
+    {
+     "name": "6.5ft Interior Standing Height",
+     "status": "installed",
+     "source": "https://www.truckhouse.co/bcr",
+     "date": "2027-08-14"
+    }
+   ],
+   "flags": [
+    "INFERRED"
+   ],
+   "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p07-raw-shell.webp",
+     "caption": "Your raw shell, out of the mold.",
+     "alt": "The bare carbon fiber shell on its shop dolly in a dark room, the tumble home and the cabover curve lit from one side.",
+     "date": "2027-08-14",
+     "posted": "2027-08-14",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "signedOffDate": "2027-08-14",
+   "startedDate": "2027-08-11",
+   "assumptionNote": "Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "Parts are post-cured at 180 degrees for 24 hours before bodywork, for strength and surface finish. The tour does not state the temperature unit.",
+   "sourceIds": [
+    "tour",
+    "bcr"
+   ],
+   "rawShellMoment": true
+  },
+  {
+   "id": 8,
+   "slug": "paint-glass-hatches",
+   "title": "Exterior bodywork, paint, glass, and hatches",
+   "phase": "phase-2",
+   "status": "in_progress",
+   "description": "Your shell is going through primer, sanding, and paint in the color you approved, matched to your truck. Set screws protect every hard point during paint. Your windows, skylight, and carbon hatches follow.",
+   "closesWhen": "Exterior color confirmed before paint; paint complete; windows, skylight, and hatches fitted.",
+   "components": [
+    {
+     "name": "Exterior paint (color matched, custom color)",
+     "status": "in_progress",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    },
+    {
+     "name": "Fully Sealed and Key Fob Controlled Exterior Storage Compartments w/ Carbon Fiber Doors",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Frameless Safari-Style Dual-Pane Glass Windows",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Oversized Skylight",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p08.webp",
+     "caption": "Your shell out of the booth in your color, first coat.",
+     "alt": "The shell on its dolly after its first coat of paint in a warm stone color, front three-quarter view.",
+     "date": "2027-08-30",
+     "posted": "2027-09-01",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "startedDate": "2027-08-18",
+   "assumptionNote": "When the windows and skylight go in relative to paint is not published. Paint brand and system: not found. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "Sand, into the booth for primer, out for sanding, into the booth for paint. TruckHouse does custom colors and does not bedline the shell.",
+   "revised": {
+    "date": "2027-09-01",
+    "author": "Sample Concierge",
+    "what": "Paint sign-off moved by one week.",
+    "why": "The first color panel did not match your approved sample in daylight, so we are re-spraying it.",
+    "oldWindow": "Sign-off planned for the week of Aug 30",
+    "newWindow": "Sign-off planned for the week of Sep 6",
+    "downstream": "Your handover window does not change.",
+    "estimate": true
+   },
+   "sourceIds": [
+    "tour",
+    "bcr"
+   ]
+  },
+  {
+   "id": 9,
+   "slug": "bulkheads",
+   "title": "Interior framing: bonded cabinet bulkheads",
+   "phase": "phase-2",
+   "status": "upcoming",
+   "description": "Your vacuum-infused composite cabinets are primed, sanded, and bonded into the shell, where they act as structural ribbing, then painted in place. Lighting chases are built into the shell interior.",
+   "closesWhen": "Cabinets bonded and interior painted.",
+   "components": [
+    {
+     "name": "Molded Single-Piece Cabinetry (bonded as interior structure)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Built-in lighting chases",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Interior framing placement relative to systems rough-in is not published. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "An upper cabinet weighs about 10 to 15 lb and is strong enough to twist by the top rail without flexing.",
+   "representative": {
+    "src": "media/proof/rep-p09-bulkheads.webp",
+    "caption": "What this station looks like: bonded composite bulkheads inside a shell.",
+    "alt": "A cutaway view of a shell interior with bare composite cabinet bulkheads standing in place.",
+    "label": "Representative, not your truck.",
+    "placeholder": true
+   }
+  },
+  {
+   "id": 10,
+   "slug": "shell-mounting",
+   "title": "Shell mounting and Torsion-Free System",
+   "phase": "phase-2",
+   "status": "upcoming",
+   "description": "Your house is mounted to your truck through the carbon-integrated Torsion-Free System, which isolates chassis flex from the rigid carbon house. Load is spread across the frame rails per Ram's body builder specifications, on proprietary urethane isolators.",
+   "closesWhen": "House mounted and pass-through sealed.",
+   "components": [
+    {
+     "name": "Torsion-Free System with urethane isolators",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Integrated Truck-to-House Pass Through w/ Insulated and Sound Deadening Cover*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "passThrough"
+    },
+    {
+     "name": "Custom extruded aero gasket at the pass-through",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "optional": true,
+     "option": "passThrough"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Whether the shell is mounted before or after interior systems is not published. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "Reinforcing the floor with about 200 lb of dry carbon fiber removes the need for a heavy steel subframe. TruckHouse states the system saves over 500 lbs."
+  },
+  {
+   "id": 11,
+   "slug": "plumbing-rough-in",
+   "title": "Plumbing rough-in",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "Water lines and fittings run inside the insulated envelope. All tanks are internal; nothing is external.",
+   "closesWhen": "Plumbing rough-in complete.",
+   "components": [
+    {
+     "name": "Internal tank and line routing",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    },
+    {
+     "name": "Plumbing fitting sub-assemblies",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "TruckHouse's plumbing sequence, materials, and pressure test are not published. Pipe material and pump model: not found. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 12,
+   "slug": "electrical-rough-in",
+   "title": "Electrical rough-in, 48v",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "Wiring for the 48 volt architecture runs through the chases. Higher voltage means far fewer and smaller cables than 12 volts.",
+   "closesWhen": "Electrical rough-in complete.",
+   "components": [
+    {
+     "name": "48v Electrical Architecture",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Solid-State Power Management System w/ Digital Switching (wiring)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "TruckHouse's wiring process and test steps are not published. Wire gauges and harness details: not found. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 13,
+   "slug": "solar-battery",
+   "title": "Solar and battery system",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "Your lithium battery bank goes into the battery subfloor, under a liftable floor panel. The 48 volt alternator under the hood charges it at about 8,000 watts at idle. Your roof solar array goes on if ordered.",
+   "closesWhen": "Battery bank installed and first charge recorded.",
+   "components": [
+    {
+     "name": "10,240Wh Lithium Battery Bank",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Fast Alternator Charging (1.25hrs 0-100% charge)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "note": "Matt Linder says an hour and 20 minutes in the tour."
+    },
+    {
+     "name": "Solar: up to 600watts",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "solar600"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Solar panel brand and inverter model: not found. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "TruckHouse uses Victron 48 volt lithium."
+  },
+  {
+   "id": 14,
+   "slug": "water-waste",
+   "title": "Water and waste systems",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "Your internal fresh and gray tanks, the toilet you chose, and the hidden fills go in.",
+   "closesWhen": "Tanks installed and fill test logged.",
+   "components": [
+    {
+     "name": "Freshwater: 40gal",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Gray Water: 20gal",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Toilet (Cassette, Composting, or Dry Flush)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "choice": "Composting, sample choice"
+    },
+    {
+     "name": "Hidden Fuel, Water, and DEF Fills",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Black tank: not listed. Tank material: not found. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 15,
+   "slug": "climate",
+   "title": "Climate: heat, AC, ventilation",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "The hydronic system goes in: a diesel burner heats coolant, pumps it through the vehicle, and heat exchangers make hot air and hot water. Heated floors and the 48 volt air conditioner go in if ordered. No propane and no generator.",
+   "closesWhen": "Climate systems installed and run.",
+   "components": [
+    {
+     "name": "Integrated Hydronic Heating (Furnace & Water)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "48v Air Conditioning*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "ac48v"
+    },
+    {
+     "name": "Heated Floors*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "heatedFloors"
+    },
+    {
+     "name": "Multi-Speed Ventilation Fans",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Heater, AC, and fan brands: not found. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "Matt Linder has camped in a BCR at 10 below in Stanley, Idaho, at 75 degrees inside."
+  },
+  {
+   "id": 16,
+   "slug": "lighting",
+   "title": "Lighting",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "House lighting is fitted in the chases: cove lighting around the top and the floor, down lighting, and under-cabinet and upper-cabinet lights, all dimming.",
+   "closesWhen": "All lighting zones working.",
+   "components": [
+    {
+     "name": "Dimmable LED House Lighting",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Cove, down, and under-cabinet lighting",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Fixture brand: not found. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 17,
+   "slug": "controls",
+   "title": "Electrical finish and controls",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "Your control system is commissioned: the Garmin-powered 10 inch touch screen, phone control, and digital switching. The truck can start its engine at high idle to charge.",
+   "closesWhen": "All circuits commissioned and controls working.",
+   "components": [
+    {
+     "name": "Touch Screen and Smartphone Controlled Home Management System",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Solid-State Power Management System w/ Digital Switching (finish)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Garmin-powered integrated 10\" touch screen",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    },
+    {
+     "name": "Starlink",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "starlink"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Commissioning steps are not published. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 18,
+   "slug": "wet-bath",
+   "title": "Plumbing finish and wet bath",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "Fixtures and your wet bath are finished: shower, toilet, and a filtered drinking tap. Hot water comes from the hydronic system.",
+   "closesWhen": "Water system filled, hot water running, no leaks.",
+   "components": [
+    {
+     "name": "Wet Bath with Shower and Toilet",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Filtered Drinking Water Tap",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Fixture brands: not found. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 19,
+   "slug": "appliances",
+   "title": "Appliance and electronics install",
+   "phase": "phase-3",
+   "status": "upcoming",
+   "description": "Your galley and electronics go in. The fridge comes from Italy, with two drawers that switch between fridge and freezer on the fly. The oven is a Bosch.",
+   "closesWhen": "Appliances installed and tested.",
+   "components": [
+    {
+     "name": "Convection Oven/Microwave",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Induction Cooktop",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Marine Grade Drawer Fridge and Freezer",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Swivel Mounted 32\" LED TV*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "swivelTv"
+    },
+    {
+     "name": "Sound system",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Fridge brand and model, cooktop brand: not found. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 20,
+   "slug": "accessories",
+   "title": "Accessory mounting: racks, protection, recovery gear",
+   "phase": "phase-4",
+   "status": "upcoming",
+   "description": "TruckHouse fits your exterior protection and the accessories you confirmed. Swing outs and steel racks are built in house; production stairs are TIG-welded aluminum, powder coated, with EVA boat flooring.",
+   "closesWhen": "All accessories mounted and torqued.",
+   "components": [
+    {
+     "name": "Exterior Protection (Rear Departure Steel Skid Plates, Midship Steel Skid Plates)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Upper Steel Rub Rails*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "rubRails"
+    },
+    {
+     "name": "Aluminum Exterior Storage Box*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "storageBox"
+    },
+    {
+     "name": "Swing outs, gear rack, and entry stairs",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    },
+    {
+     "name": "20,000 lb Front Winch*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "winch"
+    },
+    {
+     "name": "AEV Front Brush Guard*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "brushGuard"
+    },
+    {
+     "name": "AEV 7000 Series LED Off-Road Lights*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "ledLights"
+    },
+    {
+     "name": "AEV Intercooler Skid Plate*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "intercoolerSkid"
+    },
+    {
+     "name": "AEV Snorkel*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "snorkel"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Whether optional AEV accessories are fitted by AEV before delivery or by TruckHouse here is not published. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 21,
+   "slug": "cabinetry",
+   "title": "Cabinetry, countertops, and surfaces",
+   "phase": "phase-4",
+   "status": "upcoming",
+   "description": "Cabinet doors, drawers, and wood finishes go on. TruckHouse hand-saws veneer from thermally modified ash for the real-wood touch points. Drawers are stainless steel and everything is soft close. The floor gets its finish.",
+   "closesWhen": "Interior finishes installed.",
+   "components": [
+    {
+     "name": "Molded Single-Piece Cabinetry (finish)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Luxury Woven Flooring",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Thermally modified ash veneer, stainless soft-close drawers, modular stainless shelves",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    },
+    {
+     "name": "Countertop (material not published)",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "note": "Countertop material: not found."
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Countertop material: not found. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 22,
+   "slug": "upholstery",
+   "title": "Upholstery, beds, and soft goods",
+   "phase": "phase-4",
+   "status": "upcoming",
+   "description": "Your cabover king bed and rear dinette are finished with custom cushions. The bench back sits at 7 degrees and the seat at 3 degrees, and the cushions flip to make a flat bed. The table pivots and slides.",
+   "closesWhen": "Interior complete.",
+   "components": [
+    {
+     "name": "Cabover King Bed (76\" x 80\")",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Rear Dinette Bed (48\" x 72\")",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Convertible Rear Dinette w/ Swivel Mounted Table",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Integrated Blackout Shades and Screens",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "Carbon fiber bed ladder",
+     "status": "upcoming",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "artifacts": [],
+   "assumptionNote": "Upholstery fabric and color options: not found. Timing is an estimate. TruckHouse has not published this step's schedule."
+  },
+  {
+   "id": 23,
+   "slug": "quality-control",
+   "title": "Quality control and testing",
+   "phase": "test-handover",
+   "status": "upcoming",
+   "description": "Nothing new goes in. Every system is tested, and you see what was tested and the results: power and charging, water and hot water, climate, controls, seals, and a road and trail test.",
+   "closesWhen": "Every row in the test ledger is Passed or Fixed and retested.",
+   "components": [
+    {
+     "name": "AEV Trail Recovery Kit",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "included": true
+    },
+    {
+     "name": "AEV Expedition Recovery Kit*",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr",
+     "optional": true,
+     "option": "expeditionRecovery"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION",
+    "PROPOSAL"
+   ],
+   "artifacts": [],
+   "assumptionNote": "TruckHouse's QC and test process for customer trucks is not published. The ledger below is a draft structure, not TruckHouse's checklist. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "craftNote": "TruckHouse says its rigs are carefully designed, constructed, and field-tested.",
+   "qc": true,
+   "sourceIds": [
+    "home",
+    "bcr"
+   ]
+  },
+  {
+   "id": 24,
+   "slug": "handover",
+   "title": "Final inspection, handover prep, and handoff",
+   "phase": "test-handover",
+   "status": "upcoming",
+   "description": "Final detail and inspection, your walkthrough, and delivery. The line in Reno ends with the polishing of the appliances inside each custom rolling home.",
+   "closesWhen": "Final walkthrough completed and keys handed over.",
+   "components": [
+    {
+     "name": "Your BCR, Crew Cab: 25.5ft long (including bumper and spare), 88in wide, 10.8ft high",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "name": "6.5ft Interior Standing Height; 11in clearance at the rear diff",
+     "status": "upcoming",
+     "source": "https://www.truckhouse.co/bcr"
+    }
+   ],
+   "flags": [
+    "ASSUMPTION",
+    "PROPOSAL"
+   ],
+   "artifacts": [],
+   "assumptionNote": "TruckHouse's handover process, final payment terms, and owner documents are not published. Timing is an estimate. TruckHouse has not published this step's schedule.",
+   "handover": true,
+   "sourceIds": [
+    "rnr",
+    "bcr"
+   ]
+  }
+ ],
+ "decisions": [
+  {
+   "id": "kickoff-design-meeting",
+   "kind": "decision_milestone",
+   "milestone": 1,
+   "title": "Initial kickoff and design meeting",
+   "placeBefore": 1,
+   "phase": "phase-1",
+   "affects": [
+    1
+   ],
+   "decideBy": "2026-01-31",
+   "state": "confirmed",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "checkIn": "checkin-1",
+   "decides": "Engine and cab, and the major options: pass-through, toilet type, and optional equipment. Exterior paint may be confirmed here. You sign the purchasing agreement with the deposit.",
+   "why": "The shop plans your build around your engine, cab, and major options.",
+   "ceremony": {
+    "format": "A call or a visit to Reno",
+    "attendees": "You and Sample Concierge",
+    "length": "About 90 minutes"
+   },
+   "readBack": {
+    "posted": "2026-01-24",
+    "summary": "Crew Cab (4-door), Cummins (Diesel), the pass-through, a composting toilet, and the options filed in Your Specification."
+   },
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "sources": [
+    "https://www.truckhouse.co/bcr",
+    "https://www.truckhouse.co/faq"
+   ]
+  },
+  {
+   "id": "pass-through",
+   "kind": "decision",
+   "title": "Pass-through yes or no",
+   "placeBefore": 4,
+   "phase": "phase-2",
+   "affects": [
+    4,
+    10
+   ],
+   "decideBy": "2027-06-30",
+   "state": "confirmed",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "chosenAt": "kickoff-design-meeting",
+   "decides": "Whether your truck gets the Integrated Truck-to-House Pass Through w/ Insulated and Sound Deadening Cover*.",
+   "why": "It shapes the hard points and tooling for your shell.",
+   "choice": "Yes",
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "sources": [
+    "https://www.truckhouse.co/faq",
+    "https://www.truckhouse.co/bcr"
+   ]
+  },
+  {
+   "id": "exterior-color",
+   "kind": "decision",
+   "title": "Exterior color",
+   "placeBefore": 8,
+   "phase": "phase-2",
+   "affects": [
+    8
+   ],
+   "decideBy": "2027-06-30",
+   "state": "confirmed",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "chosenAt": "pre-shop-final-review",
+   "decides": "Your paint color, matched to your truck. Custom colors are made to order.",
+   "why": "Paint is mixed and sprayed at process 8.",
+   "choice": "Sample stone (placeholder color)",
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "sources": [
+    "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+   ]
+  },
+  {
+   "id": "wiring-options",
+   "kind": "decision",
+   "title": "Wiring options locked",
+   "placeBefore": 12,
+   "phase": "phase-3",
+   "affects": [
+    12,
+    13,
+    15,
+    17,
+    19
+   ],
+   "decideBy": "2027-06-30",
+   "state": "confirmed",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "checkIn": "checkin-2",
+   "chosenAt": "kickoff-design-meeting",
+   "lockedAt": "pre-shop-final-review",
+   "decides": "48v Air Conditioning*, Heated Floors*, Swivel Mounted 32\" LED TV*, Starlink, and solar.",
+   "why": "Every option that needs wiring is built into the 48 volt rough-in at process 12.",
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "sources": [
+    "https://www.truckhouse.co/bcr"
+   ]
+  },
+  {
+   "id": "toilet-type",
+   "kind": "decision",
+   "title": "Toilet type",
+   "placeBefore": 14,
+   "phase": "phase-3",
+   "affects": [
+    14,
+    18
+   ],
+   "decideBy": "2027-06-30",
+   "state": "confirmed",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "chosenAt": "kickoff-design-meeting",
+   "decides": "Cassette, composting, or dry flush.",
+   "why": "Your toilet is plumbed in at process 14.",
+   "choice": "Composting",
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "sources": [
+    "https://www.truckhouse.co/bcr"
+   ]
+  },
+  {
+   "id": "pre-shop-final-review",
+   "kind": "decision_milestone",
+   "milestone": 4,
+   "title": "Pre-shop-start final review",
+   "placeBefore": 19,
+   "phase": "phase-3",
+   "affects": [
+    19
+   ],
+   "decideBy": "2027-06-30",
+   "state": "confirmed",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "checkIn": "final-gate",
+   "decides": "Reconfirms your materials and accessories, closes paint if it was still open, and confirms upholstery. The last decision gate before your truck enters the shop.",
+   "why": "After this review, the shop orders and builds against your specification.",
+   "ceremony": {
+    "format": "A call",
+    "attendees": "You and Sample Concierge",
+    "length": "About 60 minutes"
+   },
+   "readBack": {
+    "posted": "2027-06-25",
+    "summary": "Everything in Your Specification reconfirmed; exterior color Sample stone; upholstery tan."
+   },
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "sources": [
+    "https://www.truckhouse.co/bcr"
+   ]
+  },
+  {
+   "id": "exterior-accessories",
+   "kind": "decision_milestone",
+   "milestone": 3,
+   "title": "Exterior accessory confirmation",
+   "placeBefore": 20,
+   "phase": "phase-4",
+   "affects": [
+    20
+   ],
+   "decideBy": "2027-05-31",
+   "state": "confirmed",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "checkIn": "checkin-3",
+   "decides": "Winch, lighting, racks, protection, and recovery gear, including optional AEV items.",
+   "why": "Accessories are ordered before shop start and fitted at process 20.",
+   "ceremony": {
+    "format": "A call",
+    "attendees": "You and Sample Concierge",
+    "length": "About 45 minutes"
+   },
+   "readBack": {
+    "posted": "2027-05-26",
+    "summary": "Winch, LED lights, intercooler skid plate, snorkel (added), rub rails, and the AEV Expedition Recovery Kit."
+   },
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "sources": [
+    "https://www.truckhouse.co/bcr"
+   ]
+  },
+  {
+   "id": "cabinet-countertop-materials",
+   "kind": "decision_milestone",
+   "milestone": 2,
+   "title": "Material selection for cabinets and countertops",
+   "placeBefore": 21,
+   "phase": "phase-4",
+   "affects": [
+    21
+   ],
+   "decideBy": "2027-04-30",
+   "state": "confirmed",
+   "confirmedDate": "2027-04-21",
+   "confirmedWith": "Sample Concierge",
+   "checkIn": "checkin-4",
+   "source": "seth_call",
+   "decides": "Cabinet finish and countertop, reconfirmed at the pre-shop review.",
+   "why": "Materials are ordered ahead of shop start.",
+   "ceremony": {
+    "format": "A call with physical samples",
+    "attendees": "You and Sample Concierge",
+    "length": "About 60 minutes"
+   },
+   "readBack": {
+    "posted": "2027-04-23",
+    "summary": "Tan interior with light oak. Countertop placeholder until TruckHouse publishes its materials."
+   },
+   "keepsake": "A physical finish sample set at this milestone.",
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "ASSUMPTION"
+   ],
+   "currentSelection": "tan-light-oak"
+  },
+  {
+   "id": "upholstery",
+   "kind": "decision",
+   "title": "Upholstery",
+   "placeBefore": 22,
+   "phase": "phase-4",
+   "affects": [
+    22
+   ],
+   "inferred": true,
+   "decideBy": "2027-06-30",
+   "state": "confirmed",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "chosenAt": "pre-shop-final-review",
+   "decides": "Your upholstery. Confirmed by the pre-shop review; TruckHouse does not publish when.",
+   "why": "Cushions are made for process 22.",
+   "choice": "Tan (sample, placeholder)",
+   "consequence": "Choices made after this date move your shop start.",
+   "flags": [
+    "INFERRED",
+    "ASSUMPTION"
+   ]
+  }
+ ],
+ "checkIns": [
+  {
+   "id": "checkin-1",
+   "title": "Check-in 1: Initial kickoff and design meeting",
+   "phase": "phase-1",
+   "decision": "kickoff-design-meeting",
+   "groups": [
+    {
+     "id": "engine",
+     "kind": "compare",
+     "title": "Engine",
+     "configKey": "engine",
+     "publishedAs": "Engine: Cummins (Diesel) or Hemi (Gasoline)",
+     "source": "https://www.truckhouse.co/bcr",
+     "options": [
+      {
+       "id": "diesel",
+       "label": "Cummins (Diesel)",
+       "rows": [
+        {
+         "label": "Engine",
+         "value": "6.7L Cummins turbo-diesel",
+         "source": "https://www.truckcamperadventure.com/the-truckhouse-dcr-is-a-4wd-carbon-fiber-expedition-camper-built-to-go-where-others-cant/"
+        },
+        {
+         "label": "Horsepower",
+         "value": "360 hp",
+         "source": "https://www.ramtrucks.com/towing/engine-performance/2026/ram-chassis-cab-3500-4x4.html"
+        },
+        {
+         "label": "Torque",
+         "value": "800 lb-ft",
+         "source": "https://www.ramtrucks.com/towing/engine-performance/2026/ram-chassis-cab-3500-4x4.html"
+        },
+        {
+         "label": "Fuel economy",
+         "value": "Not published",
+         "note": "Heavy-duty trucks are generally not EPA rated."
+        }
+       ]
+      },
+      {
+       "id": "gas",
+       "label": "Hemi (Gasoline)",
+       "rows": [
+        {
+         "label": "Engine",
+         "value": "6.4L HEMI V8",
+         "source": "https://www.truckcamperadventure.com/the-truckhouse-dcr-is-a-4wd-carbon-fiber-expedition-camper-built-to-go-where-others-cant/"
+        },
+        {
+         "label": "Horsepower",
+         "value": "375 hp",
+         "source": "https://www.ramtrucks.com/towing/engine-performance/2026/ram-chassis-cab-3500-4x4.html"
+        },
+        {
+         "label": "Torque",
+         "value": "429 lb-ft",
+         "source": "https://www.ramtrucks.com/towing/engine-performance/2026/ram-chassis-cab-3500-4x4.html"
+        },
+        {
+         "label": "Fuel economy",
+         "value": "Not published",
+         "note": "Heavy-duty trucks are generally not EPA rated."
+        }
+       ]
+      }
+     ],
+     "footnote": "Figures: RAM, 2026 Ram 3500 Chassis Cab 4x4. Your model year's figures are confirmed at kickoff. The BCR page's 800 pound-feet headline does not name an engine."
+    },
+    {
+     "id": "cab",
+     "kind": "compare",
+     "title": "Cab",
+     "configKey": "cab",
+     "publishedAs": "Cab: Crew (4-door) or Regular (2-door)",
+     "source": "https://www.truckhouse.co/bcr",
+     "options": [
+      {
+       "id": "regular",
+       "label": "Regular Cab (2-door)",
+       "rows": [
+        {
+         "label": "Length",
+         "value": "23 ft, including bumper and spare"
+        },
+        {
+         "label": "Width",
+         "value": "88 in"
+        },
+        {
+         "label": "Height",
+         "value": "10.8 ft"
+        },
+        {
+         "label": "Interior standing height",
+         "value": "6.5 ft"
+        }
+       ],
+       "image": "media/checkin/cab-regular.webp"
+      },
+      {
+       "id": "crew",
+       "label": "Crew Cab (4-door)",
+       "rows": [
+        {
+         "label": "Length",
+         "value": "25.5 ft, including bumper and spare"
+        },
+        {
+         "label": "Width",
+         "value": "88 in"
+        },
+        {
+         "label": "Height",
+         "value": "10.8 ft"
+        },
+        {
+         "label": "Interior standing height",
+         "value": "6.5 ft"
+        }
+       ],
+       "image": "media/checkin/cab-crew.webp"
+      }
+     ],
+     "footnote": "Dimensions from the BCR page. For context, Matt Linder puts a fully equipped crew cab diesel just under 13,000 lb, and a regular cab gas build in about the 11,000 lb range (Truck Camper Adventure, Nov 2, 2026).",
+     "footnoteSource": "https://www.truckcamperadventure.com/the-truckhouse-dcr-is-a-4wd-carbon-fiber-expedition-camper-built-to-go-where-others-cant/"
+    },
+    {
+     "id": "trim",
+     "kind": "info",
+     "title": "Ram trim",
+     "text": "Any trim is eligible. You choose it with your dealership. Sample: details pending.",
+     "source": "https://www.truckhouse.co/faq"
+    },
+    {
+     "id": "passThrough",
+     "kind": "binary",
+     "title": "Integrated Truck-to-House Pass Through w/ Insulated and Sound Deadening Cover*",
+     "option": "passThrough",
+     "due": "Due before process 4.",
+     "source": "https://www.truckhouse.co/bcr"
+    },
+    {
+     "id": "toilet",
+     "kind": "compare",
+     "title": "Toilet (Cassette, Composting, or Dry Flush)",
+     "configKey": "toilet",
+     "due": "Due before process 14.",
+     "source": "https://www.truckhouse.co/bcr",
+     "options": [
+      {
+       "id": "cassette",
+       "label": "Cassette"
+      },
+      {
+       "id": "composting",
+       "label": "Composting"
+      },
+      {
+       "id": "dryflush",
+       "label": "Dry Flush"
+      }
+     ]
+    },
+    {
+     "id": "aev",
+     "kind": "addons",
+     "title": "AEV truck options",
+     "source": "https://www.truckhouse.co/bcr",
+     "items": [
+      {
+       "id": "digitalMirror",
+       "label": "Digital Rearview Mirror*",
+       "option": "digitalMirror"
+      },
+      {
+       "id": "sportHood",
+       "label": "RAM Sport Hood*",
+       "option": "sportHood"
+      },
+      {
+       "id": "aevLeatherCordura",
+       "label": "AEV Leather / CORDURA Interior*",
+       "option": "aevLeatherCordura"
+      },
+      {
+       "id": "aevPremiumLeather",
+       "label": "AEV Premium Leather Interior Upgrade*",
+       "option": "aevPremiumLeather"
+      },
+      {
+       "id": "aevF1Leather",
+       "label": "AEV F-1 Leather Interior Upgrade*",
+       "option": "aevF1Leather"
+      }
+     ]
+    },
+    {
+     "id": "paint",
+     "kind": "swatches",
+     "title": "Exterior paint color, if you are ready",
+     "configKey": "paint",
+     "text": "TruckHouse paints your shell to match your truck, in custom colors. If you are not ready, your color is confirmed at the pre-shop review, always before process 8. Swatches are sample colors, not a TruckHouse palette.",
+     "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+     "options": [
+      {
+       "id": "stone",
+       "label": "Sample stone",
+       "note": "#aaa69d"
+      },
+      {
+       "id": "graphite",
+       "label": "Sample graphite",
+       "note": "#4a4a4f"
+      },
+      {
+       "id": "white",
+       "label": "Sample white",
+       "note": "#d9d7d1"
+      },
+      {
+       "id": "sage",
+       "label": "Sample sage",
+       "note": "#7d8471"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "checkin-2",
+   "title": "Check-in 2: Systems options",
+   "phase": "phase-3",
+   "decision": "wiring-options",
+   "intro": "Chosen at your kickoff, locked at your pre-shop review, always before process 12.",
+   "groups": [
+    {
+     "id": "solar",
+     "kind": "compare",
+     "title": "Solar",
+     "option": "solar600",
+     "source": "https://www.truckhouse.co/bcr",
+     "options": [
+      {
+       "id": "none",
+       "label": "No solar array"
+      },
+      {
+       "id": "600",
+       "label": "Solar: up to 600watts",
+       "rows": [
+        {
+         "label": "Array",
+         "value": "up to 600watts",
+         "source": "https://www.truckhouse.co/bcr"
+        }
+       ]
+      }
+     ],
+     "footnote": "The BCR page publishes up to 600 watts only. Smaller tiers are an ASSUMPTION until TruckHouse confirms."
+    },
+    {
+     "id": "systems",
+     "kind": "addons",
+     "title": "Wired options",
+     "source": "https://www.truckhouse.co/bcr",
+     "items": [
+      {
+       "id": "ac48v",
+       "label": "48v Air Conditioning*",
+       "option": "ac48v"
+      },
+      {
+       "id": "heatedFloors",
+       "label": "Heated Floors*",
+       "option": "heatedFloors"
+      },
+      {
+       "id": "swivelTv",
+       "label": "Swivel Mounted 32\" LED TV*",
+       "option": "swivelTv"
+      },
+      {
+       "id": "starlink",
+       "label": "Starlink",
+       "option": "starlink",
+       "note": "Listed as optional on the BCR page."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "checkin-3",
+   "title": "Check-in 3: Exterior accessories",
+   "phase": "phase-4",
+   "decision": "exterior-accessories",
+   "groups": [
+    {
+     "id": "accessories",
+     "kind": "addons",
+     "title": "Accessories",
+     "source": "https://www.truckhouse.co/bcr",
+     "items": [
+      {
+       "id": "winch",
+       "label": "20,000 lb Front Winch*",
+       "option": "winch"
+      },
+      {
+       "id": "brushGuard",
+       "label": "AEV Front Brush Guard*",
+       "option": "brushGuard"
+      },
+      {
+       "id": "ledLights",
+       "label": "AEV 7000 Series LED Off-Road Lights*",
+       "option": "ledLights"
+      },
+      {
+       "id": "intercoolerSkid",
+       "label": "AEV Intercooler Skid Plate*",
+       "option": "intercoolerSkid"
+      },
+      {
+       "id": "snorkel",
+       "label": "AEV Snorkel*",
+       "option": "snorkel"
+      },
+      {
+       "id": "rubRails",
+       "label": "Upper Steel Rub Rails*",
+       "option": "rubRails"
+      },
+      {
+       "id": "storageBox",
+       "label": "Aluminum Exterior Storage Box*",
+       "option": "storageBox"
+      },
+      {
+       "id": "expeditionRecovery",
+       "label": "AEV Expedition Recovery Kit*",
+       "option": "expeditionRecovery"
+      }
+     ],
+     "included": [
+      "AEV Trail Recovery Kit"
+     ],
+     "footnote": "ASSUMPTION: these fit at process 20. If AEV fits any of them during its build-out at process 1, that item moves to check-in 1."
+    }
+   ]
+  },
+  {
+   "id": "checkin-4",
+   "title": "Check-in 4: Cabinet finish and countertop",
+   "phase": "phase-4",
+   "decision": "cabinet-countertop-materials",
+   "groups": [
+    {
+     "id": "cabinetFinish",
+     "kind": "compare",
+     "title": "Cabinet finish",
+     "configKey": "cabinetFinish",
+     "options": [
+      {
+       "id": "tan-light-oak",
+       "label": "Tan interior with light oak",
+       "image": "media/checkin/interior-oak.webp"
+      },
+      {
+       "id": "tan-light-walnut",
+       "label": "Tan interior with light walnut",
+       "image": "media/checkin/interior-walnut.webp"
+      }
+     ],
+     "footnote": "Sample options from Seth Quest, not TruckHouse's published finishes. The tour shows thermally modified ash veneer."
+    },
+    {
+     "id": "countertop",
+     "kind": "info",
+     "title": "Countertop",
+     "text": "Material not published. To be confirmed with TruckHouse."
+    }
+   ]
+  },
+  {
+   "id": "final-gate",
+   "title": "Final gate: Pre-shop-start final review",
+   "phase": "phase-3",
+   "decision": "pre-shop-final-review",
+   "groups": [
+    {
+     "id": "reconfirm",
+     "kind": "reconfirm",
+     "title": "Reconfirmed at this review",
+     "items": [
+      "Engine, cab, and trim",
+      "Pass-through and toilet type",
+      "Systems options (check-in 2)",
+      "Exterior accessories (check-in 3)",
+      "Cabinet finish and countertop (check-in 4)",
+      "Exterior paint color, if still open",
+      "Upholstery (inferred)"
+     ]
+    }
+   ]
+  }
+ ],
+ "specification": [
+  {
+   "group": "Foundation",
+   "item": "Base truck",
+   "state": "confirmed",
+   "choice": "AEV Prospector XL (RAM 3500)",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "kickoff-design-meeting",
+   "processId": 1,
+   "source": "https://www.truckhouse.co/bcr"
+  },
+  {
+   "group": "Foundation",
+   "item": "Cab",
+   "state": "confirmed",
+   "choice": "Crew (4-door)",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "kickoff-design-meeting",
+   "processId": 1,
+   "flags": [
+    "SAMPLE"
+   ]
+  },
+  {
+   "group": "Foundation",
+   "item": "Engine",
+   "state": "confirmed",
+   "choice": "Cummins (Diesel)",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "kickoff-design-meeting",
+   "processId": 1,
+   "flags": [
+    "SAMPLE"
+   ]
+  },
+  {
+   "group": "Foundation",
+   "item": "Ram trim",
+   "state": "open",
+   "milestoneId": "kickoff-design-meeting",
+   "processId": 1,
+   "flags": [
+    "SAMPLE"
+   ],
+   "note": "Chosen with your dealership; any trim is eligible. Sample: details pending."
+  },
+  {
+   "group": "Foundation",
+   "item": "Build number",
+   "state": "confirmed",
+   "choice": "Build #67",
+   "confirmedDate": "2025-12-02",
+   "confirmedWith": "Sample Concierge",
+   "processId": 1
+  },
+  {
+   "group": "Foundation",
+   "item": "VIN",
+   "state": "confirmed",
+   "choice": "1SAMPLE00TH000067",
+   "confirmedDate": "2027-04-12",
+   "confirmedWith": "Sample Concierge",
+   "processId": 1,
+   "flags": [
+    "SAMPLE"
+   ],
+   "note": "Sample VIN, not a real vehicle."
+  },
+  {
+   "group": "Exterior",
+   "item": "Paint color",
+   "state": "confirmed",
+   "choice": "Sample stone (placeholder color)",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-color",
+   "processId": 8,
+   "flags": [
+    "PLACEHOLDER"
+   ]
+  },
+  {
+   "group": "Exterior",
+   "item": "Wheels and tires",
+   "state": "confirmed",
+   "choice": "AEV 18\" Salta XD Wheels; BFGoodrich 40\" HD-Terrain TA/KT tire",
+   "processId": 2,
+   "note": "Included."
+  },
+  {
+   "group": "Exterior",
+   "item": "20,000 lb Front Winch*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-accessories",
+   "processId": 20
+  },
+  {
+   "group": "Exterior",
+   "item": "AEV 7000 Series LED Off-Road Lights*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-accessories",
+   "processId": 20
+  },
+  {
+   "group": "Exterior",
+   "item": "AEV Intercooler Skid Plate*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-accessories",
+   "processId": 20
+  },
+  {
+   "group": "Exterior",
+   "item": "AEV Snorkel*",
+   "state": "revised",
+   "choice": "Ordered",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-accessories",
+   "processId": 20,
+   "history": [
+    {
+     "choice": "Not ordered",
+     "date": "2026-01-22",
+     "with": "Sample Concierge"
+    }
+   ]
+  },
+  {
+   "group": "Exterior",
+   "item": "Upper Steel Rub Rails*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-accessories",
+   "processId": 20
+  },
+  {
+   "group": "Exterior",
+   "item": "AEV Front Brush Guard*",
+   "state": "confirmed",
+   "choice": "Not ordered",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-accessories",
+   "processId": 20
+  },
+  {
+   "group": "Exterior",
+   "item": "Aluminum Exterior Storage Box*",
+   "state": "confirmed",
+   "choice": "Not ordered",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-accessories",
+   "processId": 20
+  },
+  {
+   "group": "Exterior",
+   "item": "AEV Expedition Recovery Kit*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-05-24",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "exterior-accessories",
+   "processId": 23,
+   "note": "The AEV Trail Recovery Kit is included."
+  },
+  {
+   "group": "Interior",
+   "item": "Cabinet finish",
+   "state": "confirmed",
+   "choice": "Tan interior with light oak",
+   "confirmedDate": "2027-04-21",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "cabinet-countertop-materials",
+   "processId": 21,
+   "flags": [
+    "SAMPLE"
+   ]
+  },
+  {
+   "group": "Interior",
+   "item": "Countertop",
+   "state": "confirmed",
+   "choice": "Placeholder countertop",
+   "confirmedDate": "2027-04-21",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "cabinet-countertop-materials",
+   "processId": 21,
+   "flags": [
+    "PLACEHOLDER"
+   ],
+   "note": "Material not published."
+  },
+  {
+   "group": "Interior",
+   "item": "Upholstery",
+   "state": "confirmed",
+   "choice": "Tan (sample)",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "upholstery",
+   "processId": 22,
+   "flags": [
+    "INFERRED",
+    "PLACEHOLDER"
+   ]
+  },
+  {
+   "group": "Interior",
+   "item": "Integrated Truck-to-House Pass Through w/ Insulated and Sound Deadening Cover*",
+   "state": "confirmed",
+   "choice": "Yes",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "pass-through",
+   "processId": 10
+  },
+  {
+   "group": "Interior",
+   "item": "Toilet (Cassette, Composting, or Dry Flush)",
+   "state": "confirmed",
+   "choice": "Composting",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "toilet-type",
+   "processId": 14,
+   "flags": [
+    "SAMPLE"
+   ]
+  },
+  {
+   "group": "Interior",
+   "item": "AEV Leather / CORDURA Interior*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "kickoff-design-meeting",
+   "processId": 2
+  },
+  {
+   "group": "Interior",
+   "item": "Digital Rearview Mirror*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2026-01-22",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "kickoff-design-meeting",
+   "processId": 2
+  },
+  {
+   "group": "Systems",
+   "item": "Solar: up to 600watts",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "wiring-options",
+   "processId": 13
+  },
+  {
+   "group": "Systems",
+   "item": "48v Air Conditioning*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "wiring-options",
+   "processId": 15
+  },
+  {
+   "group": "Systems",
+   "item": "Heated Floors*",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "wiring-options",
+   "processId": 15
+  },
+  {
+   "group": "Systems",
+   "item": "Starlink",
+   "state": "confirmed",
+   "choice": "Ordered",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "wiring-options",
+   "processId": 17
+  },
+  {
+   "group": "Systems",
+   "item": "Swivel Mounted 32\" LED TV*",
+   "state": "confirmed",
+   "choice": "Not ordered",
+   "confirmedDate": "2027-06-23",
+   "confirmedWith": "Sample Concierge",
+   "milestoneId": "wiring-options",
+   "processId": 19
+  }
+ ],
+ "letters": [
+  {
+   "id": "l-2027-09-01",
+   "date": "2027-09-01",
+   "position": 8,
+   "author": "Sample Concierge",
+   "body": "Your shell is in paint. We are in Phase 2, Build the carbon fiber shell: 5 of 8 processes signed off. In August your shell was laid up, infused in one piece, and post-cured; the photos are on the line below. The first color panel did not match your approved sample in daylight, so we are re-spraying it this week. Your handover window does not change. Next come the bonded cabinet bulkheads and mounting your house on the Torsion-Free System. No decisions are open.",
+   "photo": "media/ribbon/p08.webp"
+  },
+  {
+   "id": "l-2027-08-01",
+   "date": "2027-08-01",
+   "position": 5,
+   "author": "Sample Concierge",
+   "body": "Phase 2 is under way: 2 of 8 processes signed off. Your foam core was machined and 288 hard points were set into it, with no through-bolts. This week your shell is laid up dry in carbon fiber, then infused in one piece. I will post your raw shell the day it comes out of the mold. Nothing is waiting on you."
+  },
+  {
+   "id": "l-2027-07-01",
+   "date": "2027-07-01",
+   "position": 2,
+   "author": "Sample Concierge",
+   "body": "Your chassis arrived in Reno on June 28, on its 40 inch tires, and it has been checked in. Your shop work has started. Metal fab is welding your subframe rails this week, and your foam core kit is next on the CNC; one core kit takes over 200 hours of machining. Every decision is confirmed, so nothing is waiting on you. From here you will see photos of your own truck on the line."
+  },
+  {
+   "id": "l-2027-04-01",
+   "date": "2027-04-01",
+   "position": 1,
+   "author": "Sample Concierge",
+   "body": "Your truck has been ordered through the dealership, and AEV's Prospector XL build-out is next. This month is your material selection for cabinets and countertops, decide by April 30. I will send the sample finishes and hold a call on the 21st. In May we confirm exterior accessories, and in June we hold the final review before your truck enters the shop. Each of these is on the line below with its date."
+  },
+  {
+   "id": "l-2026-02-01",
+   "date": "2026-02-01",
+   "position": 1,
+   "author": "Sample Concierge",
+   "body": "Your kickoff choices are filed in Your Specification: Crew Cab, Cummins diesel, the pass-through, and a composting toilet. This is a quiet stretch for your truck: your build holds its place in the production schedule while the shop works on the builds ahead of yours. I will still write on the first of every month so you always know where things stand. Nothing is waiting on you."
+  },
+  {
+   "id": "l-2025-12-02",
+   "date": "2025-12-02",
+   "position": 1,
+   "author": "Sample Concierge",
+   "body": "Welcome. Your deposit is received and your purchasing agreement is signed, so Build #67 now holds a place in our production schedule. I am your Build Concierge for the whole build: one person, one number. In January we hold your kickoff and design meeting, where you choose your engine, cab, and major options. I will send a short list of what to think about beforehand. There is nothing to do before then."
+  }
+ ],
+ "weekly": [
+  {
+   "id": "w-2027-09-01",
+   "date": "2027-09-01",
+   "position": 8,
+   "process": 8,
+   "text": "Your first color panel is being re-sprayed to match your approved sample.",
+   "next": "Glass and hatches.",
+   "photo": null
+  },
+  {
+   "id": "w-2027-08-30",
+   "date": "2027-08-30",
+   "position": 8,
+   "process": 8,
+   "text": "Your shell went into the paint booth.",
+   "next": "Glass and hatches.",
+   "photo": "media/ribbon/p08.webp"
+  },
+  {
+   "id": "w-2027-08-14",
+   "date": "2027-08-14",
+   "position": 7,
+   "process": 7,
+   "text": "Your raw shell came out of the mold this week.",
+   "next": "Paint, glass, and hatches.",
+   "photo": "media/proof/p07-raw-shell.webp"
+  },
+  {
+   "id": "w-2027-08-10",
+   "date": "2027-08-10",
+   "position": 6,
+   "process": 6,
+   "text": "Your shell was infused this week.",
+   "next": "Demold and post-cure.",
+   "photo": "media/proof/p06-infusion.webp"
+  },
+  {
+   "id": "w-2027-08-05",
+   "date": "2027-08-05",
+   "position": 5,
+   "process": 5,
+   "text": "Your shell was laid up in carbon fiber this week.",
+   "next": "Vacuum infusion.",
+   "photo": "media/proof/p05-layup.webp"
+  },
+  {
+   "id": "w-2027-07-30",
+   "date": "2027-07-30",
+   "position": 4,
+   "process": 4,
+   "text": "Hard points for your truck were set this week.",
+   "next": "Dry layup.",
+   "photo": "media/proof/p04-hard-points.webp"
+  },
+  {
+   "id": "w-2027-07-26",
+   "date": "2027-07-26",
+   "position": 3,
+   "process": 3,
+   "text": "Your shell's foam core finished machining this week.",
+   "next": "Hard points.",
+   "photo": "media/proof/p03-foam-core.webp"
+  },
+  {
+   "id": "w-2027-07-06",
+   "date": "2027-07-06",
+   "position": 2,
+   "process": 2,
+   "text": "Your subframe rails were welded in house.",
+   "next": "Design-and-engineering sign-off.",
+   "photo": "media/proof/p02-subframe.webp"
+  },
+  {
+   "id": "w-2027-06-28",
+   "date": "2027-06-28",
+   "position": 2,
+   "process": 2,
+   "text": "Your chassis arrived in Reno this week.",
+   "next": "Subframe rails.",
+   "photo": "media/ribbon/p02.webp"
+  },
+  {
+   "id": "w-2027-05-17",
+   "date": "2027-05-17",
+   "position": 1,
+   "process": 1,
+   "text": "Your truck is in the AEV build-out.",
+   "next": "The trip to Reno.",
+   "photo": null
+  },
+  {
+   "id": "w-2027-04-12",
+   "date": "2027-04-12",
+   "position": 1,
+   "process": 1,
+   "text": "Your truck has been ordered.",
+   "next": "AEV's Prospector XL build-out.",
+   "photo": null
+  },
+  {
+   "id": "w-2026-01-22",
+   "date": "2026-01-22",
+   "position": 1,
+   "process": 1,
+   "text": "Your kickoff and design meeting is done; your choices are in Your Specification.",
+   "next": "Your place in the production schedule.",
+   "photo": null
+  },
+  {
+   "id": "w-2025-12-02",
+   "date": "2025-12-02",
+   "position": 1,
+   "process": 1,
+   "text": "Your deposit is confirmed and your purchasing agreement is signed.",
+   "next": "Your kickoff and design meeting.",
+   "photo": null
+  }
+ ],
+ "qcLedger": {
+  "flags": [
+   "ASSUMPTION",
+   "PROPOSAL"
+  ],
+  "note": "TruckHouse's QC process is not published. This ledger is a draft structure for discussion, not TruckHouse's checklist. Public pattern: Galati Yachts names a Quality Control Captain for each client build.",
+  "patternSource": "https://www.galatiyachts.com/yachting-news/my-build-dashboard/",
+  "rows": [
+   {
+    "system": "Power and charging",
+    "result": "pending"
+   },
+   {
+    "system": "Water and hot water",
+    "result": "pending"
+   },
+   {
+    "system": "Climate",
+    "result": "pending"
+   },
+   {
+    "system": "Controls",
+    "result": "pending"
+   },
+   {
+    "system": "Seals",
+    "result": "pending"
+   },
+   {
+    "system": "Road and trail test",
+    "result": "pending"
+   }
+  ]
+ },
+ "handover": {
+  "flags": [
+   "PROPOSAL"
+  ],
+  "note": "TruckHouse's real handover process is not published. This plan is a draft until TruckHouse confirms it.",
+  "invitation": null,
+  "invitationRule": "Your invitation appears here two weeks before handover, with the place, the time, who will be there, and how long it takes.",
+  "walkthrough": [
+   {
+    "item": "Power and charging",
+    "done": false
+   },
+   {
+    "item": "Water and hot water",
+    "done": false
+   },
+   {
+    "item": "Climate",
+    "done": false
+   },
+   {
+    "item": "Controls",
+    "done": false
+   },
+   {
+    "item": "Awnings and accessories",
+    "done": false
+   },
+   {
+    "item": "Recovery gear",
+    "done": false
+   }
+  ],
+  "buildBook": {
+   "title": "Owner's build book",
+   "src": "media/docs/build-book-sample.pdf",
+   "placeholder": true,
+   "note": "Your specification, the decision record, the full photographic record, serial numbers of major components, and the names of the people who built your truck."
+  },
+  "first90": "Your concierge's direct line stays open. Your concierge will walk you through service and warranty at handover.",
+  "patternSources": [
+   "https://www.yachtingnews.com/cantiere-del-pardo-2027/",
+   "https://newsroom.bugatti.com/en/press-releases/bugatti-sur-mesure-official-customization-program"
+  ]
+ },
+ "materials": {
+  "strip": [
+   {
+    "id": "paint",
+    "label": "Exterior paint",
+    "specItem": "Paint color",
+    "image": "media/swatches/paint-stone.webp"
+   },
+   {
+    "id": "cabinet",
+    "label": "Cabinet finish",
+    "specItem": "Cabinet finish",
+    "image": "media/swatches/oak.webp"
+   },
+   {
+    "id": "countertop",
+    "label": "Countertop",
+    "specItem": "Countertop",
+    "image": "media/swatches/countertop.webp"
+   },
+   {
+    "id": "upholstery",
+    "label": "Upholstery",
+    "specItem": "Upholstery",
+    "image": "media/swatches/upholstery.webp"
+   }
+  ],
+  "panels": [
+   {
+    "id": "monocoque",
+    "title": "Vacuum-infused carbon fiber monocoque",
+    "caption": "Foam and carbon, two inches thick, so the heat stays where you put it on a cold night.",
+    "fact": "Vacuum-Infused Monocoque Carbon Fiber House. Carbon, structural foam core, then more carbon, nominally 2 inches thick.",
+    "sources": [
+     "https://www.truckhouse.co/bcr",
+     "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    ],
+    "image": "media/materials/m1-monocoque.webp",
+    "process": 7
+   },
+   {
+    "id": "foam",
+    "title": "Aerospace-grade structural foam core",
+    "caption": "Every curve of your shell is cut to net shape before a single ply goes on.",
+    "fact": "Aerospace grade structural foam core of varying densities and thicknesses, machined at over 200 hours per core kit.",
+    "sources": [
+     "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    ],
+    "image": "media/materials/m2-foam.webp",
+    "process": 3
+   },
+   {
+    "id": "weave",
+    "title": "The weave",
+    "caption": "Fiber laid where the loads run, so the shell stays quiet and rigid on a washboard road.",
+    "fact": "Biaxial plus and minus 45 degree carbon and 2x2 twill, stacked into a quad stack, laid up dry, then infused with degassed epoxy.",
+    "sources": [
+     "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    ],
+    "image": "media/materials/m3-weave.webp",
+    "process": 5
+   },
+   {
+    "id": "hardpoints",
+    "title": "Hard points, not holes",
+    "caption": "Nothing bolts through the foam, so no cold bridge reaches inside on a winter night.",
+    "fact": "288 exterior fasteners into stainless steel threaded inserts infused into the shell, zero cold bridge.",
+    "sources": [
+     "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    ],
+    "image": "media/materials/m4-hardpoints.webp",
+    "process": 4
+   },
+   {
+    "id": "cabinetry",
+    "title": "Molded cabinetry and real wood",
+    "caption": "Real wood under your hand, without the weight of solid wood on the trail.",
+    "fact": "Molded Single-Piece Cabinetry: vacuum-infused composite cabinets faced with hand-sawn thermally modified ash. A bathroom door of about 20 lb instead of about 120 lb in solid wood.",
+    "sources": [
+     "https://www.truckhouse.co/bcr",
+     "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    ],
+    "image": "media/materials/m5-cabinetry.webp",
+    "process": 21
+   },
+   {
+    "id": "finish",
+    "title": "Finish",
+    "caption": "Your shell wears the same color as your truck, so the two read as one machine.",
+    "fact": "Shells are post-cured, then primed, sanded, and painted to match the truck in custom colors, not bedlined.",
+    "sources": [
+     "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+    ],
+    "image": "media/materials/m6-finish.webp",
+    "process": 8
+   },
+   {
+    "id": "glass",
+    "title": "Glass and light",
+    "caption": "The view comes inside; the cold and the dust stay out.",
+    "fact": "Frameless Safari-Style Dual-Pane Glass Windows and an Oversized Skylight.",
+    "sources": [
+     "https://www.truckhouse.co/bcr"
+    ],
+    "image": "media/materials/m7-glass.webp",
+    "process": 8
+   }
+  ],
+  "notPublished": "Carbon fabric weights, foam brand and exact densities, resin brand, paint system and brand, insulation R-value, and window brand are not published and are not shown."
+ },
+ "studio": {
+  "glb": "media/truck67-placeholder.glb",
+  "glbBytes": null,
+  "turntable": {
+   "pattern": "media/turntable/tt-{nn}.webp",
+   "count": 36,
+   "width": 1200,
+   "height": 675
+  },
+  "label": "PLACEHOLDER 3D MODEL",
+  "note": "Stylized stand-in built for this demo. No TruckHouse 3D model is published. Interior layout is generic, not the BCR floor plan.",
+  "hotspots": [
+   {
+    "id": "shell",
+    "label": "Vacuum-Infused Monocoque Carbon Fiber House",
+    "process": 7,
+    "layer": "shell"
+   },
+   {
+    "id": "hipr-foil",
+    "label": "HiPR Foils",
+    "process": 7,
+    "layer": "shell"
+   },
+   {
+    "id": "windows",
+    "label": "Frameless Safari-Style Dual-Pane Glass Windows",
+    "process": 8,
+    "layer": "shell"
+   },
+   {
+    "id": "storage-compartments",
+    "label": "Exterior Storage Compartments w/ Carbon Fiber Doors",
+    "process": 8,
+    "layer": "shell"
+   },
+   {
+    "id": "wheels-tires",
+    "label": "AEV 18\" Salta XD Wheels, BFGoodrich 40\" HD-Terrain TA/KT",
+    "process": 2,
+    "layer": "all"
+   },
+   {
+    "id": "winch",
+    "label": "20,000 lb Front Winch*",
+    "process": 20,
+    "layer": "all",
+    "option": "winch"
+   },
+   {
+    "id": "hard-points",
+    "label": "Stainless steel hard points (288)",
+    "process": 4,
+    "layer": "structure"
+   },
+   {
+    "id": "torsion-free",
+    "label": "Torsion-Free System",
+    "process": 10,
+    "layer": "structure"
+   },
+   {
+    "id": "pass-through",
+    "label": "Integrated Truck-to-House Pass Through*",
+    "process": 10,
+    "layer": "structure",
+    "option": "passThrough"
+   },
+   {
+    "id": "battery",
+    "label": "10,240Wh Lithium Battery Bank",
+    "process": 13,
+    "layer": "systems"
+   },
+   {
+    "id": "solar",
+    "label": "Solar: up to 600watts",
+    "process": 13,
+    "layer": "systems",
+    "option": "solar600"
+   },
+   {
+    "id": "hydronic",
+    "label": "Integrated Hydronic Heating (Furnace & Water)",
+    "process": 15,
+    "layer": "systems"
+   },
+   {
+    "id": "wet-bath",
+    "label": "Wet Bath with Shower and Toilet",
+    "process": 18,
+    "layer": "interior"
+   },
+   {
+    "id": "galley",
+    "label": "Induction Cooktop and Marine Grade Drawer Fridge and Freezer",
+    "process": 19,
+    "layer": "interior"
+   },
+   {
+    "id": "king-bed",
+    "label": "Cabover King Bed (76\" x 80\")",
+    "process": 22,
+    "layer": "interior"
+   }
+  ],
+  "layers": [
+   {
+    "id": "all",
+    "label": "All"
+   },
+   {
+    "id": "shell",
+    "label": "Shell"
+   },
+   {
+    "id": "structure",
+    "label": "Structure"
+   },
+   {
+    "id": "systems",
+    "label": "Systems"
+   },
+   {
+    "id": "interior",
+    "label": "Interior"
+   }
+  ]
+ },
+ "ribbon": {
+  "angle": "front-three-quarter-driver",
+  "frames": [
+   {
+    "process": 1,
+    "src": "media/ribbon/p01.webp"
+   },
+   {
+    "process": 2,
+    "src": "media/ribbon/p02.webp"
+   },
+   {
+    "process": 3,
+    "src": "media/ribbon/p03.webp"
+   },
+   {
+    "process": 4,
+    "src": "media/ribbon/p04.webp"
+   },
+   {
+    "process": 5,
+    "src": "media/ribbon/p05.webp"
+   },
+   {
+    "process": 6,
+    "src": "media/ribbon/p06.webp"
+   },
+   {
+    "process": 7,
+    "src": "media/ribbon/p07.webp"
+   },
+   {
+    "process": 8,
+    "src": "media/ribbon/p08.webp"
+   },
+   {
+    "process": 9,
+    "src": "media/ribbon/p09.webp"
+   },
+   {
+    "process": 10,
+    "src": "media/ribbon/p10.webp"
+   },
+   {
+    "process": 11,
+    "src": "media/ribbon/p11.webp"
+   },
+   {
+    "process": 12,
+    "src": "media/ribbon/p12.webp"
+   },
+   {
+    "process": 13,
+    "src": "media/ribbon/p13.webp"
+   },
+   {
+    "process": 14,
+    "src": "media/ribbon/p14.webp"
+   },
+   {
+    "process": 15,
+    "src": "media/ribbon/p15.webp"
+   },
+   {
+    "process": 16,
+    "src": "media/ribbon/p16.webp"
+   },
+   {
+    "process": 17,
+    "src": "media/ribbon/p17.webp"
+   },
+   {
+    "process": 18,
+    "src": "media/ribbon/p18.webp"
+   },
+   {
+    "process": 19,
+    "src": "media/ribbon/p19.webp"
+   },
+   {
+    "process": 20,
+    "src": "media/ribbon/p20.webp"
+   },
+   {
+    "process": 21,
+    "src": "media/ribbon/p21.webp"
+   },
+   {
+    "process": 22,
+    "src": "media/ribbon/p22.webp"
+   },
+   {
+    "process": 23,
+    "src": "media/ribbon/p23.webp"
+   },
+   {
+    "process": 24,
+    "src": "media/ribbon/p24.webp"
+   },
+   {
+    "process": 25,
+    "src": "media/ribbon/delivered.webp"
+   }
+  ],
+  "emptyText": "Your first frame is taken when your truck arrives.",
+  "note": "Stations 3 to 9 show your shell on its shop dolly. It meets your truck at process 10."
+ },
+ "finale": {
+  "title": "The road starts here.",
+  "image": "media/finale/handoff.webp",
+  "alt": "The finished truck at dusk on a desert road, lights on, the house glowing warm through its windows."
+ },
+ "mediaRegister": [
+  {
+   "id": "glb",
+   "where": "3D studio and scroll story",
+   "file": "media/truck67-placeholder.glb",
+   "label": "PLACEHOLDER 3D MODEL",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "A real TruckHouse model or CAD export (not published)."
+  },
+  {
+   "id": "turntable",
+   "where": "3D studio fallback",
+   "file": "media/turntable/tt-00.webp to tt-35.webp",
+   "label": "PLACEHOLDER 3D MODEL",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "story",
+   "where": "Scroll story stills, reduced motion and no-WebGL",
+   "file": "media/story/story-0.webp to story-6.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "hero-finale",
+   "where": "Handoff finale",
+   "file": "media/finale/handoff.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "4wdTalk, Nov 4, 2026: \"The BCR away from pavement on a high desert road\" (Photo: TruckHouse)."
+  },
+  {
+   "id": "ribbon",
+   "where": "Build ribbon and own-truck hero shots",
+   "file": "media/ribbon/p01.webp to p24.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "Photos of the customer's own truck from the five locked angles."
+  },
+  {
+   "id": "vin-plate",
+   "where": "Process 1",
+   "file": "media/proof/p01-vin-plate.webp",
+   "label": "Sample VIN, not a real vehicle",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "subframe",
+   "where": "Process 2",
+   "file": "media/proof/p02-subframe.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "Autodesk Shop Talk tour, metal fab department (video still, rights pending)."
+  },
+  {
+   "id": "foam-core",
+   "where": "Process 3",
+   "file": "media/proof/p03-foam-core.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "Autodesk Shop Talk tour, foam and core kitting (video still, rights pending)."
+  },
+  {
+   "id": "hard-points",
+   "where": "Process 4",
+   "file": "media/proof/p04-hard-points.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "etched-67",
+   "where": "Process 4",
+   "file": "media/proof/p04-etched-67.mp4",
+   "label": "Demo concept: etched build number. Placeholder video.",
+   "status": "Requested demo concept; not confirmed in the Autodesk tour",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "layup",
+   "where": "Process 5",
+   "file": "media/proof/p05-layup.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "Autodesk Shop Talk tour, composites department (video still, rights pending)."
+  },
+  {
+   "id": "infusion",
+   "where": "Process 6",
+   "file": "media/proof/p06-infusion.mp4",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "raw-shell",
+   "where": "Process 7 raw shell moment",
+   "file": "media/proof/p07-raw-shell.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "rep-bulkheads",
+   "where": "Process 9, coming up next",
+   "file": "media/proof/rep-p09-bulkheads.webp",
+   "label": "Representative, not your truck. PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "GearJunkie interior reveal, Aug 30, 2024 (Photo/TruckHouse), rights pending."
+  },
+  {
+   "id": "materials",
+   "where": "Materials showcase",
+   "file": "media/materials/m1-monocoque.webp to m7-glass.webp",
+   "label": "PLACEHOLDER",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "TruckHouse BCR page photos and tour stills, rights pending."
+  },
+  {
+   "id": "swatches",
+   "where": "Your materials strip and check-in 4",
+   "file": "media/swatches/*.webp, media/checkin/*.webp",
+   "label": "PLACEHOLDER (sample finishes)",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "portrait",
+   "where": "Letter, hero, footer",
+   "file": "media/people/concierge.svg",
+   "label": "Sample portrait",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "suggestedReplacement": "A portrait of the named Build Concierge, if TruckHouse names one."
+  },
+  {
+   "id": "qc-pdf",
+   "where": "Process 23",
+   "file": "media/docs/qc-ledger-sample.pdf",
+   "label": "Sample document. Placeholder.",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "build-book",
+   "where": "Handoff finale and Owner's Archive",
+   "file": "media/docs/build-book-sample.pdf",
+   "label": "Sample document. Placeholder.",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  },
+  {
+   "id": "spec-pdf",
+   "where": "Your Specification",
+   "file": "media/docs/specification-sample.pdf",
+   "label": "Sample document. Placeholder.",
+   "status": "Placeholder",
+   "rights": "Generated for this demo by Seth Quest; no third-party rights."
+  }
+ ],
+ "truckhousePhotoInventory": [
+  {
+   "page": "https://www.truckhouse.co/bcr",
+   "title": "TruckHouse BCR page",
+   "count": 7,
+   "credit": "TruckHouse (site)",
+   "rights": "TruckHouse photo, rights pending. Representative, not your truck.",
+   "items": [
+    "A1_04111.jpg (Exterior Gallery)",
+    "IMG_0602.jpg (Interior Gallery)",
+    "DSC_0172.jpg (Seamless Connectivity)",
+    "A4X00914.jpg (Torsion Management)",
+    "A1_03853.jpg (closing banner)",
+    "Two video thumbnails"
+   ],
+   "note": "The Exterior and Interior Galleries link to further images that were not individually inventoried."
+  },
+  {
+   "page": "https://www.truckhouse.co",
+   "title": "TruckHouse home page",
+   "count": 6,
+   "credit": "TruckHouse (site)",
+   "rights": "TruckHouse photo, rights pending. Representative, not your truck.",
+   "items": [
+    "A4X00895.jpg (header)",
+    "A1_04602-3.jpg and A4X00801.jpg (Introducing the all-new carbon BCR)",
+    "DSC_4167.jpg and A4X00162.jpg (Efficient Design)",
+    "A4X00568.jpg (American Manufacturing)"
+   ],
+   "note": "Plus one YouTube thumbnail in Trusted Collaboration."
+  },
+  {
+   "page": "https://www.truckhouse.co/about",
+   "title": "TruckHouse About",
+   "count": 3,
+   "credit": "TruckHouse (site)",
+   "rights": "TruckHouse photo, rights pending. Representative, not your truck.",
+   "items": [
+    "Lola the Dog 1987 Sunrader.webp",
+    "_DSC2140.JPG (Our Mission)",
+    "BCT2 (1).jpeg (2020 BCT launch)"
+   ],
+   "note": "Not BCR photos."
+  },
+  {
+   "page": "https://www.truckhouse.co/faq",
+   "title": "TruckHouse FAQ",
+   "count": 0,
+   "credit": null,
+   "rights": null,
+   "items": [],
+   "note": "No photos in the page body."
+  },
+  {
+   "page": "https://www.prnewswire.com/news-releases/truckhouse-unveils-a-new-state-of-the-art-carbon-fiber-expedition-vehicle-in-collaboration-with-american-expedition-vehicles-aev-301866006.html",
+   "title": "PR Newswire, Jun 28, 2023",
+   "count": 1,
+   "credit": "None shown",
+   "rights": "TruckHouse photo, rights pending. Representative, not your truck.",
+   "items": [
+    "TruckHouse_Launch_BCR.jpg"
+   ]
+  },
+  {
+   "page": "https://www.prnewswire.com/news-releases/truckhouse-redefines-expedition-luxury-with-the-carbon-bcr-a-masterpiece-of-innovation-and-elegance-302229287.html",
+   "title": "PR Newswire, Aug 23, 2024",
+   "count": 2,
+   "credit": "None shown",
+   "rights": "TruckHouse photo, rights pending. Representative, not your truck.",
+   "items": [
+    "TruckHouse_BCR_Vehicle.jpg",
+    "TruckHouse_BCR_Interior_Dinette.jpg (rear U-shaped dinette)"
+   ]
+  },
+  {
+   "page": "https://gearjunkie.com/camper-rv/truckhouse-carbon-bcr-interior-revealed",
+   "title": "GearJunkie interior reveal, Aug 30, 2024",
+   "count": 6,
+   "credit": "Photo/TruckHouse",
+   "rights": "TruckHouse photo, rights pending. Representative, not your truck.",
+   "items": [
+    "GJTruckHouseBCTInteriorLead-00617.jpg",
+    "GJTruckhouseBCR-4-2-scaled.jpg",
+    "DJI_20240821_203707_271.jpg",
+    "DJI_20240821_203543_402.jpg",
+    "IMG_0602.jpg",
+    "IMG_0598.jpg"
+   ]
+  },
+  {
+   "page": "https://gearjunkie.com/camper-rv/truckhouse-research-development-moab-mission",
+   "title": "GearJunkie, Moab trail testing",
+   "count": 18,
+   "credit": "3 credited TruckHouse, 15 credited Sinuhe Xavier",
+   "rights": "Rights pending with TruckHouse and with the credited photographer. Representative, not your truck.",
+   "items": [
+    "18 trail photos; image URLs were not exposed in the page text"
+   ],
+   "note": "Prototype trucks on Behind the Rocks, Long Canyon, Poison Spider, and Hell's Revenge."
+  },
+  {
+   "page": "https://www.truckcamperadventure.com/the-truckhouse-dcr-is-a-4wd-carbon-fiber-expedition-camper-built-to-go-where-others-cant/",
+   "title": "Truck Camper Adventure, Nov 2, 2026",
+   "count": 10,
+   "credit": "None shown",
+   "rights": "TruckHouse photo, rights pending. Representative, not your truck.",
+   "items": [
+    "Copy-of-382A5628 (lead)",
+    "A1_04148copy",
+    "A1_04047copy",
+    "SXR09673-Solar",
+    "Copy-of-IMG_0721",
+    "Copy-of-IMG_9837-Pano",
+    "Copy-of-IMG_0700",
+    "Copy-of-382A4672",
+    "Copy-of-IMG_7682",
+    "Copy-of-IMG_7292"
+   ]
+  },
+  {
+   "page": "https://www.4wdtalk.com/truckhouse-bcr-carbon-camper/",
+   "title": "4wdTalk, Nov 4, 2026",
+   "count": 3,
+   "credit": "Photo: TruckHouse",
+   "rights": "TruckHouse photo, rights pending. Representative, not your truck.",
+   "items": [
+    "truckhouse-bcr-carbon-camper-hero (coastal sand dune)",
+    "truckhouse-bcr-weight-tires (beach, surf camp)",
+    "truckhouse-bcr-power-heat (high desert road)"
+   ],
+   "note": "Five product thumbnails on the page are not TruckHouse photos and are excluded."
+  },
+  {
+   "page": "https://www.youtube.com/watch?v=LdnUbd-wN0g",
+   "title": "YouTube: BCR Official Exterior Walkthrough",
+   "count": 0,
+   "video": true,
+   "credit": "TruckHouse",
+   "rights": "Video stills: rights pending.",
+   "items": []
+  },
+  {
+   "page": "https://www.youtube.com/watch?v=nQx_3B6R13M",
+   "title": "YouTube: BCR Official Interior Walkthrough",
+   "count": 0,
+   "video": true,
+   "credit": "TruckHouse",
+   "rights": "Video stills: rights pending.",
+   "items": []
+  },
+  {
+   "page": "https://www.youtube.com/watch?v=FXecTSgxFLM",
+   "title": "YouTube: BCR walkaround, Overland Expo West 2024",
+   "count": 0,
+   "video": true,
+   "credit": "Not checked",
+   "rights": "Video stills: rights pending.",
+   "items": []
+  },
+  {
+   "page": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
+   "title": "YouTube: Autodesk Shop Talk factory tour with Matt Linder",
+   "count": 0,
+   "video": true,
+   "credit": "Autodesk",
+   "rights": "Video stills: rights pending with Autodesk and TruckHouse. Never caption tour footage as the customer's truck.",
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "id": "bcr",
+   "title": "TruckHouse BCR page: specifications, dimensions, price, deposit",
+   "url": "https://www.truckhouse.co/bcr"
+  },
+  {
+   "id": "faq",
+   "title": "TruckHouse FAQ: chassis, purchase process, options, test drives, sales contact",
+   "url": "https://www.truckhouse.co/faq"
+  },
+  {
+   "id": "purchase",
+   "title": "TruckHouse How to Purchase: $50,000 deposit and purchasing agreement",
+   "url": "https://www.truckhouse.co/how-to-purchase"
+  },
+  {
+   "id": "about",
+   "title": "TruckHouse About: founders",
+   "url": "https://www.truckhouse.co/about"
+  },
+  {
+   "id": "home",
+   "title": "TruckHouse home page: field-tested",
+   "url": "https://www.truckhouse.co"
+  },
+  {
+   "id": "downloads",
+   "title": "TruckHouse Downloads (no spec sheet found on Dec 2, 2026)",
+   "url": "https://www.truckhouse.co/downloads"
+  },
+  {
+   "id": "tour",
+   "title": "Autodesk Shop Talk factory tour with Matt Linder, Oct 7, 2026",
+   "url": "https://www.youtube.com/watch?v=ys3z1c4LtyE"
+  },
+  {
+   "id": "rnr",
+   "title": "Reno News & Review, Aug 27, 2026",
+   "url": "https://renonr.com/2026/08/27/on-nevada-business-truckhouse-the-nations-premiere-overland-truck-builder-is-based-here-in-reno/"
+  },
+  {
+   "id": "tca",
+   "title": "Truck Camper Adventure, Nov 2, 2026",
+   "url": "https://www.truckcamperadventure.com/the-truckhouse-dcr-is-a-4wd-carbon-fiber-expedition-camper-built-to-go-where-others-cant/"
+  },
+  {
+   "id": "ram",
+   "title": "RAM, 2026 Ram 3500 Chassis Cab 4x4 engine performance",
+   "url": "https://www.ramtrucks.com/towing/engine-performance/2026/ram-chassis-cab-3500-4x4.html"
+  },
+  {
+   "id": "galati",
+   "title": "Galati Yachts, My Build dashboard (client experience pattern)",
+   "url": "https://www.galatiyachts.com/yachting-news/my-build-dashboard/"
+  },
+  {
+   "id": "pardo",
+   "title": "Cantiere del Pardo owner experience (client experience pattern)",
+   "url": "https://www.yachtingnews.com/cantiere-del-pardo-2027/"
+  },
+  {
+   "id": "bugatti",
+   "title": "Bugatti Sur Mesure (client experience pattern)",
+   "url": "https://www.bugatti.com/en/about/sur-mesure"
+  },
+  {
+   "id": "bugattiPress",
+   "title": "Bugatti Sur Mesure press release (client experience pattern)",
+   "url": "https://newsroom.bugatti.com/en/press-releases/bugatti-sur-mesure-official-customization-program"
+  },
+  {
+   "id": "autoexpress",
+   "title": "Auto Express, Bugatti Sur Mesure sketch souvenir, Dec 24, 2023",
+   "url": "https://www.autoexpress.co.uk/bugatti/361754/man-who-shaped-bugatti-achim-anscheidt-explores-his-hypercar-legacy"
+  },
+  {
+   "id": "prn2023",
+   "title": "PR Newswire, Jun 28, 2023: BCR launch with AEV",
+   "url": "https://www.prnewswire.com/news-releases/truckhouse-unveils-a-new-state-of-the-art-carbon-fiber-expedition-vehicle-in-collaboration-with-american-expedition-vehicles-aev-301866006.html"
+  },
+  {
+   "id": "prn2024",
+   "title": "PR Newswire, Aug 23, 2024: interior debut, production begun",
+   "url": "https://www.prnewswire.com/news-releases/truckhouse-redefines-expedition-luxury-with-the-carbon-bcr-a-masterpiece-of-innovation-and-elegance-302229287.html"
+  },
+  {
+   "id": "gjInterior",
+   "title": "GearJunkie, Aug 30, 2024: interior reveal",
+   "url": "https://gearjunkie.com/camper-rv/truckhouse-carbon-bcr-interior-revealed"
+  },
+  {
+   "id": "gjMoab",
+   "title": "GearJunkie: Moab trail testing",
+   "url": "https://gearjunkie.com/camper-rv/truckhouse-research-development-moab-mission"
+  },
+  {
+   "id": "fourwd",
+   "title": "4wdTalk, Nov 4, 2026",
+   "url": "https://www.4wdtalk.com/truckhouse-bcr-carbon-camper/"
+  },
+  {
+   "id": "ytExterior",
+   "title": "YouTube: TruckHouse BCR Official Exterior Walkthrough",
+   "url": "https://www.youtube.com/watch?v=LdnUbd-wN0g"
+  },
+  {
+   "id": "ytInterior",
+   "title": "YouTube: TruckHouse BCR Official Interior Walkthrough",
+   "url": "https://www.youtube.com/watch?v=nQx_3B6R13M"
+  },
+  {
+   "id": "ytOE2024",
+   "title": "YouTube: BCR walkaround at Overland Expo West 2024",
+   "url": "https://www.youtube.com/watch?v=FXecTSgxFLM"
+  }
+ ],
+ "demo": {
+  "note": "Sample controls for demonstration only. They are not part of the client view.",
+  "snapshotPosition": 8,
+  "signedOff": {
+   "9": "2027-09-15",
+   "10": "2027-09-24",
+   "11": "2027-10-01",
+   "12": "2027-10-08",
+   "13": "2027-10-14",
+   "14": "2027-10-20",
+   "15": "2027-10-27",
+   "16": "2027-11-03",
+   "17": "2027-11-09",
+   "18": "2027-11-15",
+   "19": "2027-11-19",
+   "20": "2027-11-24",
+   "21": "2027-11-30",
+   "22": "2027-12-03",
+   "23": "2027-12-09",
+   "24": "2027-12-17",
+   "8": "2027-09-07"
+  },
+  "proof": {
+   "8": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p08.webp",
+     "caption": "Your truck after process 8, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 8.",
+     "date": "2027-09-07",
+     "posted": "2027-09-07",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "9": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p09.webp",
+     "caption": "Your truck after process 9, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 9.",
+     "date": "2027-09-15",
+     "posted": "2027-09-15",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "10": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p10.webp",
+     "caption": "Your truck after process 10, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 10.",
+     "date": "2027-09-24",
+     "posted": "2027-09-24",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "11": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p11.webp",
+     "caption": "Your truck after process 11, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 11.",
+     "date": "2027-10-01",
+     "posted": "2027-10-01",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "12": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p12.webp",
+     "caption": "Your truck after process 12, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 12.",
+     "date": "2027-10-08",
+     "posted": "2027-10-08",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "13": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p13.webp",
+     "caption": "Your truck after process 13, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 13.",
+     "date": "2027-10-14",
+     "posted": "2027-10-14",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "14": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p14.webp",
+     "caption": "Your truck after process 14, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 14.",
+     "date": "2027-10-20",
+     "posted": "2027-10-20",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "15": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p15.webp",
+     "caption": "Your truck after process 15, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 15.",
+     "date": "2027-10-27",
+     "posted": "2027-10-27",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "16": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p16.webp",
+     "caption": "Your truck after process 16, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 16.",
+     "date": "2027-11-03",
+     "posted": "2027-11-03",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "17": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p17.webp",
+     "caption": "Your truck after process 17, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 17.",
+     "date": "2027-11-09",
+     "posted": "2027-11-09",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "18": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p18.webp",
+     "caption": "Your truck after process 18, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 18.",
+     "date": "2027-11-15",
+     "posted": "2027-11-15",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "19": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p19.webp",
+     "caption": "Your truck after process 19, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 19.",
+     "date": "2027-11-19",
+     "posted": "2027-11-19",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "20": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p20.webp",
+     "caption": "Your truck after process 20, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 20.",
+     "date": "2027-11-24",
+     "posted": "2027-11-24",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "21": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p21.webp",
+     "caption": "Your truck after process 21, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 21.",
+     "date": "2027-11-30",
+     "posted": "2027-11-30",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "22": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p22.webp",
+     "caption": "Your truck after process 22, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 22.",
+     "date": "2027-12-03",
+     "posted": "2027-12-03",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "23": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p23.webp",
+     "caption": "Your truck after process 23, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 23.",
+     "date": "2027-12-09",
+     "posted": "2027-12-09",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ],
+   "24": [
+    {
+     "type": "photo",
+     "src": "media/ribbon/p24.webp",
+     "caption": "Your truck after process 24, same angle as every station.",
+     "alt": "Your truck at the locked front three-quarter angle after process 24.",
+     "date": "2027-12-17",
+     "posted": "2027-12-17",
+     "photographer": "Sample Photographer",
+     "angle": "front-three-quarter-driver",
+     "placeholder": true,
+     "representative": false
+    }
+   ]
+  },
+  "letters": [
+   {
+    "id": "d-2027-10-01",
+    "date": "2027-10-01",
+    "position": 12,
+    "author": "Sample Concierge",
+    "body": "Your house is on your truck. Phase 2 is signed off, all 8 processes. Phase 3 has begun: your plumbing is roughed in and the 48 volt wiring is going into the chases this week. Next are the battery bank and solar. The wiring options you locked in June are being built exactly as listed in Your Specification. No decisions are open."
+   },
+   {
+    "id": "d-2027-11-01",
+    "date": "2027-11-01",
+    "position": 17,
+    "author": "Sample Concierge",
+    "body": "Phase 3 is nearly done: 6 of 9 processes signed off. Your battery bank, water system, heat and air, and lighting are in, and your control screen came alive this week. Next are the wet bath finish and the galley appliances, then Phase 4. Your handover invitation will appear on this page two weeks before the date."
+   },
+   {
+    "id": "d-2027-12-01",
+    "date": "2027-12-01",
+    "position": 23,
+    "author": "Sample Concierge",
+    "body": "Phase 4 is signed off. Your truck is in testing, and every result is posted at process 23, including anything we fixed and retested. Your handover invitation is below: December 17 in Reno. Bring anyone you like. I will walk you through every system, and your keys come last."
+   },
+   {
+    "id": "d-2027-12-17",
+    "date": "2027-12-17",
+    "position": 25,
+    "author": "Sample Concierge",
+    "body": "Your truck is yours. Thank you for trusting us with Build #67. This page stays here as your Owner's Archive: your specification, every letter, and every photograph of your truck being built. My line stays open. Call me any time."
+   }
+  ],
+  "weekly": [
+   {
+    "id": "dw-10",
+    "date": "2027-09-24",
+    "position": 10,
+    "process": 10,
+    "text": "Your house met your truck this week.",
+    "next": "Plumbing rough-in.",
+    "photo": "media/ribbon/p10.webp"
+   },
+   {
+    "id": "dw-13",
+    "date": "2027-10-14",
+    "position": 13,
+    "process": 13,
+    "text": "Your battery bank was installed this week.",
+    "next": "Water and waste systems.",
+    "photo": "media/ribbon/p13.webp"
+   },
+   {
+    "id": "dw-16",
+    "date": "2027-11-03",
+    "position": 16,
+    "process": 16,
+    "text": "Your lights came on for the first time this week.",
+    "next": "Controls.",
+    "photo": "media/ribbon/p16.webp"
+   },
+   {
+    "id": "dw-19",
+    "date": "2027-11-19",
+    "position": 19,
+    "process": 19,
+    "text": "Your galley appliances went in this week.",
+    "next": "Accessory mounting.",
+    "photo": "media/ribbon/p19.webp"
+   },
+   {
+    "id": "dw-21",
+    "date": "2027-11-30",
+    "position": 21,
+    "process": 21,
+    "text": "Your cabinetry and finishes went in this week.",
+    "next": "Upholstery and beds.",
+    "photo": "media/ribbon/p21.webp"
+   },
+   {
+    "id": "dw-23",
+    "date": "2027-12-09",
+    "position": 23,
+    "process": 23,
+    "text": "Your truck passed systems testing this week.",
+    "next": "Final inspection and handover.",
+    "photo": "media/ribbon/p23.webp"
+   }
+  ],
+  "qcResults": [
+   {
+    "system": "Power and charging",
+    "result": "passed",
+    "date": "2027-12-06",
+    "testedBy": "Sample technician",
+    "evidence": "media/ribbon/p23.webp"
+   },
+   {
+    "system": "Water and hot water",
+    "result": "fixed",
+    "date": "2027-12-07",
+    "testedBy": "Sample technician",
+    "evidence": "media/ribbon/p18.webp",
+    "note": "A fitting at the gray tank wept under the pressure test. It was re-seated and held dry for 24 hours on retest."
+   },
+   {
+    "system": "Climate",
+    "result": "passed",
+    "date": "2027-12-07",
+    "testedBy": "Sample technician",
+    "evidence": "media/ribbon/p15.webp"
+   },
+   {
+    "system": "Controls",
+    "result": "passed",
+    "date": "2027-12-08",
+    "testedBy": "Sample technician",
+    "evidence": "media/ribbon/p17.webp"
+   },
+   {
+    "system": "Seals",
+    "result": "passed",
+    "date": "2027-12-08",
+    "testedBy": "Sample technician",
+    "evidence": "media/ribbon/p08.webp"
+   },
+   {
+    "system": "Road and trail test",
+    "result": "passed",
+    "date": "2027-12-09",
+    "testedBy": "Sample technician",
+    "evidence": "media/ribbon/p24.webp"
+   }
+  ],
+  "handoverInvitation": {
+   "posted": "2027-12-03",
+   "date": "2027-12-17",
+   "time": "10:00",
+   "place": "TruckHouse, Reno, Nevada",
+   "who": "Sample Concierge and a sample lead technician",
+   "length": "About three hours"
+  },
+  "deliveredDate": "2027-12-17"
+ }
+}
