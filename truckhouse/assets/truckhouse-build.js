@@ -89,6 +89,7 @@ function derive(data, demoPos) {
 
 const App = {
   data: null, d: null, stage: null, webgl: null, loading: false, storyToken: 0, mode: 'today', layer: 'all',
+  viewStep: 1, storyYaw: -0.75, spinYaw: 0, dragYaw: 0, shellPlaying: false, dragging: false, lastInput: 0, spinning: false,
 };
 
 function tourKey() { return 'th-' + App.data.buildNumber + '-tour-seen'; }
@@ -162,12 +163,15 @@ function chipTarget(chip) {
   const live = list.find((p) => p.eff === 'in_progress') || list[0];
   return live ? live.id : chip.processes[0];
 }
-function truckLine() {
+function shortStatus() {
   const d = App.d;
   if (d.delivered) return 'Your truck is delivered.';
   const p = d.current;
   const tail = p.eff === 'in_progress' ? 'On the line.' : p.eff === 'complete' ? 'Signed off.' : 'Not started.';
-  return 'Your truck is in Process ' + p.id + ': ' + p.title + '. ' + tail;
+  return 'Your truck is in Process ' + p.id + '. ' + tail;
+}
+function stepBlurb(p) {
+  return firstSentence(p.craftNote || p.description || '');
 }
 function sourceById(id) {
   return (App.data.sources || []).find((s) => s.id === id);
@@ -178,18 +182,16 @@ function shell(inner) {
 }
 function tracker() {
   const d = App.d;
-  const here = d.delivered ? 24 : d.current.id;
+  const buildAt = d.delivered ? 24 : d.current.id;
   const route = parseRoute();
-  const openId = route.name === 'process' ? route.id : 0;
+  const viewed = route.name === 'home' ? (App.viewStep || 1) : (route.name === 'process' ? route.id : 1);
   const ticks = d.procs.map((p) => {
     const cls = ['tick', 'tick--' + statusClass(p.eff)];
-    if (p.id === here) cls.push('tick--here');
-    if (p.id === openId && p.id !== here) cls.push('tick--open');
-    const hereTxt = p.id === here ? ' You are here.' : '';
-    const look = p.id === openId ? ' You are looking at this process.' : '';
-    return `<a class="${cls.join(' ')}" href="${processUrl(p.id)}" ${p.id === here ? 'aria-current="true"' : ''} aria-label="Process ${p.id}, ${esc(p.title)}. ${statusWord(p.eff)}.${hereTxt}${look}"><span class="tick-bar"></span><span class="tick-n">${pad2(p.id)}</span></a>`;
+    if (p.id === viewed) cls.push('tick--view');
+    if (p.id === buildAt) cls.push('tick--build');
+    return `<button type="button" class="${cls.join(' ')}" data-jump="${p.id}" ${p.id === viewed ? 'aria-current="step"' : ''} aria-label="Step ${p.id}, ${esc(p.title)}"><span class="tick-bar"></span><span class="tick-n">${pad2(p.id)}</span></button>`;
   }).join('');
-  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="where"><span class="here-flag">You are here</span> <strong>Process ${here}</strong></p><span class="pill pill--sample">SAMPLE BUILD</span></div><nav class="ticks" aria-label="24 processes. Your truck is in process ${here}.">${ticks}</nav></header>`;
+  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="where">Build is at <strong>Process ${buildAt}</strong></p><span class="pill pill--sample">SAMPLE BUILD</span></div><nav class="ticks" aria-label="Steps. Showing step ${viewed}.">${ticks}</nav></header>`;
 }
 function foot() {
   return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('line')}">The line</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
@@ -199,11 +201,12 @@ function renderHome() {
   const d = App.d;
   const data = App.data;
   const here = d.current.id;
-  const poster = posterFor(here);
+  const first = d.byId[1];
+  const poster = posterFor(1);
   const chips = CHIPS.map((chip) => {
     const st = chipState(chip);
     const label = st === 'done' ? 'Done' : st === 'current' ? 'Current' : 'Upcoming';
-    return `<a class="phase phase--${st}" href="${processUrl(chipTarget(chip))}"><span class="phase-k">${esc(chip.label)}</span><span class="phase-s">${label}</span></a>`;
+    return `<button type="button" class="phase phase--${st}" data-jump="${chip.processes[0]}"><span class="phase-k">${esc(chip.label)}</span><span class="phase-s">${label}</span></button>`;
   }).join('');
   const w = d.weekly[0];
   let card = '';
@@ -232,7 +235,26 @@ function renderHome() {
     const st = p.id === here ? 'You are here' : statusWord(p.eff);
     return `<a class="${cls.join(' ')}" href="${processUrl(p.id)}" ${p.id === here ? 'aria-current="true"' : ''}><span class="pi-num">${pad2(p.id)}</span><span class="pi-name">${esc(p.title)}</span><span class="pi-st">${st}</span></a>`;
   }).join('');
-  return `<div class="home-split"><div class="hero stage-slot" data-slot="stage" tabindex="0" aria-label="Your truck, in its current build state. Drag to turn it."><img class="stage-poster" src="${esc(M(poster))}" alt="Placeholder render of your truck at the current station."><span class="ph-tag">PLACEHOLDER 3D MODEL</span><p class="hero-hint">Drag to turn</p></div><div class="home-copy"><h1 class="status-line">${esc(truckLine())}</h1><div class="phases">${chips}</div>${card}${decision}${invite}</div></div><section id="line" aria-labelledby="line-title"><div class="line-head"><h2 id="line-title">The line</h2><span class="quiet">24 processes</span></div><div class="process-index">${index}</div></section>`;
+  return `<section class="journey" id="journey" style="--steps:24" aria-label="Scroll to build the truck, from the bare chassis through all 24 processes">
+    <div class="journey-sticky">
+      <div class="hero stage-slot" data-slot="stage" tabindex="0" aria-label="Your truck, starting bare. Drag to turn. Swipe sideways for the next step.">
+        <img class="stage-poster" src="${esc(M(poster))}" alt="Placeholder render of the bare truck, before the shell.">
+        <span class="ph-tag">PLACEHOLDER 3D MODEL</span>
+        <div class="hero-actions">
+          <button type="button" class="btn ghost" data-step="-1">Prev</button>
+          <button type="button" class="btn" data-play>Play the build</button>
+          <button type="button" class="btn ghost" data-step="1">Next</button>
+        </div>
+      </div>
+      <div class="step-panel">
+        <p class="build-now">${esc(shortStatus())}</p>
+        <p class="kicker" id="step-kicker">Process 01</p>
+        <h2 id="step-title">${esc(first.title)}</h2>
+        <p class="step-line" id="step-line">${esc(stepBlurb(first))}</p>
+      </div>
+    </div>
+  </section>
+  <div class="below"><div class="phases">${chips}</div>${card}${decision}${invite}<section id="line" aria-labelledby="line-title"><div class="line-head"><h2 id="line-title">The line</h2><span class="quiet">24 processes</span></div><div class="process-index">${index}</div></section></div>`;
 }
 
 function renderProcess(id) {
@@ -331,6 +353,184 @@ function parkStage() {
   if (App.stage && App.stage.canvas) App.park.appendChild(App.stage.canvas);
 }
 
+function journeyMetrics() {
+  const el = document.querySelector('.journey');
+  const sticky = el && el.querySelector('.journey-sticky');
+  if (!el || !sticky) return null;
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  const travel = Math.max(1, el.offsetHeight - sticky.offsetHeight);
+  return { top, travel };
+}
+function progressFromScroll() {
+  const m = journeyMetrics();
+  if (!m) return 0;
+  return Math.min(1, Math.max(0, (window.scrollY - m.top) / m.travel));
+}
+function stepFromProgress(p) {
+  return Math.min(24, Math.max(1, Math.round(p * 23) + 1));
+}
+function applyYaw() {
+  const stage = App.stage;
+  if (!stage || App.shellPlaying) return;
+  stage.autoRotate = false;
+  stage.setView({
+    yaw: (App.storyYaw || 0) + (App.spinYaw || 0) + (App.dragYaw || 0),
+    elev: 0.16, dist: 13.6, targetY: 1.4, fov: 27,
+  });
+}
+function applyBuildStep(step) {
+  const stage = App.stage;
+  if (!stage || App.shellPlaying) return;
+  const cfg = config();
+  const shell = step >= 3;
+  stage.autoRotate = false;
+  stage.onHotspots = null;
+  stage.hotspotList = null;
+  stage.setState({
+    cab: cfg.cab, engine: cfg.engine, paint: cfg.paint, options: cfg.options,
+    builtUpTo: step, unbuilt: 'hide',
+    finish: step >= 8 ? 'paint' : 'carbon',
+    wire: step >= 5 && step <= 7 ? 0.85 : 0,
+    xray: step === 6 ? 0.4 : 0,
+    systemsGlow: step >= 12 ? 0.9 : 0.12,
+    interior: step >= 11 ? 1 : 0,
+    accessories: step >= 20 ? 1 : 0,
+    lightsOn: step >= 23 ? 1 : 0,
+    shellDrop: step === 3 ? 0.45 : 0,
+    layer: 'all', interiorGhost: step >= 11 && step < 17 ? 1 : 0, xrayScale: 1,
+    catMax: step < 11 ? { interior: 0, systems: 0, accessory: 0 } : step < 20 ? { accessory: 0 } : null,
+  });
+  if (stage.house) stage.house.visible = shell;
+  applyYaw();
+}
+function paintStep(step) {
+  const proc = App.d.byId[step];
+  if (!proc) return;
+  App.viewStep = step;
+  const kicker = document.getElementById('step-kicker');
+  const title = document.getElementById('step-title');
+  const line = document.getElementById('step-line');
+  if (kicker) kicker.textContent = 'Process ' + pad2(step);
+  if (title) title.textContent = proc.title;
+  if (line) line.textContent = stepBlurb(proc);
+  const prev = document.querySelector('[data-step="-1"]');
+  const next = document.querySelector('[data-step="1"]');
+  if (prev) prev.disabled = step <= 1;
+  if (next) next.disabled = step >= 24;
+  document.querySelectorAll('.tick').forEach((el) => {
+    const id = Number(el.dataset.jump);
+    const on = id === step;
+    el.classList.toggle('tick--view', on);
+    if (on) el.setAttribute('aria-current', 'step');
+    else el.removeAttribute('aria-current');
+  });
+  const nav = document.querySelector('.ticks');
+  const current = document.querySelector('.tick--view');
+  if (current && nav && nav.scrollWidth > nav.clientWidth + 8) {
+    nav.scrollLeft = current.offsetLeft - nav.clientWidth / 2 + current.clientWidth / 2;
+  }
+  applyBuildStep(step);
+}
+function syncJourney() {
+  if (parseRoute().name !== 'home' || App.shellPlaying) return;
+  const p = progressFromScroll();
+  App.storyYaw = -0.75 + p * 3.8;
+  const step = stepFromProgress(p);
+  if (step !== App.viewStep) paintStep(step);
+  else applyYaw();
+}
+function jumpToStep(n) {
+  n = Math.max(1, Math.min(24, n | 0));
+  App.storyToken += 1;
+  App.shellPlaying = false;
+  App.lastInput = performance.now();
+  const m = journeyMetrics();
+  if (!m) return;
+  const p = (n - 1) / 23;
+  window.scrollTo({ top: m.top + p * m.travel, behavior: REDUCED.matches ? 'auto' : 'smooth' });
+}
+function playBuild() {
+  const stage = App.stage;
+  if (!stage) return;
+  const cfg = config();
+  App.lastInput = performance.now();
+  if (REDUCED.matches) {
+    stage.setState({ cab: cfg.cab, engine: cfg.engine, paint: cfg.paint, options: cfg.options });
+    stage.setStory(0.5, { paint: cfg.paint });
+    App.shellPlaying = true;
+    setTimeout(() => { App.shellPlaying = false; syncJourney(); }, 700);
+    return;
+  }
+  App.shellPlaying = true;
+  const token = ++App.storyToken;
+  const t0 = performance.now();
+  const dur = 7200;
+  const frame = (now) => {
+    if (token !== App.storyToken) { App.shellPlaying = false; return; }
+    const t = Math.min(1, (now - t0) / dur);
+    const e = t * t * (3 - 2 * t);
+    stage.setStory(e * 0.5, { paint: cfg.paint });
+    if (t < 1) requestAnimationFrame(frame);
+    else setTimeout(() => { if (token === App.storyToken) { App.shellPlaying = false; syncJourney(); } }, 900);
+  };
+  stage.setState({ cab: cfg.cab, engine: cfg.engine, paint: cfg.paint, options: cfg.options });
+  stage.setStory(0, { paint: cfg.paint });
+  requestAnimationFrame(frame);
+}
+function bindHero(slot) {
+  if (slot.dataset.bound) return;
+  slot.dataset.bound = '1';
+  let g = null;
+  slot.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button, a')) return;
+    g = { x: e.clientX, y: e.clientY, t: performance.now(), yaw: App.dragYaw, id: e.pointerId };
+    App.dragging = true;
+    App.lastInput = performance.now();
+    try { slot.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+  });
+  slot.addEventListener('pointermove', (e) => {
+    if (!g || e.pointerId !== g.id) return;
+    App.dragYaw = g.yaw + (e.clientX - g.x) * 0.01;
+    App.lastInput = performance.now();
+    applyYaw();
+  });
+  const end = (e) => {
+    if (!g || !e || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    const dt = performance.now() - g.t;
+    App.dragging = false;
+    App.lastInput = performance.now();
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.3 && dt < 480) {
+      App.dragYaw = g.yaw;
+      jumpToStep((App.viewStep || 1) + (dx < 0 ? 1 : -1));
+    }
+    g = null;
+  };
+  slot.addEventListener('pointerup', end);
+  slot.addEventListener('pointercancel', end);
+}
+function ensureSpin() {
+  if (App.spinning) return;
+  App.spinning = true;
+  let last = performance.now();
+  const loop = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (App.stage && parseRoute().name === 'home' && !App.shellPlaying && !App.dragging && !REDUCED.matches && now - App.lastInput > 600) {
+      App.spinYaw += dt * 0.16;
+      applyYaw();
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+function onJourneyScroll() {
+  App.lastInput = performance.now();
+  if (App.scrollRaf) return;
+  App.scrollRaf = requestAnimationFrame(() => { App.scrollRaf = 0; syncJourney(); });
+}
+
 function applyLook() {
   const stage = App.stage;
   if (!stage) return;
@@ -381,18 +581,26 @@ function mountStage() {
   stage.attach(slot);
   stage.setVisible(true);
   slot.classList.add('has-canvas');
+  const route = parseRoute();
+  if (route.name === 'home') {
+    bindHero(slot);
+    ensureSpin();
+    const p = progressFromScroll();
+    App.storyYaw = -0.75 + p * 3.8;
+    paintStep(stepFromProgress(p));
+    return;
+  }
   if (!slot.dataset.controls) {
     slot.tabIndex = 0;
     stage.enableControls(slot, {});
     slot.dataset.controls = '1';
   }
-  const route = parseRoute();
   if (route.name === 'tour') playStory(App.storyToken);
   else applyLook();
 }
 
 function centerHere() {
-  const here = document.querySelector('.tick--here');
+  const here = document.querySelector('.tick--view');
   const nav = document.querySelector('.ticks');
   if (!here || !nav || nav.scrollWidth <= nav.clientWidth + 8) return;
   nav.scrollLeft = here.offsetLeft - nav.clientWidth / 2 + here.clientWidth / 2;
@@ -434,6 +642,10 @@ function render() {
   }
   centerHere();
   if (route.name !== 'locked') ensureStage();
+  if (route.name === 'home') {
+    const stepHash = (location.hash || '').match(/^#step-(\d+)$/);
+    if (stepHash) requestAnimationFrame(() => jumpToStep(Number(stepHash[1])));
+  }
 }
 
 function onClick(e) {
@@ -448,6 +660,20 @@ function onClick(e) {
     }
     return;
   }
+  const jump = e.target.closest('[data-jump]');
+  if (jump) {
+    const n = Number(jump.dataset.jump);
+    if (parseRoute().name !== 'home') {
+      history.pushState(null, '', ROOT + '/#step-' + n);
+      render();
+      requestAnimationFrame(() => jumpToStep(n));
+    } else jumpToStep(n);
+    return;
+  }
+  const stepBtn = e.target.closest('[data-step]');
+  if (stepBtn) { jumpToStep((App.viewStep || 1) + Number(stepBtn.dataset.step)); return; }
+  const play = e.target.closest('[data-play]');
+  if (play) { playBuild(); return; }
   const replay = e.target.closest('[data-replay]');
   if (replay) { App.storyToken += 1; playStory(App.storyToken); return; }
   const mode = e.target.closest('[data-mode]');
@@ -478,6 +704,7 @@ function boot(data) {
   if (REDUCED.matches) document.body.classList.add('no-3d');
   document.addEventListener('click', onClick);
   window.addEventListener('popstate', render);
+  window.addEventListener('scroll', onJourneyScroll, { passive: true });
   render();
 }
 
