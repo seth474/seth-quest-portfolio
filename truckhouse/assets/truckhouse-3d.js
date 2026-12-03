@@ -246,7 +246,7 @@ export class TruckStage {
 
     this.pivot = new THREE.Group(); this.scene.add(this.pivot);
 
-    this.view = { yaw: -35 * D2R, elev: 10 * D2R, dist: 15.5, fov: 26, targetY: 1.45, offsetX: 0 };
+    this.view = { yaw: -35 * D2R, elev: 10 * D2R, dist: 15.5, fov: 26, targetY: 1.45, offsetX: 0, span: 4.5 };
     this.state = {
       cab: 'crew', engine: 'diesel', paint: null, options: {},
       builtUpTo: 24, unbuilt: 'ghost', layer: 'all', finish: 'paint',
@@ -318,6 +318,8 @@ export class TruckStage {
     this.house = this.nodes.House; this.rear = this.nodes.RearAssembly;
     this.regularShift = (this.rear && this.rear.userData.regularShift) || 0.735;
     this._rearX = 0;
+    this._indexPackage();
+    this._buildFactory();
     this.applyState();
     this.buildShadows();
     return this;
@@ -629,6 +631,7 @@ export class TruckStage {
   // ---------------------------------------------------------------- scroll story
   // p in [0, 1] across the story; steps: hero, phase 1, sign-off, phase 2, phase 3, phase 4, test and handover
   setStory(p, { paint } = {}) {
+    this.clearSequence();
     const n = 7; const x = clamp(p) * n;
     const k = (a, b, lo, hi) => lerp(a, b, ease(clamp((x - lo) / (hi - lo))));
     const KY = [[0, -38], [1.5, -14], [2.45, 0], [3.35, 38], [4.35, 112], [5.35, 162], [6.55, 214], [7, 220]];
@@ -646,7 +649,7 @@ export class TruckStage {
     const builtUpTo = !houseOn ? 2 : x < 3.75 ? 10 : x < 4.9 ? 19 : 24;
     const gate = houseOn && x < 2.95;
     const catMax = x < 3.75 ? { interior: 0, systems: 0, accessory: 0, structure: gate ? 2 : 10 } : x < 4.9 ? { accessory: 0 } : {};
-    this.setView({ yaw: yaw * D2R, elev: elev * D2R, dist, targetY: 1.45 });
+    this.setView({ yaw: yaw * D2R, elev: elev * D2R, dist, targetY: 1.45, span: 4.5 });
     this.setState({
       builtUpTo, unbuilt: 'hide', finish: x > 5.45 ? 'paint' : 'carbon',
       wire: Math.max(0, wire), shellDrop: 0, xray: clamp(xray), systemsGlow: Math.max(0.15, glow),
@@ -656,6 +659,310 @@ export class TruckStage {
     });
     if (this.house) this.house.visible = houseOn;
     this.requestRender();
+  }
+
+  // ---------------------------------------------------------------- v4 sequence
+  // Placeholder phases across the 24 steps. The off-road reveal uses the
+  // model's own tire, flare, bumper, winch, and light nodes.
+  clearSequence() {
+    this._seqStep = 0;
+    this._seqPhase = '';
+    this._seqMotion = false;
+    if (this.factory) this.factory.visible = false;
+    if (this.model) { this.model.visible = true; this.model.position.y = 0; }
+    if (this.shadowPlane) this.shadowPlane.visible = true;
+    if (this.house) this.house.visible = true;
+    this._posePackage('reset');
+  }
+
+  _indexPackage() {
+    const wheelNames = { WheelFrontL: 1, WheelFrontR: 1, WheelRearL: 1, WheelRearR: 1 };
+    const wheelGroups = [];
+    for (const name of Object.keys(wheelNames)) {
+      const g = this.nodes[name];
+      if (!g) continue;
+      g.userData.baseY = g.position.y;
+      wheelGroups.push(g);
+    }
+    const flares = [], bumpers = [], winches = [], lights = [];
+    this.model.traverse((o) => {
+      if (!o.isMesh) return;
+      const n = o.name || '';
+      if (/Flare/.test(n)) flares.push(o);
+      else if (/^FrontBumper|^BumperHoop|^RecoveryPointFront/.test(n)) bumpers.push(o);
+      else if (/^Winch/.test(n)) winches.push(o);
+      else if (/^OffRoad/.test(n)) lights.push(o);
+    });
+    this.pkg = { wheelGroups, flares, bumpers, winches, lights, tireRadius: 0.522 };
+  }
+
+  // stock: smaller tires, package hidden. aev: native 40 inch tires, body lifted
+  // above the axles, flares, tube bumper, winch, and LED lights forced on.
+  _posePackage(mode) {
+    if (!this.pkg || !this.model) return;
+    const groups = this.pkg.wheelGroups;
+    if (mode === 'reset') {
+      this.model.position.y = 0;
+      for (const g of groups) { g.scale.setScalar(1); g.position.y = g.userData.baseY; }
+      return;
+    }
+    const aev = mode === 'aev';
+    if (aev) {
+      const lift = 0.2;
+      this.model.position.y = lift;
+      for (const g of groups) { g.scale.setScalar(1); g.position.y = g.userData.baseY - lift; }
+    } else {
+      const s = 0.76;
+      const drop = (1 - s) * this.pkg.tireRadius;
+      this.model.position.y = -drop;
+      for (const g of groups) { g.scale.setScalar(s); g.position.y = g.userData.baseY; }
+    }
+    for (const o of this.pkg.flares) o.visible = aev;
+    for (const o of this.pkg.bumpers) o.visible = aev;
+    for (const o of this.pkg.winches) o.visible = aev;
+    if (!this._ledMat) {
+      this._ledMat = new THREE.MeshStandardMaterial({ color: 0xfff4dc, emissive: 0xffe7a8, emissiveIntensity: 6, roughness: 0.25 });
+    }
+    for (const o of this.pkg.lights) {
+      o.visible = aev;
+      this._scaleAbout(o, aev ? 2.1 : 1);
+      if (/Lens/.test(o.name)) o.material = aev ? this._ledMat : o.userData.solid;
+    }
+  }
+
+  _scaleAbout(mesh, factor) {
+    if (!mesh.geometry) return;
+    if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+    const c = mesh.geometry.boundingBox.getCenter(new THREE.Vector3());
+    if (!mesh.userData._basePos) {
+      mesh.userData._basePos = mesh.position.clone();
+      mesh.userData._baseScale = mesh.scale.clone();
+    }
+    const base = mesh.userData._basePos;
+    if (factor === 1) {
+      mesh.position.copy(base);
+      mesh.scale.copy(mesh.userData._baseScale);
+      return;
+    }
+    mesh.scale.copy(mesh.userData._baseScale).multiplyScalar(factor);
+    mesh.position.set(base.x + c.x * (1 - factor), base.y + c.y * (1 - factor), base.z + c.z * (1 - factor));
+  }
+
+  _buildFactory() {
+    const foam = new THREE.MeshStandardMaterial({ color: 0xd9d2c4, roughness: 0.94 });
+    const foamCut = new THREE.MeshStandardMaterial({ color: 0xc9bfae, roughness: 0.86 });
+    const metal = new THREE.MeshStandardMaterial({ color: 0x2a2c31, metalness: 0.82, roughness: 0.38 });
+    const brass = new THREE.MeshStandardMaterial({ color: 0xc6a15a, metalness: 0.7, roughness: 0.32 });
+    const g = new THREE.Group();
+    g.name = 'Factory';
+    g.visible = false;
+    this.factory = g;
+
+    const table = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.08, 2.6), metal);
+    table.position.y = 0.04;
+    g.add(table);
+
+    this.foamStack = new THREE.Group();
+    for (let i = 0; i < 5; i++) {
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.18, 1.42), i % 2 ? foamCut : foam);
+      slab.position.set(-0.42 + i * 0.2, 0.22 + i * 0.22, -0.32 + i * 0.14);
+      slab.rotation.y = (i - 2) * 0.05;
+      this.foamStack.add(slab);
+    }
+    g.add(this.foamStack);
+
+    this.panels = [];
+    const curve = new THREE.CylinderGeometry(1.05, 1.05, 2.15, 18, 1, true, 0.15, Math.PI * 0.72);
+    const starts = [
+      { x: -1.7, y: 0.2, z: -0.55 },
+      { x: -0.85, y: 0.2, z: 0.15 },
+      { x: 0, y: 0.2, z: -0.15 },
+      { x: 0.85, y: 0.2, z: 0.45 },
+      { x: 1.7, y: 0.2, z: -0.05 },
+    ];
+    const slots = [
+      { x: 0.2, y: 2.55, z: 0, ry: 0 },
+      { x: -0.2, y: 1.85, z: 1.05, ry: Math.PI / 2 },
+      { x: -0.2, y: 1.85, z: -1.05, ry: -Math.PI / 2 },
+      { x: 1.15, y: 2.15, z: 0.15, ry: 0.35 },
+      { x: -1.35, y: 2.25, z: -0.1, ry: -0.2 },
+    ];
+    const launches = [
+      { x: -2.6, y: 1.7, z: 1.7 },
+      { x: -2.1, y: 2.15, z: -1.7 },
+      { x: 2.7, y: 1.85, z: 1.55 },
+      { x: 2.3, y: 2.35, z: -1.55 },
+      { x: 0.15, y: 2.55, z: 0.25 },
+    ];
+    for (let i = 0; i < 5; i++) {
+      const flat = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 1.2), foam);
+      const curved = new THREE.Mesh(curve, foamCut);
+      curved.rotation.z = Math.PI / 2;
+      curved.visible = false;
+      const grp = new THREE.Group();
+      grp.add(flat, curved);
+      grp.userData.flat = flat;
+      grp.userData.curved = curved;
+      grp.userData.start = starts[i];
+      grp.userData.slot = slots[i];
+      grp.userData.launch = launches[i];
+      grp.visible = false;
+      this.panels.push(grp);
+      g.add(grp);
+    }
+
+    const gantry = new THREE.Group();
+    const railGeo = new THREE.BoxGeometry(4.4, 0.07, 0.07);
+    const railL = new THREE.Mesh(railGeo, metal);
+    const railR = new THREE.Mesh(railGeo, metal);
+    railL.position.set(0, 1.15, -0.95);
+    railR.position.set(0, 1.15, 0.95);
+    const postGeo = new THREE.BoxGeometry(0.07, 1.15, 0.07);
+    const posts = [[-2.1, -0.95], [2.1, -0.95], [-2.1, 0.95], [2.1, 0.95]].map(([x, z]) => {
+      const p = new THREE.Mesh(postGeo, metal);
+      p.position.set(x, 0.58, z);
+      return p;
+    });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 2.05), metal);
+    beam.position.y = 1.15;
+    const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.09, 0.72, 16), brass);
+    spindle.position.y = 0.88;
+    gantry.add(railL, railR, beam, spindle, ...posts);
+    gantry.visible = false;
+    this.gantry = gantry;
+    this.gantryBeam = beam;
+    this.spindle = spindle;
+    g.add(gantry);
+    this.pivot.add(g);
+  }
+
+  _showFactory(which) {
+    if (!this.factory) return;
+    this.factory.visible = which !== 'off';
+    if (this.model) this.model.visible = which === 'off' || which === 'fly';
+    if (this.shadowPlane) this.shadowPlane.visible = !!(this.model && this.model.visible);
+    if (this.foamStack) this.foamStack.visible = which === 'foam';
+    if (this.gantry) this.gantry.visible = which === 'cnc';
+    for (const p of this.panels) p.visible = which === 'cnc' || which === 'fly';
+  }
+
+  _layoutCnc(t, now) {
+    const bend = clamp(t);
+    this.panels.forEach((grp, i) => {
+      const s = grp.userData.start;
+      grp.visible = true;
+      grp.position.set(s.x, s.y, s.z);
+      grp.rotation.set(bend * 1.15, 0, 0);
+      const curved = bend > 0.45;
+      grp.userData.flat.visible = !curved;
+      grp.userData.curved.visible = curved;
+      grp.userData.flat.scale.y = 1 + bend * 0.4;
+    });
+    const x = this._seqMotion ? Math.sin((now || 0) / 520) * 1.45 : (bend * 2 - 1) * 1.2;
+    if (this.gantryBeam) this.gantryBeam.position.x = x;
+    if (this.spindle) {
+      this.spindle.position.x = x;
+      this.spindle.rotation.y = ((now || 0) / 180) % (Math.PI * 2);
+    }
+  }
+
+  _layoutFly(t) {
+    const e = t * t * (3 - 2 * t);
+    this.panels.forEach((grp, i) => {
+      const delay = i * 0.07;
+      const lt = clamp((e - delay) / Math.max(0.05, 1 - delay));
+      const a = grp.userData.launch;
+      const b = grp.userData.slot;
+      grp.visible = lt < 0.97;
+      grp.position.set(lerp(a.x, b.x, lt), lerp(a.y, b.y, lt), lerp(a.z, b.z, lt));
+      grp.rotation.set(0, lerp(0.8, b.ry || 0, lt), 0);
+      grp.userData.flat.visible = false;
+      grp.userData.curved.visible = true;
+    });
+  }
+
+  _kickSeq() {
+    if (this._seqTweenOn) return;
+    this._seqTweenOn = true;
+    this._tweens.push((now) => {
+      if (this._seqPhase !== 'cnc' || !this._seqMotion) { this._seqTweenOn = false; return false; }
+      this._layoutCnc(this._seqT || 0, now);
+      return true;
+    });
+  }
+
+  _applySeqCamera() {
+    const phase = this._seqPhase;
+    const y = this._yawExtra || 0;
+    if (phase === 'foam') this.setView({ yaw: 0.35 + y * 0.25, elev: 1.12, dist: 7.6, targetY: 0.7, fov: 34, span: 2.7 });
+    else if (phase === 'cnc') this.setView({ yaw: 0.62 + y * 0.2, elev: 0.78, dist: 8.8, targetY: 0.62, fov: 32, span: 3.0 });
+    else if (phase === 'xray') this.setView({ yaw: -0.58 + y, elev: 0.18, dist: 12.4, targetY: 1.48, fov: 26, span: 4.05 });
+    else if (phase === 'fly') this.setView({ yaw: -0.72 + y, elev: 0.22, dist: 13.6, targetY: 1.62, fov: 28, span: 4.3 });
+    else if (phase === 'offroad') this.setView({ yaw: -1.15 + y, elev: 0.2, dist: 11.4, targetY: 1.15, fov: 26, span: 3.7 });
+    else this.setView({ yaw: -0.62 + y, elev: 0.16, dist: 12.4, targetY: 1.42, fov: 26, span: 4.05 });
+  }
+
+  setSequence(step, { yawExtra = 0, paint = '#2c2e33', motion = true, cab = 'crew', engine = 'diesel', options = {} } = {}) {
+    if (!this.model) return;
+    const s = Math.max(1, Math.min(24, step | 0));
+    this._yawExtra = yawExtra;
+    this._seqMotion = motion !== false;
+    if (this._seqStep !== s) {
+      this._seqStep = s;
+      const phase = s <= 4 ? 'sealed' : s <= 8 ? 'xray' : s <= 12 ? 'foam' : s <= 16 ? 'cnc' : s <= 20 ? 'fly' : 'offroad';
+      const t = ((s - 1) % 4) / 3;
+      this._seqPhase = phase;
+      this._seqT = t;
+      const dark = paint;
+      const base = {
+        cab, engine, paint: dark, options,
+        unbuilt: 'hide', layer: 'all', wire: 0, shellDrop: 0, interiorGhost: 0, xrayScale: 1, truckGhost: 0,
+        lightsOn: 0, systemsGlow: 0.12, finish: 'paint',
+      };
+      if (phase === 'sealed') {
+        this._showFactory('off');
+        this.setState({ ...base, builtUpTo: 8, xray: 0, interior: 0, accessories: 0, catMax: { interior: 0, systems: 0, accessory: 0 } });
+        if (this.house) this.house.visible = true;
+        this._posePackage('stock');
+      } else if (phase === 'xray') {
+        this._showFactory('off');
+        this.setState({
+          ...base, builtUpTo: 19, xray: 0.78 + t * 0.14, interior: 1, accessories: 0,
+          systemsGlow: 0.9, catMax: { accessory: 0 },
+        });
+        if (this.house) this.house.visible = true;
+        this._posePackage('stock');
+      } else if (phase === 'foam') {
+        this._showFactory('foam');
+        this.setState({ ...base, builtUpTo: 2, xray: 0, interior: 0, accessories: 0, catMax: { interior: 0, systems: 0, accessory: 0 } });
+        if (this.house) this.house.visible = false;
+        this._posePackage('stock');
+      } else if (phase === 'cnc') {
+        this._showFactory('cnc');
+        this.setState({ ...base, builtUpTo: 2, xray: 0, interior: 0, accessories: 0, catMax: { interior: 0, systems: 0, accessory: 0 } });
+        if (this.house) this.house.visible = false;
+        this._layoutCnc(t, performance.now());
+        this._posePackage('stock');
+        if (motion !== false) this._kickSeq();
+      } else if (phase === 'fly') {
+        this._showFactory('fly');
+        const seated = t > 0.85;
+        this.setState({ ...base, builtUpTo: seated ? 8 : 2, xray: 0, interior: 0, accessories: 0, catMax: { interior: 0, systems: 0, accessory: 0 } });
+        if (this.house) this.house.visible = seated;
+        this._layoutFly(t);
+        this._posePackage('stock');
+      } else {
+        this._showFactory('off');
+        this.setState({
+          ...base, builtUpTo: 24, xray: 0, interior: 1, accessories: 1, systemsGlow: 0.45,
+          lightsOn: 1, catMax: null,
+          options: { ...options, winch: true, ledLights: true, rubRails: true, snorkel: true },
+        });
+        if (this.house) this.house.visible = true;
+        this._posePackage('aev');
+      }
+    }
+    this._applySeqCamera();
   }
 
   dispose() { cancelAnimationFrame(this._raf); this._ro.disconnect(); this.renderer.dispose(); }
