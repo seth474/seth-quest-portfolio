@@ -77,6 +77,7 @@ body.nav-hidden .topbar { transform: translateY(-110%); opacity: 0; pointer-even
 .ticks { scroll-snap-type: x proximity; }
 
 .view { padding: 12px var(--pad) 28px; max-width: 1120px; margin: 0 auto; }
+.view:has(.journey) { padding-top: 0; }
 #line, #whats-new, #timeline, #closing, .proc h1, .room h1 { scroll-margin-top: calc(var(--top) + 12px); }
 
 /* scroll journey: pinned stage with a fixed height, copy beside or below it */
