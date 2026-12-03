@@ -1,5 +1,5 @@
-// TruckHouse client build page, version 4.
-// Scroll story, step ticks, login gate, and the orange timeline.
+// TruckHouse client build page, version 5.
+// Welcome gate, scroll story, step ticks, and the orange timeline.
 // Renders from build.json. Plain JavaScript. Prepared by Seth Quest.
 
 const ROOT = '/truckhouse/67';
@@ -87,7 +87,6 @@ function derive(data, demoPos) {
   return { P, procs, byId, current, letters, weekly, delivered };
 }
 
-const DARK_PAINT = '#2c2e33';
 const VIDEO_SLOTS = {
   4: { id: 'cnc-panels', label: 'Video: CNC machining the panels' },
   7: { id: 'shell-demold', label: 'Video: Carbon fiber popping out of the molds' },
@@ -128,14 +127,14 @@ function parseRoute() {
   if (hash === 'specification' || hash === 'spec') return { name: 'spec' };
   if (hash === 'materials' || hash === 'studio') return { name: 'materials' };
   if (hash === 'letters') return { name: 'letters' };
-  if (hash === 'line') return { name: 'home', focus: 'line' };
+  if (hash === 'line' || hash === 'timeline') return { name: 'home', focus: 'timeline' };
   if (hash === 'whats-new') return { name: 'home', focus: 'whats-new' };
   const pm = normalizePath(location.pathname).match(/\/process\/(\d+)(?:\.html)?$/);
   if (pm) return { name: 'process', id: clampId(Number(pm[1])) || -1 };
   return { name: 'home' };
 }
 function homeUrl(focus) {
-  if (focus === 'line') return ROOT + '/#line';
+  if (focus === 'line' || focus === 'timeline') return ROOT + '/#timeline';
   if (focus === 'whats-new') return ROOT + '/#whats-new';
   return ROOT + '/';
 }
@@ -187,16 +186,17 @@ function shortStatus() {
 function stepBlurb(p) {
   return firstSentence(p.craftNote || p.description || '');
 }
-function phaseName(step) {
-  if (step <= 4) return 'sealed';
-  if (step <= 8) return 'xray';
-  if (step <= 12) return 'foam';
-  if (step <= 16) return 'cnc';
-  if (step <= 20) return 'fly';
-  return 'offroad';
-}
-function topDownPhase(step) { return step >= 9 && step <= 16; }
 function stepDone(p) { return !!(p && p.eff === 'complete'); }
+function eyebrowFor(step) {
+  const phases = (App.data && App.data.phases) || [];
+  const phase = phases.find((p) => (p.processes || []).includes(step));
+  if (phase) {
+    const a = phase.processes[0];
+    const b = phase.processes[phase.processes.length - 1];
+    return 'Phase ' + phase.number + '. Processes ' + a + ' to ' + b;
+  }
+  return 'The closing beat. Processes 23 and 24';
+}
 function buildAtNow() { return App.d.delivered ? 24 : App.d.current.id; }
 function sourceById(id) {
   return (App.data.sources || []).find((s) => s.id === id);
@@ -219,13 +219,12 @@ function tracker() {
   return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="build-title">Ryan 67</p><span class="sample-label">SAMPLE BUILD</span></div><nav class="ticks" aria-label="Steps. Showing step ${viewed}.">${ticks}</nav></header>`;
 }
 function foot() {
-  return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('line')}">The line</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
+  return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('timeline')}">The timeline</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
 }
 
 function renderHome() {
   const d = App.d;
   const data = App.data;
-  const here = d.current.id;
   const first = d.byId[1];
   const poster = posterFor(1);
   const chips = CHIPS.map((chip) => {
@@ -254,28 +253,23 @@ function renderHome() {
     ? `<p class="quiet">Decision open: ${esc(open[0].title)}${open[0].decideBy ? '. Decide by ' + esc(fmt(open[0].decideBy)) + '.' : ''}</p>`
     : '<p class="quiet">No decisions are waiting on you.</p>';
   const invite = tourSeen() ? '' : `<p class="tour-invite" id="tour-invite">First visit. <a href="${ROOT}/#tour">Read Sam's letter</a><button type="button" data-skip-tour>Skip</button></p>`;
-  const index = d.procs.map((p) => {
-    const cls = ['pi', 'pi--' + statusClass(p.eff)];
-    if (p.id === here) cls.push('pi--here');
-    const st = p.id === here ? 'You are here' : statusWord(p.eff);
-    return `<a class="${cls.join(' ')}" href="${processUrl(p.id)}" ${p.id === here ? 'aria-current="true"' : ''}><span class="pi-num">${pad2(p.id)}</span><span class="pi-name">${esc(p.title)}</span><span class="pi-st">${st}</span></a>`;
-  }).join('');
-  const at = buildAtNow();
   return `<section class="journey" id="journey" style="--steps:24" aria-label="Scroll to move through all 24 processes">
     <div class="journey-sticky">
-      <div class="hero stage-slot" data-slot="stage" data-phase="sealed" tabindex="0" aria-label="Your truck. Drag to turn.">
+      <div class="hero stage-slot" data-slot="stage" tabindex="0" aria-label="Your truck. Drag to turn.">
         <img class="stage-poster" src="${esc(M(poster))}" alt="Placeholder render of the truck.">
         <span class="ph-tag">PLACEHOLDER 3D MODEL</span>
+        <p class="hero-hint">Drag to turn</p>
       </div>
       <div class="step-panel">
-        <p class="build-now" id="build-status">Build is at Process ${at}</p>
-        <p class="kicker" id="step-kicker">Process 01</p>
+        <p class="step-phase" id="step-phase">${esc(eyebrowFor(1))}</p>
         <h2 id="step-title">${esc(first.title)}</h2>
         <p class="step-line" id="step-line">${esc(stepBlurb(first))}</p>
+        <p class="step-cue" id="step-cue">Process 01 of 24</p>
+        <div id="step-video">${videoSlot(1)}</div>
       </div>
     </div>
   </section>
-  <div class="below"><div class="phases">${chips}</div>${card}${decision}${invite}<section id="line" aria-labelledby="line-title"><div class="line-head"><h2 id="line-title">The line</h2><span class="quiet">24 processes</span></div><div class="process-index">${index}</div></section></div>
+  <div class="below"><div class="phases">${chips}</div>${card}${decision}${invite}</div>
   ${renderTimeline()}
   ${renderClosing()}`;
 }
@@ -291,16 +285,16 @@ function renderTimeline() {
   for (let i = 1; i <= 24; i++) {
     const p = App.d.byId[i];
     const side = i % 2 === 1 ? 'left' : 'right';
-    rows.push(`<div class="tl-row tl-step tl-row--${side}"><div class="tl-main"><span class="tl-num">${pad2(i)}</span><span class="tl-name">${esc(p.title)}</span></div><button type="button" class="tl-plus" data-pop="step" data-id="${i}" aria-expanded="false" aria-label="Step ${i}, ${esc(p.title)}">+</button></div>`);
+    rows.push(`<div class="tl-row tl-step tl-row--${side}"><div class="tl-main"><div class="tl-copy"><span class="tl-num">${pad2(i)}</span><span class="tl-name">${esc(p.title)}</span></div><button type="button" class="tl-plus" data-pop="step" data-id="${i}" aria-expanded="false" aria-label="Step ${i}, ${esc(p.title)}">+</button></div></div>`);
     if (i % 6 === 3) {
       const m = MEETUPS.find((x) => x.at === i);
-      rows.push(`<div class="tl-row tl-meet"><button type="button" class="tl-meet-btn" data-pop="meet" data-id="${i}" aria-expanded="false" aria-label="${esc(m.name)}"><span class="tl-diamond" aria-hidden="true"></span><span class="tl-plus-mini" aria-hidden="true">+</span><span class="tl-meet-name">${esc(m.name)}</span></button></div>`);
+      rows.push(`<div class="tl-row tl-meet"><button type="button" class="tl-meet-btn" data-pop="meet" data-id="${i}" aria-expanded="false" aria-label="${esc(m.name)}"><span class="tl-meet-node" aria-hidden="true"></span><span class="tl-meet-name">${esc(m.name)}</span></button></div>`);
     }
     if (i % 6 === 0) {
-      rows.push(`<div class="tl-row tl-ms"><button type="button" class="tl-ms-btn" data-pop="ms" data-id="${i / 6}" aria-expanded="false">Milestone ${i / 6}</button></div>`);
+      rows.push(`<div class="tl-row tl-ms"><button type="button" class="tl-ms-btn" data-pop="ms" data-id="${i / 6}" aria-expanded="false" aria-label="Milestone ${i / 6}"><span class="tl-ms-k">Milestone</span><span class="tl-ms-node" aria-hidden="true"><span>${i / 6}</span></span></button></div>`);
     }
   }
-  return `<section id="timeline" class="timeline" aria-label="Build timeline"><div class="tl-filters" role="toolbar" aria-label="Timeline layers"><button type="button" data-layer-toggle="processes" aria-pressed="true">24 processes</button><button type="button" data-layer-toggle="milestones" aria-pressed="true">4 milestones</button><button type="button" data-layer-toggle="meetups" aria-pressed="true">4 meetups</button></div><div class="tl-track"><div class="tl-line" aria-hidden="true"></div>${rows.join('')}</div><div id="tl-overlay" hidden></div></section>`;
+  return `<section id="timeline" class="timeline" aria-label="Build timeline"><div class="tl-track"><div class="tl-line" aria-hidden="true"></div>${rows.join('')}</div><div id="tl-overlay" hidden></div></section>`;
 }
 
 function renderClosing() {
@@ -308,11 +302,13 @@ function renderClosing() {
   const p = App.d.byId[n];
   const word = p.eff === 'complete' ? 'complete' : p.eff === 'in_progress' ? 'in progress' : 'not started';
   const s = App.data.access.salesContact;
-  return `<section class="closing" id="closing" aria-labelledby="closing-title"><span class="sample-label">SAMPLE BUILD</span><h2 id="closing-title">Your truck is on step ${n}</h2><p>${esc(p.title)} is ${word}.</p><p class="closing-links"><a href="${homeUrl('line')}">The line</a><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/email">Sample weekly email</a></p><p class="note">Contact sales: <span class="mono">${esc(s.phone)}</span>, <span class="mono">${esc(s.email)}</span></p></section>`;
+  return `<section class="closing" id="closing" aria-labelledby="closing-title"><span class="sample-label">SAMPLE BUILD</span><h2 id="closing-title">24 processes, then the keys</h2><p>The sample above walks the whole build. On the floor, step ${n} (${esc(p.title)}) is ${word}.</p><p class="closing-links"><a href="${ROOT}/#timeline">The timeline</a><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/email">Sample weekly email</a></p><p class="note">Contact sales: <span class="mono">${esc(s.phone)}</span>, <span class="mono">${esc(s.email)}</span></p></section>`;
 }
 
 function renderGate() {
-  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome Ryan</h1><p class="gate-sub">view your build number 67</p><p class="gate-status">currently on step eight in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view the build</p><label class="visually-hidden" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" hidden>Incorrect password</p></form></div></div>`;
+  const stills = (App.data.story && App.data.story.stills) || [];
+  const poster = stills[3] || posterFor(8);
+  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-stage stage-slot" data-slot="welcome" aria-hidden="true"><img class="stage-poster" src="${esc(M(poster))}" alt=""></div><div class="gate-veil" aria-hidden="true"></div><span class="ph-tag">PLACEHOLDER 3D MODEL</span><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome Ben</h1><p class="gate-sub">view your build number 67</p><p class="gate-status">currently on step <span class="gate-eight">eight</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
 }
 
 function closePop() {
@@ -383,7 +379,7 @@ function renderTour() {
   const c = App.data.people.concierge;
   const body = letter ? letter.body : '';
   const poster = posterFor(1);
-  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to your truck</a> <button type="button" class="text-btn" data-skip-tour>Skip</button></p><h1>Letter from the shop</h1><div class="studio-stage stage-slot" data-slot="stage" tabindex="0" aria-label="Watch the build, from the bare truck to where it is now."><img class="stage-poster" src="${esc(M(poster))}" alt="Placeholder render of the bare truck, before the shell."><span class="ph-tag">PLACEHOLDER 3D MODEL</span></div><p class="letter">${esc(body)}</p><p class="sig">${esc(c.firstName)}, ${esc(c.name)} <span class="tag">Sample</span></p><p class="note"><a href="${homeUrl('line')}">The line</a> lists all 24 processes. Photos of this truck are on each process page, not under this letter.</p></article>`;
+  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to your truck</a> <button type="button" class="text-btn" data-skip-tour>Skip</button></p><h1>Letter from the shop</h1><div class="studio-stage stage-slot" data-slot="stage" tabindex="0" aria-label="Watch the build, from the bare truck to where it is now."><img class="stage-poster" src="${esc(M(poster))}" alt="Placeholder render of the bare truck, before the shell."><span class="ph-tag">PLACEHOLDER 3D MODEL</span></div><p class="letter">${esc(body)}</p><p class="sig">${esc(c.firstName)}, ${esc(c.name)} <span class="tag">Sample</span></p><p class="note"><a href="${homeUrl('timeline')}">The timeline</a> lists all 24 processes. Photos of this truck are on each process page, not under this letter.</p></article>`;
 }
 
 function renderLetters() {
@@ -461,18 +457,21 @@ function progressFromScroll() {
 function stepFromProgress(p) {
   return Math.min(24, Math.max(1, Math.round(p * 23) + 1));
 }
+function yawExtra() {
+  return (App.dragYaw || 0) + (REDUCED.matches ? 0 : (App.spinYaw || 0));
+}
 function applyBuildStep(step) {
   const stage = App.stage;
-  if (!stage || !stage.setSequence || App.shellPlaying) return;
+  if (!stage || !stage.setBuild || App.shellPlaying) return;
   const cfg = config();
-  const extra = (App.dragYaw || 0) + (topDownPhase(step) ? 0 : (App.spinYaw || 0));
+  const welcome = !App.gateOpen;
   stage.autoRotate = false;
   stage.onHotspots = null;
   stage.hotspotList = null;
-  stage.setSequence(step, {
-    yawExtra: extra,
-    paint: DARK_PAINT,
-    motion: !REDUCED.matches,
+  stage.setBuild(welcome ? 8 : step, {
+    present: welcome,
+    yawExtra: yawExtra(),
+    paint: cfg.paint,
     cab: cfg.cab,
     engine: cfg.engine,
     options: cfg.options,
@@ -483,14 +482,16 @@ function paintStep(step) {
   const proc = App.d.byId[step];
   if (!proc) return;
   App.viewStep = step;
-  const kicker = document.getElementById('step-kicker');
+  const phase = document.getElementById('step-phase');
   const title = document.getElementById('step-title');
   const line = document.getElementById('step-line');
-  if (kicker) kicker.textContent = 'Process ' + pad2(step);
+  const cue = document.getElementById('step-cue');
+  const video = document.getElementById('step-video');
+  if (phase) phase.textContent = eyebrowFor(step);
   if (title) title.textContent = proc.title;
   if (line) line.textContent = stepBlurb(proc);
-  const hero = document.querySelector('.hero');
-  if (hero) hero.dataset.phase = phaseName(step);
+  if (cue) cue.textContent = 'Process ' + pad2(step) + ' of 24';
+  if (video) video.innerHTML = videoSlot(step);
   document.querySelectorAll('.tick').forEach((el) => {
     const id = Number(el.dataset.jump);
     const on = id === step;
@@ -556,8 +557,10 @@ function ensureSpin() {
   const loop = (now) => {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (App.stage && parseRoute().name === 'home' && !App.shellPlaying && !App.dragging && !REDUCED.matches && !topDownPhase(App.viewStep || 1) && now - App.lastInput > 600) {
-      App.spinYaw += dt * 0.16;
+    const home = parseRoute().name === 'home';
+    const spinningOk = App.stage && home && !App.shellPlaying && !App.dragging && !REDUCED.matches && (App.gateOpen ? now - App.lastInput > 700 : true);
+    if (spinningOk) {
+      App.spinYaw += dt * 0.11;
       applyYaw();
     }
     requestAnimationFrame(loop);
@@ -625,14 +628,23 @@ function playStory(token) {
 
 function mountStage() {
   const stage = App.stage;
-  const slot = document.querySelector('[data-slot="stage"]');
-  if (!stage || !slot || REDUCED.matches) return;
+  if (!stage || REDUCED.matches) return;
+  const route = parseRoute();
+  const welcome = !App.gateOpen && route.name !== 'locked' ? document.querySelector('[data-slot="welcome"]') : null;
+  const slot = welcome || document.querySelector('[data-slot="stage"]');
+  if (!slot) return;
+  stage._buildSig = '';
   stage.attach(slot);
   stage.setVisible(true);
   slot.classList.add('has-canvas');
-  const route = parseRoute();
+  if (welcome) {
+    ensureSpin();
+    applyBuildStep(1);
+    return;
+  }
   if (route.name === 'home') {
-    bindHero(slot);
+    const hero = document.querySelector('.hero');
+    if (hero) bindHero(hero);
     ensureSpin();
     const p = progressFromScroll();
     App.storyYaw = -0.75 + p * 3.8;
@@ -648,6 +660,25 @@ function mountStage() {
   else applyLook();
 }
 
+function bindTimeline() {
+  const tl = document.getElementById('timeline');
+  if (!tl || tl.dataset.bound) return;
+  tl.dataset.bound = '1';
+  const rows = tl.querySelectorAll('.tl-row');
+  if (REDUCED.matches || !('IntersectionObserver' in window)) {
+    rows.forEach((r) => r.classList.add('is-in'));
+    return;
+  }
+  tl.classList.add('is-animated');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.35, rootMargin: '0px 0px -8% 0px' });
+  rows.forEach((r) => io.observe(r));
+}
 function centerHere() {
   const here = document.querySelector('.tick--view');
   const nav = document.querySelector('.ticks');
@@ -686,13 +717,14 @@ function render() {
   document.body.classList.toggle('is-gated', route.name !== 'locked' && !App.gateOpen);
   if (route.name !== 'locked') document.title = 'Ryan 67';
   if (route.focus) {
-    const el = document.getElementById(route.focus === 'line' ? 'line' : route.focus);
+    const el = document.getElementById(route.focus);
     if (el) el.scrollIntoView({ block: 'start' });
   } else {
     window.scrollTo(0, 0);
   }
   centerHere();
   syncChrome();
+  bindTimeline();
   const pass = document.getElementById('gate-pass');
   if (pass) pass.focus();
   if (route.name !== 'locked') ensureStage();
@@ -791,9 +823,16 @@ function onGateSubmit(e) {
   const val = (input && input.value ? input.value : '').trim();
   if (val.toUpperCase() === 'TRUCKHOUSE') {
     App.gateOpen = true;
+    App.spinYaw = 0;
+    App.dragYaw = 0;
+    App.lastInput = performance.now();
     document.body.classList.remove('is-gated');
     const gate = document.getElementById('gate');
     if (gate) gate.remove();
+    window.scrollTo(0, 0);
+    App.viewStep = 0;
+    paintStep(1);
+    mountStage();
     syncChrome();
   } else if (err) err.hidden = false;
 }
