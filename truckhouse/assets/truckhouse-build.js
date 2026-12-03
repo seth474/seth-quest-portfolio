@@ -306,9 +306,7 @@ function renderClosing() {
 }
 
 function renderGate() {
-  const stills = (App.data.story && App.data.story.stills) || [];
-  const poster = stills[3] || posterFor(8);
-  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-stage stage-slot" data-slot="welcome" aria-hidden="true"><img class="stage-poster" src="${esc(M(poster))}" alt=""></div><div class="gate-veil" aria-hidden="true"></div><span class="ph-tag">PLACEHOLDER 3D MODEL</span><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome Ben</h1><p class="gate-sub">view your build number 67</p><p class="gate-status">currently on step <span class="gate-eight">eight</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
+  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome Ben</h1><p class="gate-sub">view your build number 67</p><p class="gate-status">currently on step <span class="gate-eight">eight</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
 }
 
 function closePop() {
@@ -630,18 +628,12 @@ function mountStage() {
   const stage = App.stage;
   if (!stage || REDUCED.matches) return;
   const route = parseRoute();
-  const welcome = !App.gateOpen && route.name !== 'locked' ? document.querySelector('[data-slot="welcome"]') : null;
-  const slot = welcome || document.querySelector('[data-slot="stage"]');
+  const slot = document.querySelector('[data-slot="stage"]');
   if (!slot) return;
   stage._buildSig = '';
   stage.attach(slot);
   stage.setVisible(true);
   slot.classList.add('has-canvas');
-  if (welcome) {
-    ensureSpin();
-    applyBuildStep(1);
-    return;
-  }
   if (route.name === 'home') {
     const hero = document.querySelector('.hero');
     if (hero) bindHero(hero);
