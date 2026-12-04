@@ -237,7 +237,7 @@ function tracker() {
     return `<button type="button" class="${cls.join(' ')}" data-jump="${p.id}" ${p.id === viewed ? 'aria-current="step"' : ''} aria-label="Step ${p.id}, ${esc(p.title)}"><span class="tick-bar"></span><span class="tick-n">${pad2(p.id)}</span></button>`;
   }).join('');
   const stepLabel = viewed ? 'Showing step ' + viewed + '.' : 'Steps.';
-  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="build-title">Ryan 67</p><span class="sample-label">SAMPLE BUILD</span></div><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav></header>`;
+  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="build-title">Matt 67</p><span class="sample-label">SAMPLE BUILD</span></div><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav></header>`;
 }
 function foot() {
   return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('timeline')}">The timeline</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
@@ -762,7 +762,7 @@ function render() {
   document.body.classList.remove('is-loading');
   document.body.classList.toggle('is-locked', route.name === 'locked');
   document.body.classList.toggle('is-gated', route.name !== 'locked' && !App.gateOpen);
-  if (route.name !== 'locked') document.title = 'Ryan 67';
+  if (route.name !== 'locked') document.title = 'Matt 67';
   if (route.focus) {
     const el = document.getElementById(route.focus);
     if (el) el.scrollIntoView({ block: 'start' });
