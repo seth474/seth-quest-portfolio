@@ -227,17 +227,18 @@ function shell(inner) {
 }
 function tracker() {
   const d = App.d;
-  const buildAt = d.delivered ? 24 : d.current.id;
   const route = parseRoute();
   const viewed = route.name === 'home' ? (App.viewStep || 1) : (route.name === 'process' ? route.id : 0);
+  const reader = route.name === 'home' ? (App.viewStep || 1) : 0;
   const ticks = d.procs.map((p) => {
     const cls = ['tick', 'tick--' + statusClass(p.eff)];
     if (p.id === viewed) cls.push('tick--view');
-    if (p.id === buildAt) cls.push('tick--build');
+    if (reader && p.id < reader) cls.push('tick--read');
+    if (reader && p.id > reader) cls.push('tick--ahead');
     return `<button type="button" class="${cls.join(' ')}" data-jump="${p.id}" ${p.id === viewed ? 'aria-current="step"' : ''} aria-label="Step ${p.id}, ${esc(p.title)}"><span class="tick-bar"></span><span class="tick-n">${pad2(p.id)}</span></button>`;
   }).join('');
   const stepLabel = viewed ? 'Showing step ' + viewed + '.' : 'Steps.';
-  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="build-title">Matt 67</p><span class="sample-label">SAMPLE BUILD</span></div><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav></header>`;
+  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="build-title"><span class="build-who">Matt</span> <span class="build-no">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></span></p><span class="sample-label">SAMPLE BUILD</span></div><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav></header>`;
 }
 function foot() {
   return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('timeline')}">The timeline</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
@@ -329,7 +330,7 @@ function renderClosing() {
 }
 
 function renderGate() {
-  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome Ben</h1><p class="gate-sub">view your build number 67</p><p class="gate-status">currently on step <span class="gate-eight">eight</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
+  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-eight">eight</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
 }
 
 function closePop() {
@@ -451,7 +452,7 @@ function renderSpec() {
     ? `<p class="open-note">Still open: ${open.map((r) => esc(r.item) + (r.note ? '. ' + esc(r.note) : '')).join(' ')}</p>`
     : '';
   const vin = App.data.vin;
-  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your specification</h1><p class="note">Ordered choices for Build #${App.data.buildNumber}. <span class="mono">${esc(vin.value)}</span> ${esc(vin.label)}.</p>${openNote}${blocks}<p class="note">Horsepower and torque stay blank until TruckHouse confirms the model year. Preview only. Final choices are confirmed at your decision milestone.</p></article>`;
+  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your specification</h1><p class="note">Ordered choices for Build No. <span class="build-num">${esc(App.data.buildNumber)}</span>. <span class="mono">${esc(vin.value)}</span> ${esc(vin.label)}.</p>${openNote}${blocks}<p class="note">Horsepower and torque stay blank until TruckHouse confirms the model year. Preview only. Final choices are confirmed at your decision milestone.</p></article>`;
 }
 
 function renderMaterials() {
@@ -549,6 +550,8 @@ function paintStep(step) {
     const id = Number(el.dataset.jump);
     const on = id === step;
     el.classList.toggle('tick--view', on);
+    el.classList.toggle('tick--read', id < step);
+    el.classList.toggle('tick--ahead', id > step);
     if (on) el.setAttribute('aria-current', 'step');
     else el.removeAttribute('aria-current');
   });
@@ -762,7 +765,7 @@ function render() {
   document.body.classList.remove('is-loading');
   document.body.classList.toggle('is-locked', route.name === 'locked');
   document.body.classList.toggle('is-gated', route.name !== 'locked' && !App.gateOpen);
-  if (route.name !== 'locked') document.title = 'Matt 67';
+  if (route.name !== 'locked') document.title = 'Matt, Build No. ' + App.data.buildNumber;
   if (route.focus) {
     const el = document.getElementById(route.focus);
     if (el) el.scrollIntoView({ block: 'start' });
