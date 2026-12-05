@@ -227,6 +227,41 @@ function shortStatus() {
 function stepBlurb(p) {
   return firstSentence(p.craftNote || p.description || '');
 }
+const STEP_BULLETS = {
+  1: ['Brand new AEV Prospector XL Ram 3500 cab-chassis.', 'Your $50,000 deposit and signed purchasing agreement opened this page.', '60 inch cab to axle; any trim, gas or diesel, regular or crew cab.'],
+  2: ['The chassis was made in Detroit, then checked in at Reno.', 'The AEV Prospector XL build-out is complete when it arrives.', 'Subframe rails are welded in house.'],
+  3: ['Aerospace-grade foam core, CNC machined to net shape.', 'Over 200 hours of machining go into one core kit.', 'The foam is both the insulation and the structural web.'],
+  4: ['288 fasteners on the outside of the shell.', 'None of them passes through the foam, so there is no thermal bridge.', 'Stainless hard points are set in before infusion.'],
+  5: ['Dry carbon and foam are stacked in the mold as a quad laminate.', 'TruckHouse controls the laminate schedule in house.', 'Extra reinforcement goes in the floor and the cabover.'],
+  6: ['The bagged shell is vacuum-infused as one piece.', 'Degassed epoxy flows through the dry stack, never hitting the air.', 'About 14 PSI over the part, with the inserts already in.'],
+  7: ['The shell comes out of the mold with openings already formed.', 'It is trimmed, then post-cured for 24 hours before bodywork.', 'This is your raw carbon house.'],
+  8: ['Primer, sanding, and paint in the color you approved.', 'Custom colors; the shell is not bedlined.', 'Windows, skylight, and carbon hatches follow.'],
+  9: ['Composite cabinets are bonded into the shell as structural ribbing.', 'An upper cabinet weighs about 10 to 15 lb.', 'Lighting chases are built into the shell interior.'],
+  10: ['The house mounts through the carbon Torsion-Free System.', 'Chassis flex is isolated from the rigid carbon house.', 'Floor carbon removes the need for a heavy steel subframe.'],
+  11: ['Water lines run inside the insulated envelope.', 'All tanks are internal; nothing is external.'],
+  12: ['48-volt wiring is pulled through the chases.', 'Higher voltage means fewer, smaller cables than 12 volts.'],
+  13: ['Victron 48-volt lithium battery bank goes in the subfloor.', 'The 48-volt alternator can charge at about 8,000 watts at idle.', 'Roof solar goes on if ordered.'],
+  14: ['Internal fresh and gray tanks go in.', 'The toilet you chose, plus the hidden fills.'],
+  15: ['Hydronic heat: a diesel burner, hot air, and hot water.', 'No propane, and no diesel heater in the cabin.', 'Heated floors and 48-volt AC go in if ordered.'],
+  16: ['Cove, down, and cabinet lighting are fitted in the chases.', 'All of it dims.'],
+  17: ['10-inch Garmin touch screen, phone control, and digital switching.', 'The truck can high-idle to charge.'],
+  18: ['The wet bath is finished: shower, toilet, and a filtered drinking tap.', 'Hot water comes from the hydronic system.'],
+  19: ['Italian two-drawer fridge that can switch between fridge and freezer.', 'Bosch oven, plus the rest of the galley and electronics.'],
+  20: ['Exterior protection and the accessories you confirmed go on.', 'Swing-outs and steel racks are built in house.', 'Production stairs are TIG-welded aluminum.'],
+  21: ['Cabinet doors, drawers, and wood finishes go on.', 'Thermally modified ash veneer on the real-wood touch points.', 'Stainless, soft-close drawers; the floor gets its finish.'],
+  22: ['Cabover king bed and rear dinette with custom cushions.', 'The cushions flip to make a flat bed.', 'The table pivots and slides.'],
+  23: ['Every system is tested; nothing new goes in.', 'Power, water, climate, controls, seals, plus a road and trail test.'],
+  24: ['Final detail, inspection, and your walkthrough.', 'Delivery; the line in Reno ends with a polish of the appliances.'],
+};
+function stepBullets(p) {
+  const list = STEP_BULLETS[p && p.id] || [];
+  if (list.length) return list;
+  const text = stepBlurb(p);
+  return text ? [text] : [];
+}
+function stepBulletHtml(p) {
+  return stepBullets(p).map((b) => `<li>${esc(b)}</li>`).join('');
+}
 function stepDone(p) { return !!(p && p.eff === 'complete'); }
 function buildAtNow() { return App.d.delivered ? 24 : App.d.current.id; }
 const SOURCE_LABEL = {
@@ -311,13 +346,13 @@ function renderHome() {
       <div class="step-panel" id="step-panel">
         <div class="step-copy">
           <h2 id="step-title">${esc(first.title)}</h2>
-          <p class="step-line" id="step-line">${esc(stepBlurb(first))}</p>
-          <div id="step-video">${videoSlot(1)}</div>
+          <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
         </div>
         <div class="step-nav" id="step-nav">
           <button type="button" class="step-nav-btn" id="step-prev" data-step-dir="-1" disabled>Previous step</button>
           <button type="button" class="step-nav-btn" id="step-next" data-step-dir="1">Next step</button>
         </div>
+        <div id="step-video">${videoSlot(1)}</div>
       </div>
     </div>
   </section>
@@ -652,10 +687,10 @@ function paintStep(step) {
   if (!proc) return;
   App.viewStep = step;
   const title = document.getElementById('step-title');
-  const line = document.getElementById('step-line');
+  const bullets = document.getElementById('step-bullets');
   const video = document.getElementById('step-video');
   if (title) title.textContent = proc.title;
-  if (line) line.textContent = stepBlurb(proc);
+  if (bullets) bullets.innerHTML = stepBulletHtml(proc);
   if (video) video.innerHTML = videoSlot(step);
   document.querySelectorAll('.tick').forEach((el) => {
     const id = Number(el.dataset.jump);
