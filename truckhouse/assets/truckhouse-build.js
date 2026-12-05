@@ -1,5 +1,5 @@
 // TruckHouse client build page, version 5.
-// Welcome gate, scroll story, step ticks, and the orange timeline.
+// Welcome gate, step ticks, previous/next step buttons, and the orange timeline.
 // Renders from build.json. Plain JavaScript. Prepared by Seth Quest.
 
 const ROOT = '/truckhouse/67';
@@ -83,7 +83,7 @@ function derive(data, demoPos) {
   const delivered = P >= 25;
   const current = byId[Math.min(P, 24)];
   const letters = [...(data.letters || [])].sort((a, b) => (a.date < b.date ? 1 : -1));
-  const weekly = [...(data.weekly || [])].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const weekly = [...(data.weekly || [])].sort((a, b) => (a.date < b.date ? 1 : -1)).filter((w) => !w.process || w.process <= P);
   return { P, procs, byId, current, letters, weekly, delivered };
 }
 
@@ -104,6 +104,7 @@ const App = {
   viewStep: 1, storyYaw: -0.75, spinYaw: 0, dragYaw: 0, shellPlaying: false, dragging: false, lastInput: 0, spinning: false,
   gateOpen: false, pop: null,
 };
+window.App = App;
 
 function tourKey() { return 'th-' + App.data.buildNumber + '-tour-seen'; }
 function seenKey() { return 'th-' + App.data.buildNumber + '-last-seen'; }
@@ -142,7 +143,7 @@ function processUrl(id) { return ROOT + '/process/' + id; }
 
 function config() {
   const c = App.data.config || {};
-  return { cab: c.cab || 'crew', engine: c.engine || 'diesel', paint: (c.paint && c.paint.hex) || '#aaa69d', options: { ...(c.options || {}) } };
+  return { cab: c.cab || 'crew', engine: c.engine || 'diesel', paint: (c.paint && c.paint.hex) || '#6a7076', options: { ...(c.options || {}) } };
 }
 function storyProgress(id) {
   if (id <= 2) return 1.15 / 7;
@@ -275,18 +276,22 @@ function renderHome() {
     ? `<p class="quiet">Decision open: ${esc(open[0].title)}${open[0].decideBy ? '. Decide by ' + esc(fmt(open[0].decideBy)) + '.' : ''}</p>`
     : '<p class="quiet">No decisions are waiting on you.</p>';
   const invite = tourSeen() ? '' : `<p class="tour-invite" id="tour-invite">First visit. <a href="${ROOT}/#tour">Read Sam's letter</a><button type="button" data-skip-tour>Skip</button></p>`;
-  return `<section class="journey" id="journey" style="--steps:24" aria-label="Scroll to move through all 24 processes">
+  return `<section class="journey" id="journey" style="--steps:24" aria-label="Build processes, step 1 of 24">
     <div class="journey-sticky">
       <div class="hero stage-slot" data-slot="stage" tabindex="0" aria-label="Your truck. Drag to turn.">
         <img class="stage-poster" src="${esc(M(poster))}" alt="Placeholder render of the truck.">
         <span class="ph-tag">PLACEHOLDER 3D MODEL</span>
         <p class="hero-hint">Drag to turn</p>
       </div>
-      <div class="step-panel">
+      <div class="step-panel" id="step-panel">
         <p class="step-phase" id="step-phase">${esc(eyebrowFor(1))}</p>
         <h2 id="step-title">${esc(first.title)}</h2>
         <p class="step-line" id="step-line">${esc(stepBlurb(first))}</p>
-        <p class="step-cue" id="step-cue">Process 01 of 24</p>
+        <p class="step-cue" id="step-cue">Step 1 of 24</p>
+        <div class="step-nav" id="step-nav">
+          <button type="button" class="step-nav-btn" id="step-prev" data-step-dir="-1" disabled>Previous step</button>
+          <button type="button" class="step-nav-btn" id="step-next" data-step-dir="1">Next step</button>
+        </div>
         <div id="step-video">${videoSlot(1)}</div>
       </div>
     </div>
@@ -330,7 +335,7 @@ function renderClosing() {
 }
 
 function renderGate() {
-  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-eight">eight</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
+  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-step">${(App.d && App.d.current && App.d.current.id) || 1}</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
 }
 
 function closePop() {
@@ -463,7 +468,7 @@ function renderMaterials() {
   const layers = ['all', 'shell', 'structure', 'systems', 'interior'];
   const layerBtns = layers.map((id) => `<button type="button" role="radio" data-layer="${id}" aria-checked="${App.layer === id ? 'true' : 'false'}">${esc(id === 'all' ? 'All' : id[0].toUpperCase() + id.slice(1))}</button>`).join('');
   const unpublished = m.notPublished ? `<p class="note">${esc(m.notPublished)}</p>` : '';
-  return `<article class="room room--studio"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your truck, today and at handover</h1><div class="studio-stage stage-slot" data-slot="stage" tabindex="0" aria-label="Studio view of your truck. Drag to turn it."><img class="stage-poster" src="${esc(M(posterFor(App.d.current.id)))}" alt="Placeholder 3D model of your truck."><span class="ph-tag">PLACEHOLDER 3D MODEL</span></div><div class="controls" role="radiogroup" aria-label="Build state"><button type="button" role="radio" data-mode="today" aria-checked="${App.mode === 'today' ? 'true' : 'false'}">Today</button><button type="button" role="radio" data-mode="handoff" aria-checked="${App.mode === 'handoff' ? 'true' : 'false'}">At handover</button></div><div class="controls" role="radiogroup" aria-label="Layers">${layerBtns}</div><p class="swatch"><i style="background:${esc(paint.hex || '#aaa69d')}"></i> Paint chip: ${esc(paint.name || 'Sample')} <span class="tag">Placeholder</span></p><p class="craft">${esc(firstSentence((m.panels && m.panels[0] && (m.panels[0].fact || m.panels[0].caption)) || ''))}</p><div class="finish-strip">${strip}</div><div class="m-scroll">${cards}</div><p class="note">Hard points, not holes: nothing bolts through the foam, so no cold bridge reaches inside on a winter night.</p>${unpublished}</article>`;
+  return `<article class="room room--studio"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your truck, today and at handover</h1><div class="studio-stage stage-slot" data-slot="stage" tabindex="0" aria-label="Studio view of your truck. Drag to turn it."><img class="stage-poster" src="${esc(M(posterFor(App.d.current.id)))}" alt="Placeholder 3D model of your truck."><span class="ph-tag">PLACEHOLDER 3D MODEL</span></div><div class="controls" role="radiogroup" aria-label="Build state"><button type="button" role="radio" data-mode="today" aria-checked="${App.mode === 'today' ? 'true' : 'false'}">Today</button><button type="button" role="radio" data-mode="handoff" aria-checked="${App.mode === 'handoff' ? 'true' : 'false'}">At handover</button></div><div class="controls" role="radiogroup" aria-label="Layers">${layerBtns}</div><p class="swatch"><i style="background:${esc(paint.hex || '#6a7076')}"></i> Paint chip: ${esc(paint.name || 'Sample')} <span class="tag">Placeholder</span></p><p class="craft">${esc(firstSentence((m.panels && m.panels[0] && (m.panels[0].fact || m.panels[0].caption)) || ''))}</p><div class="finish-strip">${strip}</div><div class="m-scroll">${cards}</div><p class="note">Hard points, not holes: nothing bolts through the foam, so no cold bridge reaches inside on a winter night.</p>${unpublished}</article>`;
 }
 
 function renderLocked() {
@@ -544,7 +549,7 @@ function paintStep(step) {
   if (phase) phase.textContent = eyebrowFor(step);
   if (title) title.textContent = proc.title;
   if (line) line.textContent = stepBlurb(proc);
-  if (cue) cue.textContent = 'Process ' + pad2(step) + ' of 24';
+  if (cue) cue.textContent = 'Step ' + step + ' of 24';
   if (video) video.innerHTML = videoSlot(step);
   document.querySelectorAll('.tick').forEach((el) => {
     const id = Number(el.dataset.jump);
@@ -561,24 +566,91 @@ function paintStep(step) {
     nav.scrollLeft = current.offsetLeft - nav.clientWidth / 2 + current.clientWidth / 2;
   }
   applyBuildStep(step);
+  updateStepNav(step);
+  const journey = document.getElementById('journey');
+  if (journey) journey.setAttribute('aria-label', 'Build processes, step ' + step + ' of 24');
+  if (parseRoute().name === 'home') {
+    const hash = '#step-' + step;
+    if (location.hash !== hash) history.replaceState(null, '', ROOT + '/' + hash);
+  }
+}
+function updateStepNav(step) {
+  const prev = document.getElementById('step-prev');
+  const next = document.getElementById('step-next');
+  if (!prev || !next) return;
+  const atStart = step <= 1;
+  const atEnd = step >= 24;
+  prev.disabled = atStart;
+  prev.setAttribute('aria-disabled', atStart ? 'true' : 'false');
+  next.disabled = false;
+  next.removeAttribute('aria-disabled');
+  if (atEnd) {
+    next.textContent = 'See the timeline';
+    next.dataset.stepDir = 'timeline';
+  } else {
+    next.textContent = 'Next step';
+    next.dataset.stepDir = '1';
+  }
+}
+function goStep(dir) {
+  if (dir === 'timeline' || dir === 'end') {
+    const tl = document.getElementById('timeline');
+    if (tl) tl.scrollIntoView({ behavior: REDUCED.matches ? 'auto' : 'smooth', block: 'start' });
+    return;
+  }
+  const next = Math.max(1, Math.min(24, (App.viewStep || 1) + (Number(dir) || 0)));
+  if (next !== (App.viewStep || 1)) jumpToStep(next);
 }
 function syncJourney() {
-  if (parseRoute().name !== 'home' || App.shellPlaying) return;
-  const p = progressFromScroll();
-  App.storyYaw = -0.75 + p * 3.8;
-  const step = stepFromProgress(p);
-  if (step !== App.viewStep) paintStep(step);
-  else applyYaw();
+  if (parseRoute().name !== 'home') return;
+  syncChrome();
 }
 function jumpToStep(n) {
   n = Math.max(1, Math.min(24, n | 0));
   App.storyToken += 1;
   App.shellPlaying = false;
   App.lastInput = performance.now();
-  const m = journeyMetrics();
-  if (!m) return;
-  const p = (n - 1) / 23;
-  window.scrollTo({ top: m.top + p * m.travel, behavior: REDUCED.matches ? 'auto' : 'smooth' });
+  paintStep(n);
+  const el = document.getElementById('journey');
+  if (el) {
+    const top = el.getBoundingClientRect().top;
+    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 0;
+    if (top < header - 8 || top > window.innerHeight * 0.45) {
+      el.scrollIntoView({ behavior: REDUCED.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+}
+function bindStepPanel() {
+  const panel = document.getElementById('step-panel');
+  if (panel && !panel.dataset.swipeBound) {
+    panel.dataset.swipeBound = '1';
+    let start = null;
+    panel.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a')) return;
+      start = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    });
+    const end = (e) => {
+      if (!start || e.pointerId !== start.id) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      goStep(dx < 0 ? 1 : -1);
+    };
+    panel.addEventListener('pointerup', end);
+    panel.addEventListener('pointercancel', () => { start = null; });
+  }
+  if (document.documentElement.dataset.stepKeys) return;
+  document.documentElement.dataset.stepKeys = '1';
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (parseRoute().name !== 'home' || !App.gateOpen) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable)) return;
+    if (e.target && e.target.closest && e.target.closest('[data-slot="stage"]')) return;
+    e.preventDefault();
+    goStep(e.key === 'ArrowRight' ? 1 : -1);
+  });
 }
 function bindHero(slot) {
   if (slot.dataset.bound) return;
@@ -630,9 +702,8 @@ function syncChrome() {
   document.body.classList.toggle('nav-hidden', !!(tl && tl.getBoundingClientRect().top < 64));
 }
 function onJourneyScroll() {
-  App.lastInput = performance.now();
   if (App.scrollRaf) return;
-  App.scrollRaf = requestAnimationFrame(() => { App.scrollRaf = 0; syncJourney(); syncChrome(); });
+  App.scrollRaf = requestAnimationFrame(() => { App.scrollRaf = 0; syncChrome(); });
 }
 
 function applyLook() {
@@ -662,7 +733,12 @@ function applyLook() {
     lightsOn: built >= 23 ? 1 : 0, shellDrop: 0, interiorGhost: 0, xrayScale: 1, catMax: null,
   });
   if (stage.house) stage.house.visible = built >= 3;
-  stage.setView({ yaw: -0.62, elev: 0.16, dist: 13.8, targetY: 1.42, fov: 27, span: 4.5 });
+  const houseOn = stage.house && stage.house.visible;
+  if (stage.realTruck) {
+    stage.setView({ yaw: -0.62, elev: 0.16, dist: houseOn ? 10.8 : 10.0, targetY: houseOn ? 1.58 : 1.12, fov: 27, span: houseOn ? 4.6 : 4.4 });
+  } else {
+    stage.setView({ yaw: -0.62, elev: 0.16, dist: 13.8, targetY: 1.42, fov: 27, span: 4.5 });
+  }
 }
 
 function playStory(token) {
@@ -695,10 +771,11 @@ function mountStage() {
   if (route.name === 'home') {
     const hero = document.querySelector('.hero');
     if (hero) bindHero(hero);
+    bindStepPanel();
     ensureSpin();
-    const p = progressFromScroll();
-    App.storyYaw = -0.75 + p * 3.8;
-    paintStep(stepFromProgress(p));
+    const stepHash = (location.hash || '').match(/^#step-(\d+)$/);
+    const start = stepHash ? Math.max(1, Math.min(24, Number(stepHash[1]))) : (App.viewStep || 1);
+    paintStep(start);
     return;
   }
   if (!slot.dataset.controls) {
@@ -744,7 +821,14 @@ async function ensureStage() {
     const mod = await import('./truckhouse-3d.js');
     if (!mod.webglAvailable()) throw new Error('no webgl');
     const stage = new mod.TruckStage({ pixelRatioCap: window.innerWidth < 700 ? 1.35 : 1.6 });
-    await stage.load(M(App.data.studio.glb));
+    const root = document.documentElement;
+    const total = (App.data.studio && App.data.studio.glbBytes) || 0;
+    document.body.classList.add('is-3d-loading');
+    root.style.setProperty('--th-load', '0.04');
+    await stage.load(M(App.data.studio.glb), (e) => {
+      const t = (e && e.lengthComputable && e.total) || total;
+      if (t) root.style.setProperty('--th-load', String(Math.max(0.04, Math.min(1, e.loaded / t))));
+    });
     App.stage = stage;
     document.body.classList.add('has-3d');
     mountStage();
@@ -753,6 +837,7 @@ async function ensureStage() {
     document.body.classList.add('no-3d');
   } finally {
     App.loading = false;
+    document.body.classList.remove('is-3d-loading');
   }
 }
 
@@ -812,6 +897,11 @@ function onClick(e) {
     const id = String(popBtn.dataset.id);
     if (App.pop && App.pop.kind === kind && App.pop.id === id) closePop();
     else { closePop(); openPop(kind, id); }
+    return;
+  }
+  const stepBtn = e.target.closest('[data-step-dir]');
+  if (stepBtn) {
+    goStep(stepBtn.dataset.stepDir);
     return;
   }
   const jump = e.target.closest('[data-jump]');
