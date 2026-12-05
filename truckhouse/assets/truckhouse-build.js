@@ -158,6 +158,14 @@ function posterFor(id) {
   const idx = id <= 2 ? 0 : id <= 7 ? 3 : id === 8 ? 5 : 6;
   return stills[idx] || stills[0] || 'media/turntable/tt-00.webp';
 }
+function milestoneShot(p) {
+  const photo = (p.artifacts || []).find((a) => a.type !== 'video' && a.src);
+  if (photo) return photo.src;
+  const clip = (p.artifacts || []).find((a) => a.type === 'video' && (a.poster || a.src));
+  if (clip && clip.poster) return clip.poster;
+  const frame = ((App.data.ribbon && App.data.ribbon.frames) || []).find((f) => f.process === p.id);
+  return frame ? frame.src : '';
+}
 function processImage(p) {
   const photo = (p.artifacts || []).find((a) => a.type !== 'video' && a.src);
   if (photo) return photo;
@@ -198,8 +206,20 @@ function eyebrowFor(step) {
   return 'The closing beat. Processes 23 and 24';
 }
 function buildAtNow() { return App.d.delivered ? 24 : App.d.current.id; }
+const SOURCE_LABEL = {
+  bcr: 'BCR page', faq: 'FAQ', purchase: 'How to purchase', about: 'About',
+  home: 'TruckHouse', downloads: 'Downloads', tour: 'Shop tour', rnr: 'Reno News',
+  tca: 'Truck Camper Adventure', ram: 'RAM', galati: 'Galati', pardo: 'Pardo',
+  bugatti: 'Bugatti', bugattiPress: 'Bugatti', autoexpress: 'Auto Express',
+  prn2023: 'PR Newswire', prn2024: 'PR Newswire', gjInterior: 'GearJunkie',
+  gjMoab: 'GearJunkie', fourwd: '4wdTalk', ytExterior: 'Exterior film',
+  ytInterior: 'Interior film', ytOE2024: 'Overland Expo film',
+};
 function sourceById(id) {
   return (App.data.sources || []).find((s) => s.id === id);
+}
+function sourceLabel(id) {
+  return SOURCE_LABEL[id] || 'Source';
 }
 
 function shell(inner) {
@@ -207,16 +227,18 @@ function shell(inner) {
 }
 function tracker() {
   const d = App.d;
-  const buildAt = d.delivered ? 24 : d.current.id;
   const route = parseRoute();
-  const viewed = route.name === 'home' ? (App.viewStep || 1) : (route.name === 'process' ? route.id : 1);
+  const viewed = route.name === 'home' ? (App.viewStep || 1) : (route.name === 'process' ? route.id : 0);
+  const reader = route.name === 'home' ? (App.viewStep || 1) : 0;
   const ticks = d.procs.map((p) => {
     const cls = ['tick', 'tick--' + statusClass(p.eff)];
     if (p.id === viewed) cls.push('tick--view');
-    if (p.id === buildAt) cls.push('tick--build');
+    if (reader && p.id < reader) cls.push('tick--read');
+    if (reader && p.id > reader) cls.push('tick--ahead');
     return `<button type="button" class="${cls.join(' ')}" data-jump="${p.id}" ${p.id === viewed ? 'aria-current="step"' : ''} aria-label="Step ${p.id}, ${esc(p.title)}"><span class="tick-bar"></span><span class="tick-n">${pad2(p.id)}</span></button>`;
   }).join('');
-  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="build-title">Ryan 67</p><span class="sample-label">SAMPLE BUILD</span></div><nav class="ticks" aria-label="Steps. Showing step ${viewed}.">${ticks}</nav></header>`;
+  const stepLabel = viewed ? 'Showing step ' + viewed + '.' : 'Steps.';
+  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}">TRUCKHOUSE</a><p class="build-title"><span class="build-who">Matt</span> <span class="build-no">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></span></p><span class="sample-label">SAMPLE BUILD</span></div><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav></header>`;
 }
 function foot() {
   return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('timeline')}">The timeline</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
@@ -230,7 +252,7 @@ function renderHome() {
   const chips = CHIPS.map((chip) => {
     const st = chipState(chip);
     const label = st === 'done' ? 'Done' : st === 'current' ? 'Current' : 'Upcoming';
-    return `<button type="button" class="phase phase--${st}" data-jump="${chip.processes[0]}"><span class="phase-k">${esc(chip.label)}</span><span class="phase-s">${label}</span></button>`;
+    return `<button type="button" class="phase phase--${st}" data-jump="${chipTarget(chip)}"><span class="phase-k">${esc(chip.label)}</span><span class="phase-s">${label}</span></button>`;
   }).join('');
   const w = d.weekly[0];
   let card = '';
@@ -285,7 +307,9 @@ function renderTimeline() {
   for (let i = 1; i <= 24; i++) {
     const p = App.d.byId[i];
     const side = i % 2 === 1 ? 'left' : 'right';
-    rows.push(`<div class="tl-row tl-step tl-row--${side}"><div class="tl-main"><div class="tl-copy"><span class="tl-num">${pad2(i)}</span><span class="tl-name">${esc(p.title)}</span></div><button type="button" class="tl-plus" data-pop="step" data-id="${i}" aria-expanded="false" aria-label="Step ${i}, ${esc(p.title)}">+</button></div></div>`);
+    const now = !App.d.delivered && i === App.d.current.id;
+    const nowMark = now ? '<span class="tl-now">Now</span>' : '';
+    rows.push(`<div class="tl-row tl-step tl-row--${side}${now ? ' tl-row--now' : ''}"><div class="tl-main"><div class="tl-copy"><span class="tl-num">${pad2(i)}</span><span class="tl-name">${esc(p.title)}${nowMark}</span></div><button type="button" class="tl-plus" data-pop="step" data-id="${i}" aria-expanded="false" aria-label="Step ${i}, ${esc(p.title)}${now ? ', where your truck is now' : ''}">+</button></div></div>`);
     if (i % 6 === 3) {
       const m = MEETUPS.find((x) => x.at === i);
       rows.push(`<div class="tl-row tl-meet"><button type="button" class="tl-meet-btn" data-pop="meet" data-id="${i}" aria-expanded="false" aria-label="${esc(m.name)}"><span class="tl-meet-node" aria-hidden="true"></span><span class="tl-meet-name">${esc(m.name)}</span></button></div>`);
@@ -306,7 +330,7 @@ function renderClosing() {
 }
 
 function renderGate() {
-  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome Ben</h1><p class="gate-sub">view your build number 67</p><p class="gate-status">currently on step <span class="gate-eight">eight</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
+  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-eight">eight</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
 }
 
 function closePop() {
@@ -329,7 +353,12 @@ function openPop(kind, id) {
     const n = Number(id);
     const p = App.d.byId[n * 6];
     const text = (p && (p.description || p.craftNote)) || '';
-    html = `<button type="button" class="tl-backdrop" data-pop-close aria-label="Close"></button><div class="tl-pop tl-pop--milestone" role="dialog" aria-modal="true" aria-labelledby="pop-title"><div class="ms-figure" role="img" aria-label="Placeholder image"><span>PLACEHOLDER</span></div><h2 id="pop-title">Milestone ${n}</h2><p class="pop-status">${stepDone(p) ? 'Completed' : 'Not completed'}</p><p class="craft">${esc(text)}</p><button type="button" class="text-btn" data-pop-close>Close</button></div>`;
+    const shot = p ? milestoneShot(p) : '';
+    const fig = shot
+      ? `<figure class="ms-figure"><img src="${esc(M(shot))}" alt="Placeholder image for milestone ${n}."><span class="ph-tag">PLACEHOLDER</span></figure>`
+      : `<div class="ms-figure" role="img" aria-label="Placeholder image"><span>PLACEHOLDER</span></div>`;
+    const title = p ? p.title : 'Milestone ' + n;
+    html = `<button type="button" class="tl-backdrop" data-pop-close aria-label="Close"></button><div class="tl-pop tl-pop--milestone" role="dialog" aria-modal="true" aria-labelledby="pop-title">${fig}<p class="kicker">Milestone ${n}</p><h2 id="pop-title">${esc(title)}</h2><p class="pop-status">${stepDone(p) ? 'Completed' : 'Not completed'}</p><p class="craft">${esc(text)}</p><button type="button" class="text-btn" data-pop-close>Close</button></div>`;
   } else if (kind === 'meet') {
     const m = MEETUPS.find((x) => String(x.at) === String(id));
     if (!m) return;
@@ -361,14 +390,29 @@ function renderProcess(id) {
   const parts = (p.components || []).map((c) => `<li><span>${esc(c.name)}</span><span class="pi-st">${esc(c.status === 'installed' ? 'Done' : c.status === 'in_progress' ? 'In progress' : 'Not started')}</span></li>`).join('');
   const partsBlock = parts ? `<details class="reveal"><summary>What goes in</summary><ul class="fit">${parts}</ul></details>` : '';
   const more = p.description && p.description !== craft ? `<details class="reveal"><summary>About this station</summary><p class="craft">${esc(p.description)}</p>${p.assumptionNote ? `<p class="note">${esc(p.assumptionNote)} ${flagTags(p.flags)}</p>` : ''}</details>` : (p.flags && p.flags.length ? `<p class="note">${flagTags(p.flags)}</p>` : '');
-  const sources = (p.sourceIds || []).slice(0, 2).map((sid) => { const s = sourceById(sid); return s ? srcLink(s.url, 'Source') : ''; }).join(' ');
+  const sources = (p.sourceIds || []).slice(0, 2).map((sid) => { const s = sourceById(sid); return s ? srcLink(s.url, sourceLabel(sid)) : ''; }).join(' ');
+  const clips = (p.artifacts || []).filter((a) => a.type === 'video' && a.src).map((a) => {
+    const poster = a.poster ? ` poster="${esc(M(a.poster))}"` : '';
+    const cap = a.caption || a.label || 'Placeholder video.';
+    return `<figure class="video-fig"><video controls preload="metadata" src="${esc(M(a.src))}"${poster}></video><span class="ph-tag">PLACEHOLDER</span><figcaption class="note">${esc(cap)}</figcaption></figure>`;
+  }).join('');
+  const hand = p.handover ? handoverBlock() : '';
   let ledger = '';
   if (p.qc && App.data.qcLedger) {
     const q = App.data.qcLedger;
     const rows = (q.rows || []).map((r) => `<tr><th scope="row">${esc(r.system)}</th><td>${esc(r.result === 'passed' || r.result === 'fixed' ? 'Done' : 'Not started')}</td><td>${esc(r.date ? fmt(r.date) : 'Not yet')}</td><td>${esc(r.testedBy || 'Not yet')}</td><td>${r.evidence ? 'Photo on file' : 'Not yet'}</td></tr>`).join('');
     ledger = `<section class="reveal"><h2>Test ledger ${flagTags(q.flags)}</h2><p class="note">${esc(q.note)}</p><table class="ledger"><thead><tr><th scope="col">System</th><th scope="col">Result</th><th scope="col">Date</th><th scope="col">Tested by</th><th scope="col">Photo</th></tr></thead><tbody>${rows}</tbody></table></section>`;
   }
-  return `<article class="proc"><p><a class="back" href="${homeUrl()}">Back to home</a></p>${looking}<figure class="proc-fig"><img src="${esc(M(img.src))}" alt="${esc(img.alt || p.title)}"><span class="ph-tag">PLACEHOLDER</span></figure><p class="kicker">Process ${pad2(id)}</p><h1>${esc(p.title)}</h1><p class="status-word status-word--${cls}">${word}</p><p class="craft">${esc(craft)} ${sources}</p>${revised}${week}${partsBlock}${more}${ledger}</article>`;
+  return `<article class="proc"><p><a class="back" href="${homeUrl()}">Back to home</a></p>${looking}<figure class="proc-fig"><img src="${esc(M(img.src))}" alt="${esc(img.alt || p.title)}"><span class="ph-tag">PLACEHOLDER</span></figure>${clips}<p class="kicker">Process ${pad2(id)}</p><h1>${esc(p.title)}</h1><p class="status-word status-word--${cls}">${word}</p><p class="craft">${esc(craft)} ${sources}</p>${revised}${week}${partsBlock}${more}${ledger}${hand}</article>`;
+}
+
+function handoverBlock() {
+  const h = App.data.handover || {};
+  const rows = (h.walkthrough || []).map((w) => `<li><span>${esc(w.item)}</span><span class="pi-st">${w.done ? 'Done' : 'Not yet'}</span></li>`).join('');
+  const book = h.buildBook && h.buildBook.src
+    ? `<p class="note"><a href="${esc(M(h.buildBook.src))}">${esc(h.buildBook.title || "Owner's build book")}</a> <span class="tag">Placeholder</span>. ${esc(h.buildBook.note || '')}</p>`
+    : '';
+  return `<section class="handover"><h2>Handover plan <span class="tag">Draft</span></h2><p class="note">${esc(h.note || '')}</p><ul class="fit">${rows}</ul><p class="note">${esc(h.invitationRule || '')}</p>${book}<p class="note">${esc(h.first90 || '')}</p></section>`;
 }
 
 function renderTour() {
@@ -394,20 +438,32 @@ function renderSpec() {
     if (!seen.has(r.group)) { seen.add(r.group); groups.push(r.group); }
   }
   const blocks = groups.map((g) => {
-    const body = rows.filter((r) => r.group === g).map((r) => `<div class="spec-row"><span>${esc(r.item)}</span><span>${esc(r.state === 'open' ? 'Open' : (r.choice || r.state))}</span></div>`).join('');
+    const body = rows.filter((r) => r.group === g).map((r) => {
+      const value = r.state === 'open' ? 'Open' : (r.choice || r.state);
+      const extra = r.item === 'Engine'
+        ? `<div class="spec-row spec-row--placeholder"><span>Horsepower and torque</span><span>Placeholder. Confirm with TruckHouse.</span></div>`
+        : '';
+      return `<div class="spec-row"><span>${esc(r.item)}</span><span>${esc(value)}</span></div>${extra}`;
+    }).join('');
     return `<section class="spec-group"><h2>${esc(g)}</h2>${body}</section>`;
   }).join('');
+  const open = rows.filter((r) => r.state === 'open');
+  const openNote = open.length
+    ? `<p class="open-note">Still open: ${open.map((r) => esc(r.item) + (r.note ? '. ' + esc(r.note) : '')).join(' ')}</p>`
+    : '';
   const vin = App.data.vin;
-  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your specification</h1><p class="note">Ordered choices for Build #${App.data.buildNumber}. <span class="mono">${esc(vin.value)}</span> ${esc(vin.label)}.</p>${blocks}<p class="note">Preview only. Final choices are confirmed at your decision milestone.</p></article>`;
+  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your specification</h1><p class="note">Ordered choices for Build No. <span class="build-num">${esc(App.data.buildNumber)}</span>. <span class="mono">${esc(vin.value)}</span> ${esc(vin.label)}.</p>${openNote}${blocks}<p class="note">Horsepower and torque stay blank until TruckHouse confirms the model year. Preview only. Final choices are confirmed at your decision milestone.</p></article>`;
 }
 
 function renderMaterials() {
   const m = App.data.materials || { panels: [], strip: [] };
   const paint = App.data.config.paint || {};
   const cards = (m.panels || []).map((p) => `<figure class="m-card"><img src="${esc(M(p.image))}" alt="${esc(p.title)}. Placeholder."><span class="ph-tag">PLACEHOLDER</span><p><strong>${esc(p.title)}</strong><br>${esc(firstSentence(p.fact || p.caption || ''))}</p></figure>`).join('');
+  const strip = (m.strip || []).map((s) => `<figure class="finish-card"><img src="${esc(M(s.image))}" alt="${esc(s.label)}. Placeholder finish."><span class="ph-tag">PLACEHOLDER</span><figcaption>${esc(s.label)}</figcaption></figure>`).join('');
   const layers = ['all', 'shell', 'structure', 'systems', 'interior'];
   const layerBtns = layers.map((id) => `<button type="button" role="radio" data-layer="${id}" aria-checked="${App.layer === id ? 'true' : 'false'}">${esc(id === 'all' ? 'All' : id[0].toUpperCase() + id.slice(1))}</button>`).join('');
-  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your truck, today and at handover</h1><div class="studio-stage stage-slot" data-slot="stage" tabindex="0" aria-label="Studio view of your truck. Drag to turn it."><img class="stage-poster" src="${esc(M(posterFor(App.d.current.id)))}" alt="Placeholder 3D model of your truck."><span class="ph-tag">PLACEHOLDER 3D MODEL</span></div><div class="controls" role="radiogroup" aria-label="Build state"><button type="button" role="radio" data-mode="today" aria-checked="${App.mode === 'today' ? 'true' : 'false'}">Today</button><button type="button" role="radio" data-mode="handoff" aria-checked="${App.mode === 'handoff' ? 'true' : 'false'}">At handover</button></div><div class="controls" role="radiogroup" aria-label="Layers">${layerBtns}</div><p class="swatch"><i style="background:${esc(paint.hex || '#aaa69d')}"></i> Paint chip: ${esc(paint.name || 'Sample')} <span class="tag">Placeholder</span></p><p class="craft">${esc(firstSentence((m.panels && m.panels[0] && (m.panels[0].fact || m.panels[0].caption)) || ''))}</p><div class="m-scroll">${cards}</div><p class="note">Hard points, not holes: nothing bolts through the foam, so no cold bridge reaches inside on a winter night.</p></article>`;
+  const unpublished = m.notPublished ? `<p class="note">${esc(m.notPublished)}</p>` : '';
+  return `<article class="room room--studio"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your truck, today and at handover</h1><div class="studio-stage stage-slot" data-slot="stage" tabindex="0" aria-label="Studio view of your truck. Drag to turn it."><img class="stage-poster" src="${esc(M(posterFor(App.d.current.id)))}" alt="Placeholder 3D model of your truck."><span class="ph-tag">PLACEHOLDER 3D MODEL</span></div><div class="controls" role="radiogroup" aria-label="Build state"><button type="button" role="radio" data-mode="today" aria-checked="${App.mode === 'today' ? 'true' : 'false'}">Today</button><button type="button" role="radio" data-mode="handoff" aria-checked="${App.mode === 'handoff' ? 'true' : 'false'}">At handover</button></div><div class="controls" role="radiogroup" aria-label="Layers">${layerBtns}</div><p class="swatch"><i style="background:${esc(paint.hex || '#aaa69d')}"></i> Paint chip: ${esc(paint.name || 'Sample')} <span class="tag">Placeholder</span></p><p class="craft">${esc(firstSentence((m.panels && m.panels[0] && (m.panels[0].fact || m.panels[0].caption)) || ''))}</p><div class="finish-strip">${strip}</div><div class="m-scroll">${cards}</div><p class="note">Hard points, not holes: nothing bolts through the foam, so no cold bridge reaches inside on a winter night.</p>${unpublished}</article>`;
 }
 
 function renderLocked() {
@@ -494,6 +550,8 @@ function paintStep(step) {
     const id = Number(el.dataset.jump);
     const on = id === step;
     el.classList.toggle('tick--view', on);
+    el.classList.toggle('tick--read', id < step);
+    el.classList.toggle('tick--ahead', id > step);
     if (on) el.setAttribute('aria-current', 'step');
     else el.removeAttribute('aria-current');
   });
@@ -707,7 +765,7 @@ function render() {
   document.body.classList.remove('is-loading');
   document.body.classList.toggle('is-locked', route.name === 'locked');
   document.body.classList.toggle('is-gated', route.name !== 'locked' && !App.gateOpen);
-  if (route.name !== 'locked') document.title = 'Ryan 67';
+  if (route.name !== 'locked') document.title = 'Matt, Build No. ' + App.data.buildNumber;
   if (route.focus) {
     const el = document.getElementById(route.focus);
     if (el) el.scrollIntoView({ block: 'start' });
@@ -822,8 +880,10 @@ function onGateSubmit(e) {
     const gate = document.getElementById('gate');
     if (gate) gate.remove();
     window.scrollTo(0, 0);
-    App.viewStep = 0;
-    paintStep(1);
+    if (parseRoute().name === 'home') {
+      App.viewStep = 0;
+      paintStep(1);
+    }
     mountStage();
     syncChrome();
   } else if (err) err.hidden = false;

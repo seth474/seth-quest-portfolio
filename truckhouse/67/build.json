@@ -16,7 +16,7 @@
    "https://www.truckhouse.co/bcr"
   ],
   "lockedLine": "Your build page opens when your $50,000 deposit and signed purchasing agreement are received.",
-  "unlockLine": "Build #67 is officially in the production schedule.",
+  "unlockLine": "Build No. 67 is officially in the production schedule.",
   "salesContact": {
    "phone": "775-234-2158",
    "email": "sales@truckhouse.co",
@@ -149,7 +149,7 @@
    "media/story/story-5.webp",
    "media/story/story-6.webp"
   ],
-  "headline": "Build #67. Alex's.",
+  "headline": "Build No. 67. Alex's.",
   "subhead": "From a bare chassis to a carbon fiber expedition vehicle, made by Sam and the team in Reno.",
   "alternatives": [
    "This is the one that is yours.",
@@ -2182,7 +2182,7 @@
    "group": "Foundation",
    "item": "Build number",
    "state": "confirmed",
-   "choice": "Build #67",
+   "choice": "Build No. 67",
    "confirmedDate": "2025-12-02",
    "confirmedWith": "Sample Concierge",
    "processId": 1
@@ -2486,7 +2486,7 @@
    "date": "2025-12-02",
    "position": 1,
    "author": "Sample Concierge",
-   "body": "Welcome. Your deposit is received and your purchasing agreement is signed, so Build #67 now holds a place in our production schedule. I am your Build Concierge for the whole build: one person, one number. In January we hold your kickoff and design meeting, where you choose your engine, cab, and major options. I will send a short list of what to think about beforehand. There is nothing to do before then."
+   "body": "Welcome. Your deposit is received and your purchasing agreement is signed, so Build No. 67 now holds a place in our production schedule. I am your Build Concierge for the whole build: one person, one number. In January we hold your kickoff and design meeting, where you choose your engine, cab, and major options. I will send a short list of what to think about beforehand. There is nothing to do before then."
   }
  ],
  "weekly": [
@@ -3784,7 +3784,7 @@
     "date": "2027-12-17",
     "position": 25,
     "author": "Sample Concierge",
-    "body": "Your truck is yours. Thank you for trusting us with Build #67. This page stays here as your Owner's Archive: your specification, every letter, and every photograph of your truck being built. My line stays open. Call me any time."
+    "body": "Your truck is yours. Thank you for trusting us with Build No. 67. This page stays here as your Owner's Archive: your specification, every letter, and every photograph of your truck being built. My line stays open. Call me any time."
    }
   ],
   "weekly": [
