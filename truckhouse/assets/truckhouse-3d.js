@@ -190,6 +190,7 @@ function makeMaterials() {
     Badge: S({ color: 0xffffff, roughness: 0.35, metalness: 0.6 }),
     SmokedDome: P({ color: 0x15161a, roughness: 0.12, metalness: 0.1, clearcoat: 1 }),
     Rubber: S({ color: 0x0b0b0b, roughness: 0.95 }),
+    PanelLine: S({ color: 0x3d4247, roughness: 0.5, metalness: 0.4 }),
   };
   for (const [k, m] of Object.entries(mats)) m.name = k;
   return { mats, tex: { weave, weaveDry, ash, woven, solar } };
