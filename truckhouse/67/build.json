@@ -2798,8 +2798,8 @@
   "notPublished": "Carbon fabric weights, foam brand and exact densities, resin brand, paint system and brand, insulation R-value, and window brand are not published and are not shown."
  },
  "studio": {
-  "glb": "media/truck67-placeholder.glb",
-  "glbBytes": null,
+  "glb": "media/truck67-aev.glb",
+  "glbBytes": 4508544,
   "turntable": {
    "pattern": "media/turntable/tt-{nn}.webp",
    "count": 36,
@@ -2807,7 +2807,7 @@
    "height": 675
   },
   "label": "PLACEHOLDER 3D MODEL",
-  "note": "Stylized stand-in built for this demo. No TruckHouse 3D model is published. Interior layout is generic, not the BCR floor plan.",
+  "note": "The truck is a licensed 3D model of a 2024 Ram AEV Prospector XL, bed removed and cab to axle set to 60 in. The house is a stylized stand-in built for this demo. No TruckHouse 3D model is published. Interior layout is generic, not the BCR floor plan.",
   "hotspots": [
    {
     "id": "shell",
@@ -3042,10 +3042,10 @@
   {
    "id": "glb",
    "where": "3D studio and scroll story",
-   "file": "media/truck67-placeholder.glb",
+   "file": "media/truck67-aev.glb",
    "label": "PLACEHOLDER 3D MODEL",
-   "status": "Placeholder",
-   "rights": "Generated for this demo by Seth Quest; no third-party rights.",
+   "status": "Placeholder house on a licensed truck model",
+   "rights": "Truck: CGTrader royalty-free 3D model (2024 Ram 2500 AEV Prospector XL) licensed by Seth Quest, embedded as a compressed web GLB only. House: generated for this demo by Seth Quest.",
    "suggestedReplacement": "A real TruckHouse model or CAD export (not published)."
   },
   {

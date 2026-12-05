@@ -1,9 +1,12 @@
 // TruckHouse build page: 3D stage (three.js, self-hosted).
-// Loads the placeholder GLB, upgrades its materials by name, and exposes one stage
+// Loads the build GLB, upgrades the house materials by name, and exposes one stage
 // that can move between page slots (scroll story, studio, check-in preview).
-// Prepared by Seth Quest. PLACEHOLDER 3D MODEL until TruckHouse supplies a real one.
+// Truck: licensed 3D model of a 2024 Ram AEV Prospector XL, keeps its own materials.
+// House, systems and interior: stylized stand-in until TruckHouse supplies a real model.
+// Prepared by Seth Quest.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 export function webglAvailable() {
   try {
@@ -265,7 +268,8 @@ export class TruckStage {
   async load(url, onProgress) {
     const { mats, tex } = makeMaterials();
     this.mats = mats; this.tex = tex;
-    const gltf = await new GLTFLoader().loadAsync(url, onProgress);
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    const gltf = await loader.loadAsync(url, onProgress);
     this.model = gltf.scene;
     this.model.position.x = -0.05;
     this.pivot.add(this.model);
@@ -286,6 +290,8 @@ export class TruckStage {
       }
       return catMats.get(key);
     };
+    this.truckPaint = [];
+    this.realTruck = false;
     this.model.traverse((o) => {
       if (o.name) this.nodes[o.name] = o;
       if (o.userData && o.userData.hotspot) this.hotspots[o.userData.hotspot] = o;
@@ -295,6 +301,27 @@ export class TruckStage {
       const name = (o.material && o.material.name) || 'Trim';
       o.userData.cat = cat;
       o.userData.matName = name;
+      if (t.keepMaterial) {
+        // real truck: keep the model's own PBR materials, only the body paint follows the build color
+        this.realTruck = true;
+        const glass = o.material.transparent || /glass|windshield/i.test(name);
+        if (/^(Body|Paint no ao)$/.test(name) && !this.truckPaint.includes(o.material)) {
+          this.truckPaint.push(o.material);
+          // smoother satin: less metal flake, a soft clear coat, so the body doesn't read as blotchy
+          o.material.metalness = 0.08;
+          o.material.roughness = 0.48;
+          o.material.clearcoat = 0.7;
+          o.material.clearcoatRoughness = 0.18;
+          o.material.envMapIntensity = 0.85;
+          o.material.needsUpdate = true;
+        }
+        if (glass) o.material.depthWrite = false;
+        o.userData.solid = o.material;
+        o.castShadow = !glass;
+        o.receiveShadow = true;
+        this.meshes.push(o);
+        return;
+      }
       o.material = matFor(name, cat);
       o.userData.solid = o.material;
       o.castShadow = !['interior', 'systems'].includes(cat) && name !== 'HouseGlass' && name !== 'Glass';
@@ -316,7 +343,8 @@ export class TruckStage {
     }
     this.badgeTex = { diesel: badgeTexture('6.7 L DIESEL'), gas: badgeTexture('6.4 L GAS') };
     this.house = this.nodes.House; this.rear = this.nodes.RearAssembly;
-    this.regularShift = (this.rear && this.rear.userData.regularShift) || 0.735;
+    // the real truck is a crew cab, so the house stays put for either cab choice
+    this.regularShift = this.realTruck ? 0 : ((this.rear && this.rear.userData.regularShift) || 0.735);
     this._rearX = 0;
     this._indexPackage();
     this.applyState();
@@ -453,6 +481,7 @@ export class TruckStage {
     // paint
     const paintColor = new THREE.Color(s.paint || '#8d8b88');
     this.mats.Paint.color.copy(paintColor);
+    for (const m of this.truckPaint || []) m.color.copy(paintColor);
     // shell finish
     const f = FINISH[s.finish] || FINISH.paint;
     const sk = this.mats.ShellSkin;
@@ -625,7 +654,7 @@ export class TruckStage {
       e.preventDefault(); this.autoRotate = false; this.requestRender(); onInteract && onInteract();
     });
   }
-  zoomTo(d) { this.view.dist = clamp(d, 8.5, 19); this.requestRender(); }
+  zoomTo(d) { this.view.dist = clamp(d, this.realTruck ? 6.8 : 8.5, 19); this.requestRender(); }
 
   // ---------------------------------------------------------------- scroll story
   // p in [0, 1] across the story; steps: hero, phase 1, sign-off, phase 2, phase 3, phase 4, test and handover
@@ -767,13 +796,23 @@ export class TruckStage {
     const elev = 0.155 + Math.sin(t * Math.PI) * 0.04;
     const portrait = this.size.h > this.size.w + 40;
     const welcomeDrop = this._buildPresent && portrait;
+    const houseOn = this.house && this.house.visible;
+    // the real truck is taller and shorter when the house is off; frame it as tightly as the studio view
+    let dist = welcomeDrop ? 11.4 : 12.4;
+    let targetY = welcomeDrop ? 2.35 : 1.38;
+    let span = 4.5;
+    if (this.realTruck && !welcomeDrop) {
+      dist = houseOn ? 10.6 : 8.8;
+      targetY = houseOn ? 1.58 : 1.12;
+      span = houseOn ? 4.6 : 3.9;
+    } else if (this.realTruck && welcomeDrop) {
+      dist = 10.2;
+      targetY = houseOn ? 2.15 : 1.55;
+      span = houseOn ? 4.6 : 3.9;
+    }
     this.setView({
       yaw, elev,
-      dist: welcomeDrop ? 11.4 : 12.4,
-      targetY: welcomeDrop ? 2.35 : 1.38,
-      fov: 27,
-      span: 4.5,
-      shiftY: 0,
+      dist, targetY, fov: 27, span, shiftY: 0,
     });
   }
 
