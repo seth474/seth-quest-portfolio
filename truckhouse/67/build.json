@@ -171,7 +171,7 @@
     "https://www.truckhouse.co/faq",
     "https://www.youtube.com/watch?v=ys3z1c4LtyE"
    ],
-   "state": "complete"
+   "state": "in_progress"
   },
   {
    "id": "phase-2",
@@ -191,7 +191,7 @@
    "craftSources": [
     "https://www.youtube.com/watch?v=ys3z1c4LtyE"
    ],
-   "state": "in_progress"
+   "state": "upcoming"
   },
   {
    "id": "phase-3",
@@ -267,7 +267,7 @@
    "slug": "deposit-purchase-aev",
    "title": "Deposit / Purchase truck / AEV build-out",
    "phase": "phase-1",
-   "status": "complete",
+   "status": "in_progress",
    "description": "Your $50,000 deposit and signed purchasing agreement opened this page. Your new Ram 3500 cab-chassis was bought through a dealership, with TruckHouse connecting you to AEV, and AEV completed its Prospector XL build-out before your chassis shipped to Reno.",
    "closesWhen": "Deposit received and agreement signed; engine and cab chosen; truck purchased and VIN recorded; AEV build-out complete.",
    "components": [
@@ -327,7 +327,6 @@
      "representative": false
     }
    ],
-   "signedOffDate": "2027-06-21",
    "startedDate": "2025-12-02",
    "assumptionNote": "When in the wait the truck is bought is not published. Timing is an estimate. TruckHouse has not published this step's schedule.",
    "craftNote": "TruckHouse builds only on a brand new AEV Prospector XL Ram 3500 cab-chassis, 60 inch cab to axle, any trim, gas or diesel, regular or crew cab.",
@@ -351,7 +350,7 @@
    "slug": "chassis-arrival-prep",
    "title": "Chassis arrival and prep",
    "phase": "phase-1",
-   "status": "complete",
+   "status": "upcoming",
    "description": "Your AEV-upfitted chassis arrived in Reno and was checked in. TruckHouse metal fab welded the subframe rails that tie your house to the truck, in house.",
    "closesWhen": "Chassis intake check completed and logged; subframe rails fabricated.",
    "components": [
@@ -491,7 +490,6 @@
      "representative": false
     }
    ],
-   "signedOffDate": "2027-07-07",
    "startedDate": "2027-06-28",
    "assumptionNote": "Matt Linder lists weldments last in his process order, so subframe fabrication may happen later. Whether AEV fits every listed AEV item before delivery is not stated per item. Timing is an estimate. TruckHouse has not published this step's schedule.",
    "craftNote": "Your chassis was made in Detroit and sent to Reno.",
@@ -506,7 +504,7 @@
    "slug": "foam-core",
    "title": "Foam core kitting and insulation",
    "phase": "phase-2",
-   "status": "complete",
+   "status": "upcoming",
    "description": "The core kit for your shell was CNC machined from aerospace grade structural foam of varying densities and thicknesses. The foam is both the insulation and the structural web of the sandwich, like the web of an I-beam.",
    "closesWhen": "Core kit complete and kitted for composites.",
    "components": [
@@ -546,7 +544,6 @@
      "representative": false
     }
    ],
-   "signedOffDate": "2027-07-26",
    "startedDate": "2027-07-08",
    "assumptionNote": "Timing is an estimate. TruckHouse has not published this step's schedule.",
    "craftNote": "Over 200 hours of machining go into one core kit, on a machine run about 80 hours a week. Some pieces start 8 inches thick and are machined to net shape on both sides.",
@@ -561,7 +558,7 @@
    "slug": "cnc-hard-points",
    "title": "CNC-machined components and hard points",
    "phase": "phase-2",
-   "status": "complete",
+   "status": "upcoming",
    "description": "Your core was pocketed for hard points, because TruckHouse does not through-bolt the shell. Stainless steel threaded inserts were set into the foam before infusion.",
    "closesWhen": "All hard points placed and the kit released to composites.",
    "components": [
@@ -619,7 +616,6 @@
      "duration": "0:08"
     }
    ],
-   "signedOffDate": "2027-07-30",
    "startedDate": "2027-07-27",
    "assumptionNote": "That every insert goes in during kitting rather than later in prep is partly inferred. Timing is an estimate. TruckHouse has not published this step's schedule.",
    "craftNote": "There are 288 fasteners on the outside of the shell and none passes through the foam, so there is no thermal bridge.",
@@ -632,7 +628,7 @@
    "slug": "dry-layup",
    "title": "Carbon fiber panel work, dry layup",
    "phase": "phase-2",
-   "status": "complete",
+   "status": "upcoming",
    "description": "In composites, your mold was released and sprayed with an in-mold coating. Dry carbon went in, then your foam core, then more dry carbon, cut on the cut table by load path, with extra reinforcement in the floor and the cantilevered cabover.",
    "closesWhen": "Layup complete and bagged for infusion.",
    "components": [
@@ -666,7 +662,6 @@
      "representative": false
     }
    ],
-   "signedOffDate": "2027-08-05",
    "startedDate": "2027-08-02",
    "assumptionNote": "Timing is an estimate. TruckHouse has not published this step's schedule.",
    "craftNote": "Biaxial plus and minus 45 degree carbon and 2x2 twill, stacked into a quad stack. TruckHouse controls the laminate schedule in house.",
@@ -681,7 +676,7 @@
    "slug": "vacuum-infusion",
    "title": "Vacuum infusion",
    "phase": "phase-2",
-   "status": "complete",
+   "status": "upcoming",
    "description": "Air was pulled from your bagged shell, then the valves opened and degassed epoxy flowed through the dry stack. The resin never hits the air. Your shell was infused as one piece, with its inserts.",
    "closesWhen": "Shell infused and curing in the mold.",
    "components": [
@@ -723,7 +718,6 @@
      "duration": "0:10"
     }
    ],
-   "signedOffDate": "2027-08-10",
    "startedDate": "2027-08-09",
    "assumptionNote": "Timing is an estimate. TruckHouse has not published this step's schedule.",
    "craftNote": "At about 14 PSI over the part, the resin to fiber ratio is flipped compared with hand layup, which runs about 65 to 70 percent resin.",
@@ -738,7 +732,7 @@
    "slug": "raw-shell",
    "title": "Raw shell: demold, trim, post-cure",
    "phase": "phase-2",
-   "status": "complete",
+   "status": "upcoming",
    "description": "Your shell came out of the mold with its window openings and hinge insets molded in. It was trimmed, then post-cured in the spray booth before bodywork. This is your raw carbon house.",
    "closesWhen": "Post-cure complete and shell released to bodywork.",
    "components": [
@@ -784,7 +778,6 @@
      "representative": false
     }
    ],
-   "signedOffDate": "2027-08-14",
    "startedDate": "2027-08-11",
    "assumptionNote": "Timing is an estimate. TruckHouse has not published this step's schedule.",
    "craftNote": "Parts are post-cured at 180 degrees for 24 hours before bodywork, for strength and surface finish. The tour does not state the temperature unit.",
@@ -799,7 +792,7 @@
    "slug": "paint-glass-hatches",
    "title": "Exterior bodywork, paint, glass, and hatches",
    "phase": "phase-2",
-   "status": "in_progress",
+   "status": "upcoming",
    "description": "Your shell is going through primer, sanding, and paint in the color you approved, matched to your truck. Set screws protect every hard point during paint. Your windows, skylight, and carbon hatches follow.",
    "closesWhen": "Exterior color confirmed before paint; paint complete; windows, skylight, and hatches fitted.",
    "components": [
@@ -841,7 +834,6 @@
      "representative": false
     }
    ],
-   "startedDate": "2027-08-18",
    "assumptionNote": "When the windows and skylight go in relative to paint is not published. Paint brand and system: not found. Timing is an estimate. TruckHouse has not published this step's schedule.",
    "craftNote": "Sand, into the booth for primer, out for sanding, into the booth for paint. TruckHouse does custom colors and does not bedline the shell.",
    "revised": {
@@ -2799,7 +2791,7 @@
  },
  "studio": {
   "glb": "media/truck67-aev.glb",
-  "glbBytes": 21108972,
+  "glbBytes": 21091132,
   "turntable": {
    "pattern": "media/turntable/tt-{nn}.webp",
    "count": 36,

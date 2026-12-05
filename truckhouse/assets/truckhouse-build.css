@@ -19,7 +19,7 @@
   --mono: "Martian Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --top: 148px;
   --stage-h: min(340px, 44svh);
-  --step-h: 328px;
+  --step-h: 368px;
   --pin-h: calc(var(--stage-h) + var(--step-h));
   --pad: 16px;
   --r: 6px;
@@ -87,15 +87,15 @@ body.nav-hidden .topbar { transform: translateY(-110%); opacity: 0; pointer-even
 .view:has(.journey) { padding-top: 0; }
 #line, #whats-new, #timeline, #closing, .proc h1, .room h1 { scroll-margin-top: calc(var(--top) + 12px); }
 
-/* scroll journey: pinned stage with a fixed height, copy beside or below it */
-.journey { position: relative; height: calc(var(--pin-h) + 23 * 42vh); }
+/* Process view is one screen tall. Buttons change steps; page scroll moves on to the timeline. */
+.journey { position: relative; height: auto; min-height: var(--pin-h); }
 .journey-sticky {
-  position: sticky; top: var(--top); z-index: 2;
+  position: relative; top: auto; z-index: 2;
   height: var(--pin-h);
   display: flex; flex-direction: column; min-height: 0;
 }
 .journey .hero { flex: 0 0 var(--stage-h); height: var(--stage-h); min-height: var(--stage-h); max-height: var(--stage-h); border-radius: var(--r); }
-.step-panel { flex: 0 0 var(--step-h); height: var(--step-h); overflow: hidden; padding: 8px 0 6px; }
+.step-panel { flex: 0 0 var(--step-h); height: var(--step-h); overflow: auto; padding: 8px 0 6px; }
 .step-panel .video-slot { min-height: 0; max-height: none; aspect-ratio: auto; margin-top: 12px; display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; padding: 8px 12px; }
 .step-panel .video-slot-play { width: 32px; height: 32px; flex: none; }
 .step-panel .video-slot-play::before { border-width: 6px 0 6px 10px; }
@@ -104,6 +104,19 @@ body.nav-hidden .topbar { transform: translateY(-110%); opacity: 0; pointer-even
 #step-title { font-size: clamp(30px, 8vw, 40px); line-height: 1.02; font-weight: 340; font-stretch: 114%; letter-spacing: -.02em; text-wrap: balance; }
 .step-line { margin-top: 14px; color: var(--warm); font-size: 16px; line-height: 1.5; max-width: 34em; }
 .step-cue { margin-top: 12px; color: var(--gray); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+
+.step-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.step-nav-btn {
+  min-height: 40px; padding: 0 14px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--hair-2);
+  font-size: 14px; letter-spacing: .02em;
+  background: transparent; color: var(--warm);
+}
+.step-nav-btn:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--warm); }
+.step-nav-btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.step-nav-btn:disabled { opacity: 0.38; cursor: default; }
+#step-next:not(:disabled) { background: var(--warm); color: var(--charcoal); box-shadow: none; font-weight: 600; }
+#step-next:not(:disabled):hover { filter: brightness(1.06); }
 .hero-actions { position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
 .hero-actions .btn { min-height: 40px; padding: 0 12px; font-size: 14px; }
 .below { padding-top: 8px; }
@@ -237,7 +250,7 @@ body.nav-hidden .topbar { transform: translateY(-110%); opacity: 0; pointer-even
 .postcard-foot a { color: var(--warm); }
 
 @media (max-width: 959px) and (max-height: 760px) {
-  :root { --stage-h: min(220px, 34svh); --step-h: 300px; }
+  :root { --stage-h: min(220px, 34svh); --step-h: 340px; }
 }
 
 @media (min-width: 960px) {
@@ -247,7 +260,7 @@ body.nav-hidden .topbar { transform: translateY(-110%); opacity: 0; pointer-even
   .ticks { display: grid; grid-template-columns: repeat(24, 1fr); overflow: visible; gap: 3px; padding-bottom: 10px; }
   .tick { flex: none; width: auto; height: 36px; }
   .home-split { display: grid; grid-template-columns: 1.35fr .9fr; gap: 22px; align-items: stretch; }
-  .journey { height: calc(var(--pin-h) + 23 * 34vh); }
+  .journey { height: auto; min-height: var(--pin-h); }
   .step-panel .video-slot { display: grid; aspect-ratio: 16 / 9; min-height: 140px; max-height: 180px; padding: 0; margin-top: 16px; justify-content: center; }
   .step-panel .video-slot-play { width: 46px; height: 46px; }
   .step-panel .video-slot-play::before { border-width: 8px 0 8px 14px; }
@@ -283,7 +296,7 @@ body.is-gated { overflow: hidden; }
 .gate-sub .build-num { font-size: 1.15em; }
 .gate-sub { margin-top: 16px; font-size: 18px; font-weight: 420; letter-spacing: -.01em; }
 .gate-status { margin-top: 8px; color: var(--gray); font-size: 15px; }
-.gate-eight { color: var(--orange); font-style: normal; font-weight: 650; }
+.gate-step { color: var(--orange); font-style: normal; font-weight: 650; }
 .gate form { width: min(260px, 100%); display: grid; justify-items: stretch; margin-top: 36px; }
 .gate-cta { font-size: 15px; letter-spacing: .01em; color: var(--warm); margin-bottom: 22px; }
 .gate-label { justify-self: start; margin: 0 0 8px 2px; font-size: 11px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; color: var(--warm); }
