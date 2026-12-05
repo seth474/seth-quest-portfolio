@@ -265,7 +265,8 @@
   {
    "id": 1,
    "slug": "deposit-purchase-aev",
-   "title": "Deposit / Purchase truck / AEV build-out",
+   "title": "Deposit and AEV build-out",
+   "summary": "Your deposit and signed agreement open this page, and AEV builds out the new Ram cab-chassis.",
    "phase": "phase-1",
    "status": "in_progress",
    "description": "Your $50,000 deposit and signed purchasing agreement opened this page. Your new Ram 3500 cab-chassis was bought through a dealership, with TruckHouse connecting you to AEV, and AEV completed its Prospector XL build-out before your chassis shipped to Reno.",
@@ -305,26 +306,16 @@
     {
      "type": "photo",
      "src": "media/ribbon/p01.webp",
-     "caption": "Your truck after AEV's Prospector XL build-out, before the drive to Reno.",
-     "alt": "The bare AEV Prospector XL Ram 3500 cab-chassis in a dark studio, front three-quarter view from the driver side, on 40 inch tires.",
-     "date": "2027-06-21",
-     "posted": "2027-06-23",
-     "photographer": "Sample Photographer",
-     "angle": "front-three-quarter-driver",
-     "placeholder": true,
-     "representative": false
+     "alt": "The AEV Prospector XL Ram 3500 cab-chassis in a dark studio, front three-quarter view.",
+     "caption": "The AEV Prospector XL cab-chassis after purchase, front three-quarter view.",
+     "sample": true
     },
     {
      "type": "photo",
      "src": "media/proof/p01-vin-plate.webp",
-     "caption": "Your VIN, recorded when the truck was purchased. Sample VIN, not a real vehicle.",
      "alt": "A brushed metal plate engraved with the sample VIN 1SAMPLE00TH000067.",
-     "date": "2027-04-12",
-     "posted": "2027-04-14",
-     "photographer": "Sample Photographer",
-     "angle": "detail",
-     "placeholder": true,
-     "representative": false
+     "caption": "Sample VIN plate, recorded at purchase. Not a real vehicle.",
+     "sample": true
     }
    ],
    "startedDate": "2025-12-02",
@@ -349,6 +340,7 @@
    "id": 2,
    "slug": "chassis-arrival-prep",
    "title": "Chassis arrival and prep",
+   "summary": "The chassis is made in Detroit, then checked in at Reno, where subframe rails are welded in house.",
    "phase": "phase-1",
    "status": "upcoming",
    "description": "Your AEV-upfitted chassis arrived in Reno and was checked in. TruckHouse metal fab welded the subframe rails that tie your house to the truck, in house.",
@@ -468,26 +460,16 @@
     {
      "type": "photo",
      "src": "media/ribbon/p02.webp",
-     "caption": "Your chassis in the yard in Reno, on its 40 inch tires.",
-     "alt": "The AEV-upfitted cab-chassis parked in the shop, front three-quarter view from the driver side, bare frame rails behind the cab.",
-     "date": "2027-06-28",
-     "posted": "2027-06-30",
-     "photographer": "Sample Photographer",
-     "angle": "front-three-quarter-driver",
-     "placeholder": true,
-     "representative": false
+     "alt": "The AEV-upfitted cab-chassis, front three-quarter view, with bare frame rails behind the cab.",
+     "caption": "The chassis as it arrives in Reno, on 40 inch tires.",
+     "sample": true
     },
     {
      "type": "photo",
      "src": "media/proof/p02-subframe.webp",
-     "caption": "Your subframe rails on the metal fab fixture table.",
-     "alt": "Two long aluminum subframe rails clamped on a steel fixture table, weld beads visible at the mounts.",
-     "date": "2027-07-06",
-     "posted": "2027-07-08",
-     "photographer": "Sample Photographer",
-     "angle": "detail",
-     "placeholder": true,
-     "representative": false
+     "alt": "Two long subframe rails on a fixture table, with mounts along their length.",
+     "caption": "Subframe rails on the metal fab fixture table.",
+     "sample": true
     }
    ],
    "startedDate": "2027-06-28",
@@ -502,7 +484,8 @@
   {
    "id": 3,
    "slug": "foam-core",
-   "title": "Foam core kitting and insulation",
+   "title": "Foam core and insulation",
+   "summary": "Aerospace-grade foam is CNC machined to net shape and becomes both the insulation and the structural web.",
    "phase": "phase-2",
    "status": "upcoming",
    "description": "The core kit for your shell was CNC machined from aerospace grade structural foam of varying densities and thicknesses. The foam is both the insulation and the structural web of the sandwich, like the web of an I-beam.",
@@ -534,14 +517,23 @@
     {
      "type": "photo",
      "src": "media/proof/p03-foam-core.webp",
-     "caption": "Your shell's foam core on the vacuum fixture table.",
-     "alt": "Pale curved foam core pieces held on a perforated vacuum table, fine toolpath lines across their surfaces.",
-     "date": "2027-07-26",
-     "posted": "2027-07-28",
-     "photographer": "Sample Photographer",
-     "angle": "detail",
-     "placeholder": true,
-     "representative": false
+     "alt": "Pale curved foam core pieces arranged on a dark table.",
+     "caption": "Foam core pieces for the shell, CNC machined to shape.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/materials/m2-foam.webp",
+     "alt": "A closer view of the curved foam core pieces on the table.",
+     "caption": "Another view of the machined foam core kit.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/ribbon/p03.webp",
+     "alt": "The AEV truck with a translucent house, showing the core structure inside.",
+     "caption": "The foam core in place inside the house, shown on the truck.",
+     "sample": true
     }
    ],
    "startedDate": "2027-07-08",
@@ -556,7 +548,8 @@
   {
    "id": 4,
    "slug": "cnc-hard-points",
-   "title": "CNC-machined components and hard points",
+   "title": "CNC parts and hard points",
+   "summary": "Stainless hard points are set in before infusion, so none of the 288 exterior fasteners bridges the foam.",
    "phase": "phase-2",
    "status": "upcoming",
    "description": "Your core was pocketed for hard points, because TruckHouse does not through-bolt the shell. Stainless steel threaded inserts were set into the foam before infusion.",
@@ -588,32 +581,27 @@
    ],
    "artifacts": [
     {
-     "type": "photo",
-     "src": "media/proof/p04-hard-points.webp",
-     "caption": "Hard points set into your core, ready for infusion.",
-     "alt": "Close view of a pocketed foam core panel with round stainless steel threaded inserts set flush in a row.",
-     "date": "2027-07-30",
-     "posted": "2027-08-02",
-     "photographer": "Sample Photographer",
-     "angle": "detail",
-     "placeholder": true,
-     "representative": false
-    },
-    {
      "type": "video",
      "src": "media/proof/p04-etched-67.mp4",
-     "caption": "Demo concept: etched build number. Placeholder video.",
-     "alt": "A CNC spindle engraves the number 67 into a pale foam panel under a fine light.",
-     "date": "2027-07-28",
-     "posted": "2027-08-02",
-     "photographer": "Sample Photographer",
-     "angle": "detail",
-     "placeholder": true,
-     "representative": false,
-     "provenance": "requested_demo_element",
-     "label": "Demo concept: etched build number. Placeholder video.",
      "poster": "media/proof/p04-etched-67.webp",
-     "duration": "0:08"
+     "alt": "A CNC spindle engraves the number 67 into a pale foam panel.",
+     "caption": "Demo concept: a CNC etching the build number into a panel.",
+     "label": "Demo concept: etched build number.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/proof/p04-hard-points.webp",
+     "alt": "A foam panel with a row of stainless steel threaded inserts set flush in the surface.",
+     "caption": "Hard points set into the core, ready for infusion.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/proof/p04-etched-67.webp",
+     "alt": "A CNC bit over a foam panel with the number 67 partly cut into it.",
+     "caption": "The etched build-number panel, a demo concept.",
+     "sample": true
     }
    ],
    "startedDate": "2027-07-27",
@@ -626,7 +614,8 @@
   {
    "id": 5,
    "slug": "dry-layup",
-   "title": "Carbon fiber panel work, dry layup",
+   "title": "Carbon fiber dry layup",
+   "summary": "Dry carbon and foam are stacked in the mold as a quad laminate, with extra reinforcement in the floor and cabover.",
    "phase": "phase-2",
    "status": "upcoming",
    "description": "In composites, your mold was released and sprayed with an in-mold coating. Dry carbon went in, then your foam core, then more dry carbon, cut on the cut table by load path, with extra reinforcement in the floor and the cantilevered cabover.",
@@ -652,14 +641,23 @@
     {
      "type": "photo",
      "src": "media/proof/p05-layup.webp",
-     "caption": "Dry carbon laid over your foam core in the mold.",
-     "alt": "Woven carbon fabric smoothed over a curved shell mold, the twill pattern catching the light.",
-     "date": "2027-08-05",
-     "posted": "2027-08-07",
-     "photographer": "Sample Photographer",
-     "angle": "detail",
-     "placeholder": true,
-     "representative": false
+     "alt": "Woven carbon fabric over a curved shell form, with a dark foil at the roofline.",
+     "caption": "Dry carbon laid over the foam core in the mold.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/materials/m3-weave.webp",
+     "alt": "Close view of a carbon fiber twill weave.",
+     "caption": "Carbon twill weave used in the dry layup.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/materials/m1-monocoque.webp",
+     "alt": "Close view of the carbon shell and the foil at the cabover.",
+     "caption": "The monocoque shell after the carbon is laid up.",
+     "sample": true
     }
    ],
    "startedDate": "2027-08-02",
@@ -675,6 +673,7 @@
    "id": 6,
    "slug": "vacuum-infusion",
    "title": "Vacuum infusion",
+   "summary": "The bagged shell is vacuum-infused as one piece, with degassed epoxy flowing through the dry stack.",
    "phase": "phase-2",
    "status": "upcoming",
    "description": "Air was pulled from your bagged shell, then the valves opened and degassed epoxy flowed through the dry stack. The resin never hits the air. Your shell was infused as one piece, with its inserts.",
@@ -706,16 +705,24 @@
     {
      "type": "video",
      "src": "media/proof/p06-infusion.mp4",
-     "caption": "Resin moving through your bagged shell during infusion.",
-     "alt": "A resin front moves slowly across a vacuum-bagged carbon panel, darkening the fabric as it goes.",
-     "date": "2027-08-10",
-     "posted": "2027-08-12",
-     "photographer": "Sample Photographer",
-     "angle": "detail",
-     "placeholder": true,
-     "representative": false,
      "poster": "media/proof/p06-infusion.webp",
-     "duration": "0:10"
+     "alt": "A resin front moving across a vacuum-bagged carbon panel, darkening the fabric.",
+     "caption": "Resin moving through a bagged panel during infusion.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/proof/p06-infusion.webp",
+     "alt": "A bagged carbon panel, part infused and part still dry.",
+     "caption": "The infusion front crossing a bagged panel.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/ribbon/p06.webp",
+     "alt": "The AEV truck with a darkened, semi-opaque carbon house.",
+     "caption": "The house after infusion, shown on the truck.",
+     "sample": true
     }
    ],
    "startedDate": "2027-08-09",
@@ -730,7 +737,8 @@
   {
    "id": 7,
    "slug": "raw-shell",
-   "title": "Raw shell: demold, trim, post-cure",
+   "title": "Raw shell demold and trim",
+   "summary": "The shell comes out of the mold with openings already formed, then is trimmed and post-cured for 24 hours.",
    "phase": "phase-2",
    "status": "upcoming",
    "description": "Your shell came out of the mold with its window openings and hinge insets molded in. It was trimmed, then post-cured in the spray booth before bodywork. This is your raw carbon house.",
@@ -768,14 +776,16 @@
     {
      "type": "photo",
      "src": "media/proof/p07-raw-shell.webp",
-     "caption": "Your raw shell, out of the mold.",
-     "alt": "The bare carbon fiber shell on its shop dolly in a dark room, the tumble home and the cabover curve lit from one side.",
-     "date": "2027-08-14",
-     "posted": "2027-08-14",
-     "photographer": "Sample Photographer",
-     "angle": "front-three-quarter-driver",
-     "placeholder": true,
-     "representative": false
+     "alt": "The bare carbon fiber shell on a shop dolly, lit from one side.",
+     "caption": "The raw carbon shell, out of the mold.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/ribbon/p07.webp",
+     "alt": "The AEV truck with a raw, unpainted carbon house.",
+     "caption": "The raw shell on the chassis, before paint.",
+     "sample": true
     }
    ],
    "startedDate": "2027-08-11",
@@ -790,7 +800,8 @@
   {
    "id": 8,
    "slug": "paint-glass-hatches",
-   "title": "Exterior bodywork, paint, glass, and hatches",
+   "title": "Paint, glass, and hatches",
+   "summary": "Primer, sanding, and paint go on in the color you approved, then windows, a skylight, and carbon hatches.",
    "phase": "phase-2",
    "status": "upcoming",
    "description": "Your shell is going through primer, sanding, and paint in the color you approved, matched to your truck. Set screws protect every hard point during paint. Your windows, skylight, and carbon hatches follow.",
@@ -824,14 +835,16 @@
     {
      "type": "photo",
      "src": "media/ribbon/p08.webp",
-     "caption": "Your shell out of the booth in your color, first coat.",
-     "alt": "The shell on its dolly after its first coat of paint in a warm stone color, front three-quarter view.",
-     "date": "2027-08-30",
-     "posted": "2027-09-01",
-     "photographer": "Sample Photographer",
-     "angle": "front-three-quarter-driver",
-     "placeholder": true,
-     "representative": false
+     "alt": "The painted house on the AEV truck, with windows, a door, and a skylight.",
+     "caption": "The shell after paint, with glass and hatches.",
+     "sample": true
+    },
+    {
+     "type": "photo",
+     "src": "media/materials/m7-glass.webp",
+     "alt": "Close view of a frameless window in the painted side wall.",
+     "caption": "Frameless glass set in the painted shell.",
+     "sample": true
     }
    ],
    "assumptionNote": "When the windows and skylight go in relative to paint is not published. Paint brand and system: not found. Timing is an estimate. TruckHouse has not published this step's schedule.",
@@ -854,7 +867,8 @@
   {
    "id": 9,
    "slug": "bulkheads",
-   "title": "Interior framing: bonded cabinet bulkheads",
+   "title": "Interior cabinet framing",
+   "summary": "Composite cabinets are bonded into the shell as structural ribbing, with lighting chases built into the interior.",
    "phase": "phase-2",
    "status": "upcoming",
    "description": "Your vacuum-infused composite cabinets are primed, sanded, and bonded into the shell, where they act as structural ribbing, then painted in place. Lighting chases are built into the shell interior.",
@@ -888,7 +902,8 @@
   {
    "id": 10,
    "slug": "shell-mounting",
-   "title": "Shell mounting and Torsion-Free System",
+   "title": "Torsion-Free mounting",
+   "summary": "The house mounts through the carbon Torsion-Free System, so chassis flex is isolated from the rigid shell.",
    "phase": "phase-2",
    "status": "upcoming",
    "description": "Your house is mounted to your truck through the carbon-integrated Torsion-Free System, which isolates chassis flex from the rigid carbon house. Load is spread across the frame rails per Ram's body builder specifications, on proprietary urethane isolators.",
@@ -925,6 +940,7 @@
    "id": 11,
    "slug": "plumbing-rough-in",
    "title": "Plumbing rough-in",
+   "summary": "Water lines run inside the insulated envelope, and all tanks stay internal.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "Water lines and fittings run inside the insulated envelope. All tanks are internal; nothing is external.",
@@ -951,6 +967,7 @@
    "id": 12,
    "slug": "electrical-rough-in",
    "title": "Electrical rough-in, 48v",
+   "summary": "The 48-volt harness is pulled through the chases, using fewer and smaller cables than a 12-volt system.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "Wiring for the 48 volt architecture runs through the chases. Higher voltage means far fewer and smaller cables than 12 volts.",
@@ -977,6 +994,7 @@
    "id": 13,
    "slug": "solar-battery",
    "title": "Solar and battery system",
+   "summary": "The lithium battery bank goes in the subfloor, and roof solar is added if you ordered it.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "Your lithium battery bank goes into the battery subfloor, under a liftable floor panel. The 48 volt alternator under the hood charges it at about 8,000 watts at idle. Your roof solar array goes on if ordered.",
@@ -1012,6 +1030,7 @@
    "id": 14,
    "slug": "water-waste",
    "title": "Water and waste systems",
+   "summary": "Internal fresh and gray tanks go in, along with the toilet you chose and the hidden fills.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "Your internal fresh and gray tanks, the toilet you chose, and the hidden fills go in.",
@@ -1048,7 +1067,8 @@
   {
    "id": 15,
    "slug": "climate",
-   "title": "Climate: heat, AC, ventilation",
+   "title": "Heat, AC, and ventilation",
+   "summary": "Hydronic heat provides hot air and hot water from a diesel burner, with no propane in the cabin.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "The hydronic system goes in: a diesel burner heats coolant, pumps it through the vehicle, and heat exchangers make hot air and hot water. Heated floors and the 48 volt air conditioner go in if ordered. No propane and no generator.",
@@ -1090,6 +1110,7 @@
    "id": 16,
    "slug": "lighting",
    "title": "Lighting",
+   "summary": "Cove, down, and cabinet lighting are fitted in the chases, and all of it dims.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "House lighting is fitted in the chases: cove lighting around the top and the floor, down lighting, and under-cabinet and upper-cabinet lights, all dimming.",
@@ -1115,7 +1136,8 @@
   {
    "id": 17,
    "slug": "controls",
-   "title": "Electrical finish and controls",
+   "title": "Electrical and controls",
+   "summary": "A 10-inch Garmin touch screen, phone control, and digital switching are commissioned here.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "Your control system is commissioned: the Garmin-powered 10 inch touch screen, phone control, and digital switching. The truck can start its engine at high idle to charge.",
@@ -1153,7 +1175,8 @@
   {
    "id": 18,
    "slug": "wet-bath",
-   "title": "Plumbing finish and wet bath",
+   "title": "Plumbing and wet bath",
+   "summary": "The wet bath is finished with a shower, the toilet, and a filtered drinking tap.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "Fixtures and your wet bath are finished: shower, toilet, and a filtered drinking tap. Hot water comes from the hydronic system.",
@@ -1179,7 +1202,8 @@
   {
    "id": 19,
    "slug": "appliances",
-   "title": "Appliance and electronics install",
+   "title": "Appliances and electronics",
+   "summary": "The Italian two-drawer fridge, Bosch oven, and the rest of the galley and electronics go in.",
    "phase": "phase-3",
    "status": "upcoming",
    "description": "Your galley and electronics go in. The fridge comes from Italy, with two drawers that switch between fridge and freezer on the fly. The oven is a Bosch.",
@@ -1222,7 +1246,8 @@
   {
    "id": 20,
    "slug": "accessories",
-   "title": "Accessory mounting: racks, protection, recovery gear",
+   "title": "Accessory mounting",
+   "summary": "Exterior protection and the accessories you confirmed are fitted, including in-house racks and stairs.",
    "phase": "phase-4",
    "status": "upcoming",
    "description": "TruckHouse fits your exterior protection and the accessories you confirmed. Swing outs and steel racks are built in house; production stairs are TIG-welded aluminum, powder coated, with EVA boat flooring.",
@@ -1297,7 +1322,8 @@
   {
    "id": 21,
    "slug": "cabinetry",
-   "title": "Cabinetry, countertops, and surfaces",
+   "title": "Cabinets and surfaces",
+   "summary": "Cabinet doors, drawers, and wood finishes go on, with thermally modified ash on the touch points.",
    "phase": "phase-4",
    "status": "upcoming",
    "description": "Cabinet doors, drawers, and wood finishes go on. TruckHouse hand-saws veneer from thermally modified ash for the real-wood touch points. Drawers are stainless steel and everything is soft close. The floor gets its finish.",
@@ -1334,7 +1360,8 @@
   {
    "id": 22,
    "slug": "upholstery",
-   "title": "Upholstery, beds, and soft goods",
+   "title": "Upholstery and soft goods",
+   "summary": "The cabover king bed and rear dinette get custom cushions that flip to make a flat bed.",
    "phase": "phase-4",
    "status": "upcoming",
    "description": "Your cabover king bed and rear dinette are finished with custom cushions. The bench back sits at 7 degrees and the seat at 3 degrees, and the cushions flip to make a flat bed. The table pivots and slides.",
@@ -1376,6 +1403,7 @@
    "id": 23,
    "slug": "quality-control",
    "title": "Quality control and testing",
+   "summary": "Every system is tested on the floor and on the road: power, water, climate, controls, and seals.",
    "phase": "test-handover",
    "status": "upcoming",
    "description": "Nothing new goes in. Every system is tested, and you see what was tested and the results: power and charging, water and hot water, climate, controls, seals, and a road and trail test.",
@@ -1411,7 +1439,8 @@
   {
    "id": 24,
    "slug": "handover",
-   "title": "Final inspection, handover prep, and handoff",
+   "title": "Inspection and handover",
+   "summary": "Final detail, inspection, and your walkthrough happen here, then the keys are handed over.",
    "phase": "test-handover",
    "status": "upcoming",
    "description": "Final detail and inspection, your walkthrough, and delivery. The line in Reno ends with the polishing of the appliances inside each custom rolling home.",

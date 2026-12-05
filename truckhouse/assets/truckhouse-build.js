@@ -227,6 +227,9 @@ function shortStatus() {
 function stepBlurb(p) {
   return firstSentence(p.craftNote || p.description || '');
 }
+function stepSummary(p) {
+  return (p && (p.summary || stepBlurb(p))) || '';
+}
 const STEP_BULLETS = {
   1: ['Brand new AEV Prospector XL Ram 3500 cab-chassis.', 'Your $50,000 deposit and signed purchasing agreement opened this page.', '60 inch cab to axle; any trim, gas or diesel, regular or crew cab.'],
   2: ['The chassis was made in Detroit, then checked in at Reno.', 'The AEV Prospector XL build-out is complete when it arrives.', 'Subframe rails are welded in house.'],
@@ -365,6 +368,7 @@ function renderHome() {
       <div class="step-panel" id="step-panel">
         <div class="step-copy">
           <h2 id="step-title">${esc(first.title)}</h2>
+          <p class="step-desc" id="step-desc">${esc(stepSummary(first))}</p>
           <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
         </div>
         <div class="step-nav" id="step-nav">
@@ -439,30 +443,38 @@ function processMediaBlocks(p) {
   if (realVideo) {
     const poster = realVideo.poster ? ` poster="${esc(M(realVideo.poster))}"` : '';
     const cap = realVideo.caption || realVideo.label || 'Process video.';
-    videoHtml = `<figure class="pop-video"><video controls preload="metadata" src="${esc(M(realVideo.src))}"${poster}></video><figcaption class="note">${esc(cap)}</figcaption></figure>`;
+    const sample = realVideo.sample ? '<span class="ph-tag">Sample video</span>' : '';
+    videoHtml = `<figure class="pop-video">${sample}<video controls preload="metadata" src="${esc(M(realVideo.src))}"${poster}></video><figcaption class="note">${esc(cap)}</figcaption></figure>`;
   } else {
-    const label = (VIDEO_SLOTS[p.id] && VIDEO_SLOTS[p.id].label) || ('Video: ' + ph.video);
+    const raw = (VIDEO_SLOTS[p.id] && VIDEO_SLOTS[p.id].label) || ph.video;
+    const label = /^video/i.test(raw) ? raw : ('Video: ' + raw);
     videoHtml = `<div class="video-slot pop-video-slot" role="img" aria-label="${esc(label)}"><span class="ph-tag">PLACEHOLDER</span><span class="video-slot-play" aria-hidden="true"></span><span class="video-slot-label">${esc(label)}</span></div><p class="note">${esc(ph.video)}</p>`;
   }
   const photoItems = arts.filter((a) => a.type === 'photo' && a.src).map((a) => ({
     real: true,
+    sample: !!a.sample,
     src: a.src,
     alt: a.alt || a.caption || p.title,
     caption: a.caption || a.alt || p.title,
   }));
   const used = new Set(photoItems.map((item) => item.caption.toLowerCase()));
-  (ph.photos || []).forEach((cap) => {
-    if (photoItems.length >= 2) return;
-    if (used.has(cap.toLowerCase())) return;
-    used.add(cap.toLowerCase());
-    photoItems.push({ real: false, caption: cap, alt: 'Placeholder. ' + cap });
-  });
-  while (photoItems.length < 2) {
-    photoItems.push({ real: false, caption: 'A photo from process ' + pad2(p.id) + '.', alt: 'Placeholder photo' });
+  const minPhotos = p.id >= 1 && p.id <= 8 ? 2 : 2;
+  const allowPlaceholders = !(p.id >= 1 && p.id <= 8 && photoItems.length >= 2);
+  if (allowPlaceholders) {
+    (ph.photos || []).forEach((cap) => {
+      if (photoItems.length >= minPhotos) return;
+      if (used.has(cap.toLowerCase())) return;
+      used.add(cap.toLowerCase());
+      photoItems.push({ real: false, caption: cap, alt: 'Placeholder. ' + cap });
+    });
+    while (photoItems.length < minPhotos) {
+      photoItems.push({ real: false, caption: 'A photo from process ' + pad2(p.id) + '.', alt: 'Placeholder photo' });
+    }
   }
   const photoHtml = photoItems.map((item) => {
     if (item.real) {
-      return `<figure class="pop-photo"><img src="${esc(M(item.src))}" alt="${esc(item.alt)}"><figcaption class="note">${esc(item.caption)}</figcaption></figure>`;
+      const tag = item.sample ? '<span class="ph-tag">Sample photo</span>' : '';
+      return `<figure class="pop-photo">${tag}<img src="${esc(M(item.src))}" alt="${esc(item.alt)}"><figcaption class="note">${esc(item.caption)}</figcaption></figure>`;
     }
     return `<figure class="pop-photo pop-photo--placeholder"><div class="pop-photo-slot" role="img" aria-label="${esc(item.alt)}"><span class="ph-tag">PLACEHOLDER</span><span class="pop-photo-label">${esc(item.caption)}</span></div><figcaption class="note">${esc(item.caption)}</figcaption></figure>`;
   }).join('');
@@ -706,9 +718,11 @@ function paintStep(step) {
   if (!proc) return;
   App.viewStep = step;
   const title = document.getElementById('step-title');
+  const desc = document.getElementById('step-desc');
   const bullets = document.getElementById('step-bullets');
   const video = document.getElementById('step-video');
   if (title) title.textContent = proc.title;
+  if (desc) desc.textContent = stepSummary(proc);
   if (bullets) bullets.innerHTML = stepBulletHtml(proc);
   if (video) video.innerHTML = videoSlot(step);
   document.querySelectorAll('.tick').forEach((el) => {
