@@ -156,11 +156,11 @@ function makeMaterials() {
   const P = (o) => new THREE.MeshPhysicalMaterial(o);
   const S = (o) => new THREE.MeshStandardMaterial(o);
   const mats = {
-    Paint: P({ color: 0x8d8b88, roughness: 0.34, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06 }),
+    Paint: P({ color: 0x6a7076, roughness: 0.34, metalness: 0.72, clearcoat: 1, clearcoatRoughness: 0.08 }),
     ShellSkin: P({ color: 0xffffff, map: weave, roughness: 0.3, metalness: 0.12, clearcoat: 1, clearcoatRoughness: 0.1 }),
     Carbon: P({ color: 0xffffff, map: weave, roughness: 0.3, metalness: 0.12, clearcoat: 1, clearcoatRoughness: 0.08 }),
     Glass: P({ color: 0x06070a, roughness: 0.03, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6 }),
-    HouseGlass: P({ color: 0x07080b, roughness: 0.03, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.6, emissive: 0xfff0dc, emissiveIntensity: 0 }),
+    HouseGlass: P({ color: 0x121418, roughness: 0.06, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 2, opacity: 0.72, transparent: true, depthWrite: false, emissive: 0xfff0dc, emissiveIntensity: 0 }),
     Trim: S({ color: 0x1a1a1c, roughness: 0.8 }),
     Tire: S({ color: 0x141414, roughness: 0.95 }),
     Rim: P({ color: 0x24252a, roughness: 0.35, metalness: 0.8, clearcoat: 0.5 }),
@@ -201,7 +201,7 @@ const FINISH = {
   dry: { map: 'weaveDry', color: 0xffffff, roughness: 0.85, metalness: 0, clearcoat: 0 },
   infused: { map: 'weave', color: 0xffffff, roughness: 0.35, metalness: 0.1, clearcoat: 0.7 },
   carbon: { map: 'weave', color: 0xffffff, roughness: 0.28, metalness: 0.12, clearcoat: 1 },
-  paint: { map: null, color: null, roughness: 0.34, metalness: 0, clearcoat: 1 },
+  paint: { map: null, color: null, roughness: 0.34, metalness: 0.72, clearcoat: 1 },
 };
 
 const LAYERS = ['all', 'shell', 'structure', 'systems', 'interior'];
@@ -482,14 +482,15 @@ export class TruckStage {
     if (this.nodes.Cab_Regular) this.nodes.Cab_Regular.visible = s.cab === 'regular';
     if (!this._tweens.length) { this._rearX = s.cab === 'regular' ? this.regularShift : 0; if (this.rear) this.rear.position.x = this._rearX; }
     // paint
-    const paintColor = new THREE.Color(s.paint || '#8d8b88');
+    const paintColor = new THREE.Color(s.paint || '#6a7076');
     this.mats.Paint.color.copy(paintColor);
     // shell finish
     const f = FINISH[s.finish] || FINISH.paint;
     const sk = this.mats.ShellSkin;
     sk.map = f.map ? this.tex[f.map] : null;
     sk.color.copy(f.color == null ? paintColor : new THREE.Color(f.color));
-    sk.roughness = f.roughness; sk.metalness = f.metalness; sk.clearcoat = f.clearcoat; sk.clearcoatRoughness = s.finish === 'paint' ? 0.06 : 0.1;
+    sk.roughness = f.roughness; sk.metalness = f.metalness; sk.clearcoat = f.clearcoat; sk.clearcoatRoughness = s.finish === 'paint' ? 0.08 : 0.1;
+    if (s.finish === 'paint' && this.truckEnv) { sk.envMap = this.truckEnv; sk.envMapIntensity = 0.95; }
     sk.needsUpdate = true;
     // engine badge
     for (const m of this.meshes) if (m.userData.part === 'engine-badge') { m.material.map = this.badgeTex[s.engine === 'gas' ? 'gas' : 'diesel']; m.material.needsUpdate = true; }
@@ -821,7 +822,7 @@ export class TruckStage {
   _applyBuildState(s, { paint, present, cab, engine, options }) {
     this.clearSequence();
     if (this.factory) this.factory.visible = false;
-    const paintColor = paint || '#aaa69d';
+    const paintColor = paint || '#6a7076';
     let builtUpTo = s;
     let wire = 0;
     let xray = 0;

@@ -47,8 +47,8 @@
   "engine": "diesel",
   "trim": null,
   "paint": {
-   "name": "Sample stone",
-   "hex": "#aaa69d",
+   "name": "Graphite metallic",
+   "hex": "#6a7076",
    "placeholder": true
   },
   "toilet": "composting",
@@ -2799,7 +2799,7 @@
  },
  "studio": {
   "glb": "media/truck67-aev.glb",
-  "glbBytes": 21021752,
+  "glbBytes": 21108972,
   "turntable": {
    "pattern": "media/turntable/tt-{nn}.webp",
    "count": 36,
