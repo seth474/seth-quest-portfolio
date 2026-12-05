@@ -1,12 +1,13 @@
 // TruckHouse build page: 3D stage (three.js, self-hosted).
 // Loads the build GLB, upgrades the house materials by name, and exposes one stage
 // that can move between page slots (scroll story, studio, check-in preview).
-// Truck: licensed 3D model of a 2024 Ram AEV Prospector XL, keeps its own materials.
+// Truck: licensed 3D model of a 2024 Ram AEV Prospector XL, full detail, original materials and textures.
 // House, systems and interior: stylized stand-in until TruckHouse supplies a real model.
 // Prepared by Seth Quest.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export function webglAvailable() {
   try {
@@ -290,7 +291,6 @@ export class TruckStage {
       }
       return catMats.get(key);
     };
-    this.truckPaint = [];
     this.realTruck = false;
     this.model.traverse((o) => {
       if (o.name) this.nodes[o.name] = o;
@@ -305,14 +305,17 @@ export class TruckStage {
         // real truck: keep the model's own PBR materials, only the body paint follows the build color
         this.realTruck = true;
         const glass = o.material.transparent || /glass|windshield/i.test(name);
-        if (/^(Body|Paint no ao)$/.test(name) && !this.truckPaint.includes(o.material)) {
-          this.truckPaint.push(o.material);
-          // smoother satin: less metal flake, a soft clear coat, so the body doesn't read as blotchy
-          o.material.metalness = 0.08;
-          o.material.roughness = 0.48;
-          o.material.clearcoat = 0.7;
-          o.material.clearcoatRoughness = 0.18;
-          o.material.envMapIntensity = 0.85;
+        // original materials as authored; image-based light from a neutral studio room for paint, chrome and glass
+        if (!this.truckEnv) {
+          const pm = new THREE.PMREMGenerator(this.renderer);
+          this.truckEnv = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+          pm.dispose();
+        }
+        if (!o.material.userData.realTruck) {
+          o.material.userData.realTruck = true;
+          o.material.envMap = this.truckEnv;
+          o.material.envMapIntensity = glass ? 1.2 : 0.95;
+          if (glass) { o.material.transparent = true; o.material.side = THREE.DoubleSide; }
           o.material.needsUpdate = true;
         }
         if (glass) o.material.depthWrite = false;
@@ -481,7 +484,6 @@ export class TruckStage {
     // paint
     const paintColor = new THREE.Color(s.paint || '#8d8b88');
     this.mats.Paint.color.copy(paintColor);
-    for (const m of this.truckPaint || []) m.color.copy(paintColor);
     // shell finish
     const f = FINISH[s.finish] || FINISH.paint;
     const sk = this.mats.ShellSkin;
@@ -802,13 +804,13 @@ export class TruckStage {
     let targetY = welcomeDrop ? 2.35 : 1.38;
     let span = 4.5;
     if (this.realTruck && !welcomeDrop) {
-      dist = houseOn ? 10.6 : 8.8;
+      dist = houseOn ? 10.6 : 10.0;
       targetY = houseOn ? 1.58 : 1.12;
-      span = houseOn ? 4.6 : 3.9;
+      span = houseOn ? 4.6 : 4.4;
     } else if (this.realTruck && welcomeDrop) {
       dist = 10.2;
       targetY = houseOn ? 2.15 : 1.55;
-      span = houseOn ? 4.6 : 3.9;
+      span = houseOn ? 4.6 : 4.4;
     }
     this.setView({
       yaw, elev,

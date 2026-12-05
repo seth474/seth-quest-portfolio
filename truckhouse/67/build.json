@@ -2799,7 +2799,7 @@
  },
  "studio": {
   "glb": "media/truck67-aev.glb",
-  "glbBytes": 4508544,
+  "glbBytes": 21021752,
   "turntable": {
    "pattern": "media/turntable/tt-{nn}.webp",
    "count": 36,

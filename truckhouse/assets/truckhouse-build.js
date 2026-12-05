@@ -664,7 +664,7 @@ function applyLook() {
   if (stage.house) stage.house.visible = built >= 3;
   const houseOn = stage.house && stage.house.visible;
   if (stage.realTruck) {
-    stage.setView({ yaw: -0.62, elev: 0.16, dist: houseOn ? 10.8 : 8.9, targetY: houseOn ? 1.58 : 1.12, fov: 27, span: houseOn ? 4.6 : 3.9 });
+    stage.setView({ yaw: -0.62, elev: 0.16, dist: houseOn ? 10.8 : 10.0, targetY: houseOn ? 1.58 : 1.12, fov: 27, span: houseOn ? 4.6 : 4.4 });
   } else {
     stage.setView({ yaw: -0.62, elev: 0.16, dist: 13.8, targetY: 1.42, fov: 27, span: 4.5 });
   }
