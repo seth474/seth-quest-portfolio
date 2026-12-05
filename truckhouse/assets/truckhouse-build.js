@@ -142,7 +142,7 @@ function processUrl(id) { return ROOT + '/process/' + id; }
 
 function config() {
   const c = App.data.config || {};
-  return { cab: c.cab || 'crew', engine: c.engine || 'diesel', paint: (c.paint && c.paint.hex) || '#aaa69d', options: { ...(c.options || {}) } };
+  return { cab: c.cab || 'crew', engine: c.engine || 'diesel', paint: (c.paint && c.paint.hex) || '#6a7076', options: { ...(c.options || {}) } };
 }
 function storyProgress(id) {
   if (id <= 2) return 1.15 / 7;
@@ -463,7 +463,7 @@ function renderMaterials() {
   const layers = ['all', 'shell', 'structure', 'systems', 'interior'];
   const layerBtns = layers.map((id) => `<button type="button" role="radio" data-layer="${id}" aria-checked="${App.layer === id ? 'true' : 'false'}">${esc(id === 'all' ? 'All' : id[0].toUpperCase() + id.slice(1))}</button>`).join('');
   const unpublished = m.notPublished ? `<p class="note">${esc(m.notPublished)}</p>` : '';
-  return `<article class="room room--studio"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your truck, today and at handover</h1><div class="studio-stage stage-slot" data-slot="stage" tabindex="0" aria-label="Studio view of your truck. Drag to turn it."><img class="stage-poster" src="${esc(M(posterFor(App.d.current.id)))}" alt="Placeholder 3D model of your truck."><span class="ph-tag">PLACEHOLDER 3D MODEL</span></div><div class="controls" role="radiogroup" aria-label="Build state"><button type="button" role="radio" data-mode="today" aria-checked="${App.mode === 'today' ? 'true' : 'false'}">Today</button><button type="button" role="radio" data-mode="handoff" aria-checked="${App.mode === 'handoff' ? 'true' : 'false'}">At handover</button></div><div class="controls" role="radiogroup" aria-label="Layers">${layerBtns}</div><p class="swatch"><i style="background:${esc(paint.hex || '#aaa69d')}"></i> Paint chip: ${esc(paint.name || 'Sample')} <span class="tag">Placeholder</span></p><p class="craft">${esc(firstSentence((m.panels && m.panels[0] && (m.panels[0].fact || m.panels[0].caption)) || ''))}</p><div class="finish-strip">${strip}</div><div class="m-scroll">${cards}</div><p class="note">Hard points, not holes: nothing bolts through the foam, so no cold bridge reaches inside on a winter night.</p>${unpublished}</article>`;
+  return `<article class="room room--studio"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your truck, today and at handover</h1><div class="studio-stage stage-slot" data-slot="stage" tabindex="0" aria-label="Studio view of your truck. Drag to turn it."><img class="stage-poster" src="${esc(M(posterFor(App.d.current.id)))}" alt="Placeholder 3D model of your truck."><span class="ph-tag">PLACEHOLDER 3D MODEL</span></div><div class="controls" role="radiogroup" aria-label="Build state"><button type="button" role="radio" data-mode="today" aria-checked="${App.mode === 'today' ? 'true' : 'false'}">Today</button><button type="button" role="radio" data-mode="handoff" aria-checked="${App.mode === 'handoff' ? 'true' : 'false'}">At handover</button></div><div class="controls" role="radiogroup" aria-label="Layers">${layerBtns}</div><p class="swatch"><i style="background:${esc(paint.hex || '#6a7076')}"></i> Paint chip: ${esc(paint.name || 'Sample')} <span class="tag">Placeholder</span></p><p class="craft">${esc(firstSentence((m.panels && m.panels[0] && (m.panels[0].fact || m.panels[0].caption)) || ''))}</p><div class="finish-strip">${strip}</div><div class="m-scroll">${cards}</div><p class="note">Hard points, not holes: nothing bolts through the foam, so no cold bridge reaches inside on a winter night.</p>${unpublished}</article>`;
 }
 
 function renderLocked() {
@@ -662,7 +662,12 @@ function applyLook() {
     lightsOn: built >= 23 ? 1 : 0, shellDrop: 0, interiorGhost: 0, xrayScale: 1, catMax: null,
   });
   if (stage.house) stage.house.visible = built >= 3;
-  stage.setView({ yaw: -0.62, elev: 0.16, dist: 13.8, targetY: 1.42, fov: 27, span: 4.5 });
+  const houseOn = stage.house && stage.house.visible;
+  if (stage.realTruck) {
+    stage.setView({ yaw: -0.62, elev: 0.16, dist: houseOn ? 10.8 : 10.0, targetY: houseOn ? 1.58 : 1.12, fov: 27, span: houseOn ? 4.6 : 4.4 });
+  } else {
+    stage.setView({ yaw: -0.62, elev: 0.16, dist: 13.8, targetY: 1.42, fov: 27, span: 4.5 });
+  }
 }
 
 function playStory(token) {
@@ -744,7 +749,14 @@ async function ensureStage() {
     const mod = await import('./truckhouse-3d.js');
     if (!mod.webglAvailable()) throw new Error('no webgl');
     const stage = new mod.TruckStage({ pixelRatioCap: window.innerWidth < 700 ? 1.35 : 1.6 });
-    await stage.load(M(App.data.studio.glb));
+    const root = document.documentElement;
+    const total = (App.data.studio && App.data.studio.glbBytes) || 0;
+    document.body.classList.add('is-3d-loading');
+    root.style.setProperty('--th-load', '0.04');
+    await stage.load(M(App.data.studio.glb), (e) => {
+      const t = (e && e.lengthComputable && e.total) || total;
+      if (t) root.style.setProperty('--th-load', String(Math.max(0.04, Math.min(1, e.loaded / t))));
+    });
     App.stage = stage;
     document.body.classList.add('has-3d');
     mountStage();
@@ -753,6 +765,7 @@ async function ensureStage() {
     document.body.classList.add('no-3d');
   } finally {
     App.loading = false;
+    document.body.classList.remove('is-3d-loading');
   }
 }
 

@@ -343,3 +343,7 @@ body.is-gated { overflow: hidden; }
   .tl-row { min-height: 76px; }
   .tl-meet-name { max-width: 9em; }
 }
+
+/* 3D truck loading state: thin bar and label over the poster until the GLB is ready */
+.is-3d-loading .stage-slot::before { content: 'Loading 3D truck'; position: absolute; left: 50%; top: 16px; transform: translateX(-50%); z-index: 3; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(244, 242, 238, .78); pointer-events: none; }
+.is-3d-loading .stage-slot::after { content: ''; position: absolute; left: 50%; top: 34px; width: 140px; height: 2px; margin-left: -70px; z-index: 3; background: linear-gradient(90deg, rgba(244, 242, 238, .85) calc(var(--th-load, 0) * 100%), rgba(244, 242, 238, .18) 0); pointer-events: none; }
