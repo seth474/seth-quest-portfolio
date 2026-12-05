@@ -305,6 +305,28 @@ function foot() {
   return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('timeline')}">The timeline</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
 }
 
+function displayState(state) {
+  if (state === 'locked' || state === 'locked_in' || state === 'confirmed') return 'Confirmed';
+  if (state === 'open' || state === 'scheduled') return 'Open';
+  if (state === 'revised') return 'Revised';
+  return state || '';
+}
+function nextCheckIn() {
+  const list = App.data.decisions || [];
+  const here = App.d.current.id;
+  return list.find((x) => (x.placeBefore || 0) > here)
+    || list.find((x) => (x.placeBefore || 0) === here)
+    || null;
+}
+function renderCheckInCard() {
+  const d = nextCheckIn();
+  if (!d) {
+    return '<p class="quiet">No upcoming check-ins. We will still contact you if a preference needs another look.</p>';
+  }
+  const body = d.consequence
+    || "We'll confirm this with you just before or during the work, and you can still change your mind then.";
+  return `<aside class="checkin-card" id="check-in"><p class="checkin-k">Check-in</p><h2 class="checkin-title">${esc(d.title)}</h2><p class="checkin-body">${esc(body)}</p></aside>`;
+}
 function renderHome() {
   const d = App.d;
   const data = App.data;
@@ -331,10 +353,7 @@ function renderHome() {
     if (!src) src = poster;
     card = `<a class="whats" id="whats-new" href="${processUrl(w.process)}"><span class="whats-img"><img src="${esc(M(src))}" alt="${esc(alt)}"><span class="ph-tag">3D RENDER</span></span><span><span class="whats-k">What's new${isNew ? '<span class="new">New</span>' : ''}</span><p>${esc(w.text)}</p></span></a>`;
   }
-  const open = (data.decisions || []).filter((x) => x.state === 'open' || x.state === 'scheduled');
-  const decision = open.length
-    ? `<p class="quiet">Decision open: ${esc(open[0].title)}${open[0].decideBy ? '. Decide by ' + esc(fmt(open[0].decideBy)) + '.' : ''}</p>`
-    : '<p class="quiet">No decisions are waiting on you.</p>';
+  const decision = renderCheckInCard();
   const invite = tourSeen() ? '' : `<p class="tour-invite" id="tour-invite">First visit. <a href="${ROOT}/#tour">Read Sam's letter</a><button type="button" data-skip-tour>Skip</button></p>`;
   return `<section class="journey" id="journey" style="--steps:24" aria-label="Build processes, step 1 of 24">
     <div class="journey-sticky">
@@ -589,7 +608,7 @@ function renderSpec() {
   }
   const blocks = groups.map((g) => {
     const body = rows.filter((r) => r.group === g).map((r) => {
-      const value = r.state === 'open' ? 'Open' : (r.choice || r.state);
+      const value = r.state === 'open' ? 'Open' : (r.choice || displayState(r.state));
       const extra = r.item === 'Engine'
         ? `<div class="spec-row spec-row--placeholder"><span>Horsepower and torque</span><span>Placeholder. Confirm with TruckHouse.</span></div>`
         : '';
@@ -602,7 +621,7 @@ function renderSpec() {
     ? `<p class="open-note">Still open: ${open.map((r) => esc(r.item) + (r.note ? '. ' + esc(r.note) : '')).join(' ')}</p>`
     : '';
   const vin = App.data.vin;
-  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your specification</h1><p class="note">Ordered choices for Build No. <span class="build-num">${esc(App.data.buildNumber)}</span>. <span class="mono">${esc(vin.value)}</span> ${esc(vin.label)}.</p>${openNote}${blocks}<p class="note">Horsepower and torque stay blank until TruckHouse confirms the model year. Preview only. Final choices are confirmed at your decision milestone.</p></article>`;
+  return `<article class="room"><p><a class="back" href="${homeUrl()}">Back to home</a></p><h1>Your specification</h1><p class="note">Ordered choices for Build No. <span class="build-num">${esc(App.data.buildNumber)}</span>. <span class="mono">${esc(vin.value)}</span> ${esc(vin.label)}.</p>${openNote}${blocks}<p class="note">Horsepower and torque stay blank until TruckHouse confirms the model year. Preview only. You choose your preferences at kickoff, and we confirm them with you before each relevant step. You can still change your mind then.</p></article>`;
 }
 
 function renderMaterials() {

@@ -91,7 +91,7 @@ body.nav-hidden .topbar { transform: translateY(-110%); opacity: 0; pointer-even
 
 .view { padding: 12px var(--pad) 28px; max-width: 1120px; margin: 0 auto; }
 .view:has(.journey) { padding-top: 0; }
-#line, #whats-new, #timeline, #closing, .proc h1, .room h1 { scroll-margin-top: calc(var(--top) + 12px); }
+#line, #whats-new, #timeline, #closing, #check-in, .proc h1, .room h1 { scroll-margin-top: calc(var(--top) + 12px); }
 
 /* Process view is one screen tall. Buttons change steps; page scroll moves on to the timeline. */
 .journey { position: relative; height: auto; min-height: 0; }
@@ -159,6 +159,10 @@ body.nav-hidden .topbar { transform: translateY(-110%); opacity: 0; pointer-even
 .whats p { font-size: 14.5px; line-height: 1.35; }
 .new { display: inline-block; margin-left: 6px; background: var(--yellow); color: var(--charcoal); font-size: 10px; font-weight: 700; letter-spacing: .04em; padding: 1px 5px; border-radius: 999px; vertical-align: 1px; }
 .quiet { margin-top: 10px; color: var(--gray); font-size: 14px; }
+.checkin-card { margin-top: 14px; padding: 12px 14px; border-radius: var(--r); background: var(--graphite); border: 1px solid #2C292F; }
+.checkin-k { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); margin-bottom: 4px; }
+.checkin-title { font-size: 20px; line-height: 1.15; font-weight: 420; font-stretch: 108%; margin: 0 0 6px; }
+.checkin-body { margin: 0; color: var(--warm); font-size: 14.5px; line-height: 1.4; }
 .tour-invite { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 12px; padding: 8px 10px; border-radius: var(--r); border: 1px dashed var(--hair-2); font-size: 14px; }
 .tour-invite button, .text-btn { text-decoration: underline; text-underline-offset: 3px; min-height: 36px; padding: 0; }
 

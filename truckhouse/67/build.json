@@ -1468,7 +1468,7 @@
     "posted": "2026-01-24",
     "summary": "Crew Cab (4-door), Cummins (Diesel), the pass-through, a composting toilet, and the options filed in Your Specification."
    },
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "You choose your preferences here. We'll confirm them with you again before each relevant step, and you can still change your mind then.",
    "flags": [
     "ASSUMPTION"
    ],
@@ -1495,7 +1495,7 @@
    "decides": "Whether your truck gets the Integrated Truck-to-House Pass Through w/ Insulated and Sound Deadening Cover*.",
    "why": "It shapes the hard points and tooling for your shell.",
    "choice": "Yes",
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "You chose this at kickoff. We'll check in before process 4 to confirm, and you can still change your mind then.",
    "flags": [
     "ASSUMPTION"
    ],
@@ -1521,7 +1521,7 @@
    "decides": "Your paint color, matched to your truck. Custom colors are made to order.",
    "why": "Paint is mixed and sprayed at process 8.",
    "choice": "Sample stone (placeholder color)",
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "We'll check in before process 8 to confirm your paint color, and you can still change it then.",
    "flags": [
     "ASSUMPTION"
    ],
@@ -1532,7 +1532,7 @@
   {
    "id": "wiring-options",
    "kind": "decision",
-   "title": "Wiring options locked",
+   "title": "Wiring options confirmed",
    "placeBefore": 12,
    "phase": "phase-3",
    "affects": [
@@ -1551,7 +1551,7 @@
    "lockedAt": "pre-shop-final-review",
    "decides": "48v Air Conditioning*, Heated Floors*, Swivel Mounted 32\" LED TV*, Starlink, and solar.",
    "why": "Every option that needs wiring is built into the 48 volt rough-in at process 12.",
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "We'll check in before process 12 to confirm your systems choices, and you can still change them then.",
    "flags": [
     "ASSUMPTION"
    ],
@@ -1577,7 +1577,7 @@
    "decides": "Cassette, composting, or dry flush.",
    "why": "Your toilet is plumbed in at process 14.",
    "choice": "Composting",
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "You chose this at kickoff. We'll check in before process 14 to confirm, and you can still change your mind then.",
    "flags": [
     "ASSUMPTION"
    ],
@@ -1589,7 +1589,7 @@
    "id": "pre-shop-final-review",
    "kind": "decision_milestone",
    "milestone": 4,
-   "title": "Pre-shop-start final review",
+   "title": "Pre-shop confirmation",
    "placeBefore": 19,
    "phase": "phase-3",
    "affects": [
@@ -1600,8 +1600,8 @@
    "confirmedDate": "2027-06-23",
    "confirmedWith": "Sample Concierge",
    "checkIn": "final-gate",
-   "decides": "Reconfirms your materials and accessories, closes paint if it was still open, and confirms upholstery. The last decision gate before your truck enters the shop.",
-   "why": "After this review, the shop orders and builds against your specification.",
+   "decides": "We'll confirm your materials and accessories, paint, and upholstery. You can still change your mind at this check-in.",
+   "why": "The shop orders and builds against the preferences you confirm here.",
    "ceremony": {
     "format": "A call",
     "attendees": "You and Sample Concierge",
@@ -1611,7 +1611,7 @@
     "posted": "2027-06-25",
     "summary": "Everything in Your Specification reconfirmed; exterior color Sample stone; upholstery tan."
    },
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "We'll check in before process 19 to confirm your materials, accessories, paint, and upholstery. You can still change your mind then.",
    "flags": [
     "ASSUMPTION"
    ],
@@ -1645,7 +1645,7 @@
     "posted": "2027-05-26",
     "summary": "Winch, LED lights, intercooler skid plate, snorkel (added), rub rails, and the AEV Expedition Recovery Kit."
    },
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "We'll check in before process 20 to confirm your accessories, and you can still change your mind then.",
    "flags": [
     "ASSUMPTION"
    ],
@@ -1669,7 +1669,7 @@
    "confirmedWith": "Sample Concierge",
    "checkIn": "checkin-4",
    "source": "seth_call",
-   "decides": "Cabinet finish and countertop, reconfirmed at the pre-shop review.",
+   "decides": "Cabinet finish and countertop. You choose these at kickoff, and we'll confirm them before process 21. You can still change your mind then.",
    "why": "Materials are ordered ahead of shop start.",
    "ceremony": {
     "format": "A call with physical samples",
@@ -1681,7 +1681,7 @@
     "summary": "Tan interior with light oak. Countertop placeholder until TruckHouse publishes its materials."
    },
    "keepsake": "A physical finish sample set at this milestone.",
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "We'll check in before process 21 to confirm your cabinet finish and countertop, and you can still change your mind then.",
    "flags": [
     "ASSUMPTION"
    ],
@@ -1702,10 +1702,10 @@
    "confirmedDate": "2027-06-23",
    "confirmedWith": "Sample Concierge",
    "chosenAt": "pre-shop-final-review",
-   "decides": "Your upholstery. Confirmed by the pre-shop review; TruckHouse does not publish when.",
+   "decides": "Your upholstery. You choose it at kickoff, and we'll confirm it before process 22. You can still change your mind then. TruckHouse has not published the exact timing.",
    "why": "Cushions are made for process 22.",
    "choice": "Tan (sample, placeholder)",
-   "consequence": "Choices made after this date move your shop start.",
+   "consequence": "We'll check in before process 22 to confirm your upholstery, and you can still change your mind then.",
    "flags": [
     "INFERRED",
     "ASSUMPTION"
@@ -1915,7 +1915,7 @@
      "kind": "swatches",
      "title": "Exterior paint color, if you are ready",
      "configKey": "paint",
-     "text": "TruckHouse paints your shell to match your truck, in custom colors. If you are not ready, your color is confirmed at the pre-shop review, always before process 8. Swatches are sample colors, not a TruckHouse palette.",
+     "text": "TruckHouse paints your shell to match your truck, in custom colors. If you are not ready at kickoff, we'll confirm your color with you before process 8, and you can still change it then. Swatches are sample colors, not a TruckHouse palette.",
      "source": "https://www.youtube.com/watch?v=ys3z1c4LtyE",
      "options": [
       {
@@ -1947,7 +1947,7 @@
    "title": "Check-in 2: Systems options",
    "phase": "phase-3",
    "decision": "wiring-options",
-   "intro": "Chosen at your kickoff, locked at your pre-shop review, always before process 12.",
+   "intro": "You choose your systems preferences at kickoff. We'll check in before process 12 to confirm them, and you can still change them then.",
    "groups": [
     {
      "id": "solar",
@@ -2100,14 +2100,14 @@
   },
   {
    "id": "final-gate",
-   "title": "Final gate: Pre-shop-start final review",
+   "title": "Check-in: Pre-shop confirmation",
    "phase": "phase-3",
    "decision": "pre-shop-final-review",
    "groups": [
     {
      "id": "reconfirm",
      "kind": "reconfirm",
-     "title": "Reconfirmed at this review",
+     "title": "To confirm at this check-in",
      "items": [
       "Engine, cab, and trim",
       "Pass-through and toilet type",
@@ -2464,7 +2464,7 @@
    "date": "2027-04-01",
    "position": 1,
    "author": "Sample Concierge",
-   "body": "Your truck has been ordered through the dealership, and AEV's Prospector XL build-out is next. This month is your material selection for cabinets and countertops, decide by April 30. I will send the sample finishes and hold a call on the 21st. In May we confirm exterior accessories, and in June we hold the final review before your truck enters the shop. Each of these is on the line below with its date."
+   "body": "Your truck has been ordered through the dealership, and AEV's Prospector XL build-out is next. This month we'll check in on your cabinet and countertop choices. I will send the sample finishes and hold a call on the 21st. In May we confirm exterior accessories, and in June we go over everything again before the later shop work. You can still change your mind at each of these check-ins. Each of these is on the line below with its date."
   },
   {
    "id": "l-2026-02-01",
@@ -3755,7 +3755,7 @@
     "date": "2027-10-01",
     "position": 12,
     "author": "Sample Concierge",
-    "body": "Your house is on your truck. Phase 2 is signed off, all 8 processes. Phase 3 has begun: your plumbing is roughed in and the 48 volt wiring is going into the chases this week. Next are the battery bank and solar. The wiring options you locked in June are being built exactly as listed in Your Specification. No decisions are open."
+    "body": "Your house is on your truck. Phase 2 is signed off, all 8 processes. Phase 3 has begun: your plumbing is roughed in and the 48 volt wiring is going into the chases this week. Next are the battery bank and solar. The systems choices we confirmed with you in June are being built as listed in Your Specification. We will be in touch if anything needs another look."
    },
    {
     "id": "d-2027-11-01",
