@@ -132,6 +132,13 @@
   .ab-hero-visual img{position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:center 58%}
   .built-card.placeholder{cursor:default}
   .placeholder-frame{background:linear-gradient(180deg, rgba(176,108,40,0.14), rgba(230,224,210,0.2) 42%), #e6e0d2}
+  .ph-fill{
+    position:absolute; inset:0;
+    display:grid; place-items:center;
+    background:#B9B9B4; color:#3A3834; text-align:center; padding:16px;
+    font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em;
+    text-transform:uppercase; line-height:1.45;
+  }
   .built-grid.quiet{align-items:start}
   .built-card.small .built-meta b{font-size:18px}
   .built-card.least{max-width:240px}
@@ -840,6 +847,7 @@
   <div class="site-menu" id="site-menu" hidden>
     <a class="menu-top" href="/#built">Architecture &amp; Build</a>
     <a class="menu-sub" href="/architecture-build">Design. Prototype. Build.</a>
+    <a class="menu-sub" href="/prism-studio/">Prism Studio</a>
     <a class="menu-top" href="/#industrial">Industrial Design</a>
     <a class="menu-top" href="/#rooms">Furniture, Lighting &amp; Interiors</a>
     <a class="menu-top" href="/#ai">AI &amp; Web</a>
@@ -1822,7 +1830,11 @@
       return '<a class="built-card" href="'+esc(entry.href)+'">'+frame+meta+'</a>';
     }
     if (entry.placeholder) {
-      return '<article class="built-card placeholder"><span class="built-frame placeholder-frame"></span><span class="built-meta"><span>'+esc(entry.label)+'</span><b>'+esc(entry.title)+'</b><span class="built-line">'+esc(entry.line)+'</span></span></article>';
+      var label = typeof entry.placeholder === "string" ? entry.placeholder : "";
+      var frame = '<span class="built-frame"><span class="ph-fill">'+esc(label)+'</span></span>';
+      var meta = '<span class="built-meta"><span>'+esc(entry.label)+'</span><b>'+esc(entry.title)+'</b><span class="built-line">'+esc(entry.line)+'</span></span>';
+      if (entry.href) return '<a class="built-card" href="'+esc(entry.href)+'">'+frame+meta+'</a>';
+      return '<article class="built-card placeholder">'+frame+meta+'</article>';
     }
     var p = byId[entry.id];
     var img = p.images[0];
