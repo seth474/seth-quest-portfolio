@@ -450,8 +450,45 @@ function syncGateViewport() {
   const gate = document.getElementById('gate');
   if (!gate) return;
   const vv = window.visualViewport;
-  const h = Math.round((vv && vv.height) || window.innerHeight);
-  gate.style.setProperty('--gate-h', h + 'px');
+  if (!vv) return;
+  const insetTop = Math.max(0, Math.round(vv.offsetTop));
+  const insetBottom = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+  gate.style.paddingTop = 'max(12px, env(safe-area-inset-top, 0px), ' + insetTop + 'px)';
+  gate.style.paddingBottom = 'max(16px, env(safe-area-inset-bottom, 0px), ' + insetBottom + 'px)';
+}
+function onGateScrollGuard(e) {
+  if (!document.body.classList.contains('is-gated')) return;
+  const card = e.target && e.target.closest && e.target.closest('.gate-card');
+  if (card && card.scrollHeight > card.clientHeight + 1) return;
+  e.preventDefault();
+}
+function lockPageScroll() {
+  if (App.scrollLocked) return;
+  App.scrollLocked = true;
+  App.gateScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  document.documentElement.classList.add('is-gated');
+  document.body.classList.add('is-gated');
+  document.body.style.top = '-' + App.gateScrollY + 'px';
+  if (!App.gateScrollGuardBound) {
+    App.gateScrollGuardBound = true;
+    document.addEventListener('touchmove', onGateScrollGuard, { passive: false });
+    document.addEventListener('wheel', onGateScrollGuard, { passive: false });
+  }
+}
+function unlockPageScroll() {
+  if (!App.scrollLocked) {
+    document.documentElement.classList.remove('is-gated');
+    document.body.classList.remove('is-gated');
+    document.body.style.top = '';
+    return;
+  }
+  const y = App.gateScrollY || 0;
+  App.scrollLocked = false;
+  App.gateScrollY = 0;
+  document.documentElement.classList.remove('is-gated');
+  document.body.classList.remove('is-gated');
+  document.body.style.top = '';
+  window.scrollTo(0, y);
 }
 function prepareGateAnim() {
   const gate = document.getElementById('gate');
@@ -1064,7 +1101,8 @@ function render() {
   app.innerHTML = renderRoute(route);
   document.body.classList.remove('is-loading');
   document.body.classList.toggle('is-locked', route.name === 'locked');
-  document.body.classList.toggle('is-gated', route.name !== 'locked' && !App.gateOpen);
+  if (route.name !== 'locked' && !App.gateOpen) lockPageScroll();
+  else unlockPageScroll();
   if (route.name !== 'locked') document.title = "Matt's build, No. " + App.data.buildNumber;
   if (route.focus) {
     const el = document.getElementById(route.focus);
@@ -1190,7 +1228,7 @@ function onGateSubmit(e) {
     App.spinYaw = 0;
     App.dragYaw = 0;
     App.lastInput = performance.now();
-    document.body.classList.remove('is-gated');
+    unlockPageScroll();
     const gate = document.getElementById('gate');
     if (gate) gate.remove();
     window.scrollTo(0, 0);
