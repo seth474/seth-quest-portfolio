@@ -258,10 +258,10 @@ window.SITE_INDEX = {
   },
   industrial: [
     {
-      title: "Prism Studio",
+      title: "Prism",
       label: "Architecture",
-      line: "A sculptural art studio, and a place to live.",
-      href: "/prism-studio/",
+      line: "One pavilion. A studio, an apartment, an office, a guest house, or a gallery.",
+      href: "/prism/",
       placeholder: "Render: exterior, glass wall"
     },
     {
