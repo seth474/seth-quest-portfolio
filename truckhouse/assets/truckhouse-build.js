@@ -428,8 +428,49 @@ function renderClosing() {
   return `<section class="closing" id="closing" aria-labelledby="closing-title"><span class="sample-label">SAMPLE BUILD</span><h2 id="closing-title">24 processes, then the keys</h2><p>The sample above walks the whole build. On the floor, step ${n} (${esc(p.title)}) is ${word}.</p><p class="closing-links"><a href="${ROOT}/#timeline">The timeline</a><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/email">Sample weekly email</a></p><p class="note">Contact sales: <span class="mono">${esc(s.phone)}</span>, <span class="mono">${esc(s.email)}</span></p></section>`;
 }
 
+function gateAnimMode() {
+  const q = new URLSearchParams(location.search).get('anim');
+  if (q === 'blade') return 'blade';
+  return 'fade';
+}
+function wrapGateWords(el) {
+  if (!el || el.querySelector('.gate-word')) return;
+  const parts = el.textContent.trim().split(/\s+/);
+  el.textContent = '';
+  parts.forEach((word, i) => {
+    const span = document.createElement('span');
+    span.className = 'gate-word';
+    span.style.setProperty('--i', String(i));
+    span.textContent = word;
+    el.appendChild(span);
+    if (i < parts.length - 1) el.appendChild(document.createTextNode(' '));
+  });
+}
+function syncGateViewport() {
+  const gate = document.getElementById('gate');
+  if (!gate) return;
+  const vv = window.visualViewport;
+  const h = Math.round((vv && vv.height) || window.innerHeight);
+  gate.style.setProperty('--gate-h', h + 'px');
+}
+function prepareGateAnim() {
+  const gate = document.getElementById('gate');
+  if (!gate) return;
+  const mode = REDUCED.matches ? 'none' : gateAnimMode();
+  gate.dataset.anim = mode;
+  wrapGateWords(document.getElementById('gate-hello'));
+  syncGateViewport();
+  if (mode === 'none') {
+    gate.classList.add('is-animated');
+    return;
+  }
+  gate.classList.remove('is-animated');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => gate.classList.add('is-animated'));
+  });
+}
 function renderGate() {
-  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-step">${(App.d && App.d.current && App.d.current.id) || 1}</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
+  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 class="gate-hello" id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-step">${(App.d && App.d.current && App.d.current.id) || 1}</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
 }
 
 function processMediaBlocks(p) {
@@ -1035,7 +1076,8 @@ function render() {
   syncChrome();
   bindTimeline();
   const pass = document.getElementById('gate-pass');
-  if (pass) pass.focus();
+  if (pass && window.matchMedia('(pointer: fine) and (hover: hover)').matches) pass.focus();
+  prepareGateAnim();
   if (route.name !== 'locked') ensureStage();
   if (route.name === 'home') {
     const stepHash = (location.hash || '').match(/^#step-(\d+)$/);
@@ -1128,7 +1170,11 @@ function boot(data) {
     render();
   });
   window.addEventListener('scroll', onJourneyScroll, { passive: true });
-  window.addEventListener('resize', syncChrome);
+  window.addEventListener('resize', () => { syncChrome(); syncGateViewport(); });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncGateViewport);
+    window.visualViewport.addEventListener('scroll', syncGateViewport);
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncChrome);
   render();
 }
