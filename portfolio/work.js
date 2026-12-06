@@ -258,6 +258,13 @@ window.SITE_INDEX = {
   },
   industrial: [
     {
+      title: "Prism Studio",
+      label: "Architecture",
+      line: "A sculptural art studio, and a place to live.",
+      href: "/prism-studio/",
+      placeholder: "Render: exterior, glass wall"
+    },
+    {
       title: "Carbon Bath",
       label: "Product Design",
       line: "A full bathroom designed for overlanding with a Lexus GX550 or Rivian SUV.",

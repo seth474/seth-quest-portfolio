@@ -117,6 +117,12 @@
   .ab-hero-visual img{width:auto; max-width:100%; max-height:78vh; height:auto}
   .card.placeholder{cursor:default}
   .placeholder-frame{background:linear-gradient(180deg, rgba(176,108,40,0.14), rgba(230,224,210,0.2) 42%), #e6e0d2}
+  .ph-frame{background:#B9B9B4}
+  .ph-label{
+    font-family:"JetBrains Mono",monospace;
+    font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:#3A3834; text-align:center; padding:16px; max-width:24ch; line-height:1.45;
+  }
   #rooms .card.small .name,#industrial .card.small .name{font-size:22px}
   #rooms .card.least{max-width:240px}
   #rooms .card.least .frame{aspect-ratio:1}
@@ -346,6 +352,7 @@
     <div class="site-menu" id="site-menu" hidden>
       <a class="menu-top" href="#architecture">Architecture &amp; Build</a>
       <a class="menu-sub" href="/architecture-build">Design. Prototype. Build.</a>
+      <a class="menu-sub" href="/prism-studio/">Prism Studio</a>
       <a class="menu-top" href="#industrial-heading">Industrial Design</a>
       <a class="menu-top" href="#rooms-heading">Furniture, Lighting &amp; Interiors</a>
       <a class="menu-top" href="#ai">AI &amp; Web</a>
@@ -470,7 +477,11 @@ function indexCard(entry){
     return `<a class="card reveal in" href="${entry.href}"><span class="frame"><img src="${entry.image}" width="${entry.width}" height="${entry.height}" alt="${entry.alt}" loading="lazy" decoding="async"></span><span class="meta"><span class="cat">${entry.label}</span><span class="name">${entry.title}</span><span class="line">${entry.line}</span></span></a>`;
   }
   if (entry.placeholder) {
-    return `<article class="card placeholder reveal in"><span class="frame placeholder-frame"></span><span class="meta"><span class="cat">${entry.label}</span><span class="name">${entry.title}</span><span class="line">${entry.line}</span></span></article>`;
+    const label = typeof entry.placeholder === "string" ? entry.placeholder : "";
+    const frame = `<span class="frame ph-frame"><span class="ph-label">${label}</span></span>`;
+    const meta = `<span class="meta"><span class="cat">${entry.label}</span><span class="name">${entry.title}</span><span class="line">${entry.line}</span></span>`;
+    if (entry.href) return `<a class="card reveal in" href="${entry.href}">${frame}${meta}</a>`;
+    return `<article class="card placeholder reveal in">${frame}${meta}</article>`;
   }
   return cardHTML(PROJECTS.find(function(p){ return p.id === entry.id; }), entry);
 }
