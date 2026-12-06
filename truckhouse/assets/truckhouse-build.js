@@ -430,8 +430,8 @@ function renderClosing() {
 
 function gateAnimMode() {
   const q = new URLSearchParams(location.search).get('anim');
-  if (q === 'blade') return 'blade';
-  return 'fade';
+  if (q === 'fade') return 'fade';
+  return 'blade';
 }
 function wrapGateWords(el) {
   if (!el || el.querySelector('.gate-word')) return;
