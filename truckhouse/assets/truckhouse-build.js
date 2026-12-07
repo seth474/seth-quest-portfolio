@@ -265,6 +265,58 @@ function stepBullets(p) {
 function stepBulletHtml(p) {
   return stepBullets(p).map((b) => `<li>${esc(b)}</li>`).join('');
 }
+/* Per-step media: set process.update to a single { type: 'photo'|'video', src, alt?, poster? }
+   field when a new shot is ready. If update is missing, the first video or photo in
+   artifacts is used. If neither exists, a same-size placeholder is shown. */
+function stepUpdate(p) {
+  if (p && p.update && p.update.src) {
+    const u = p.update;
+    return {
+      type: u.type === 'video' ? 'video' : 'photo',
+      src: u.src,
+      poster: u.poster,
+      alt: u.alt || u.caption || p.title,
+      caption: u.caption || u.alt || p.title,
+      sample: !!u.sample,
+    };
+  }
+  const arts = (p && p.artifacts) || [];
+  const video = arts.find((a) => a.type === 'video' && a.src);
+  if (video) {
+    return {
+      type: 'video',
+      src: video.src,
+      poster: video.poster,
+      alt: video.alt || video.caption || (p && p.title) || 'Process video',
+      caption: video.caption || video.alt || (p && p.title),
+      sample: !!video.sample,
+    };
+  }
+  const photo = arts.find((a) => (a.type === 'photo' || !a.type) && a.src);
+  if (photo) {
+    return {
+      type: 'photo',
+      src: photo.src,
+      alt: photo.alt || photo.caption || (p && p.title) || 'Process photo',
+      caption: photo.caption || photo.alt || (p && p.title),
+      sample: !!photo.sample,
+    };
+  }
+  return null;
+}
+const MEDIA_PLACEHOLDER_LABEL = 'Photo or video update coming';
+const MEDIA_PLACEHOLDER_ICON = '<svg class="step-media-icon" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="25" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M28 12l3.2-5h7.6L42 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 22l12 7-12 7v-14z" fill="currentColor"/></svg>';
+function stepMediaHtml(p) {
+  const u = stepUpdate(p);
+  if (u && u.type === 'video' && u.src) {
+    const poster = u.poster ? ` poster="${esc(M(u.poster))}"` : '';
+    return `<div class="step-media-frame"><video controls preload="metadata" src="${esc(M(u.src))}"${poster} playsinline></video></div>`;
+  }
+  if (u && u.src) {
+    return `<div class="step-media-frame"><img src="${esc(M(u.src))}" alt="${esc(u.alt)}"></div>`;
+  }
+  return `<div class="step-media-frame step-media-frame--placeholder" role="img" aria-label="${MEDIA_PLACEHOLDER_LABEL}">${MEDIA_PLACEHOLDER_ICON}<span class="step-media-label">${MEDIA_PLACEHOLDER_LABEL}</span></div>`;
+}
 function stepDone(p) { return !!(p && p.eff === 'complete'); }
 function buildAtNow() { return App.d.delivered ? 24 : App.d.current.id; }
 const SOURCE_LABEL = {
@@ -366,16 +418,14 @@ function renderHome() {
         <p class="hero-hint">Drag to turn</p>
       </div>
       <div class="step-panel" id="step-panel">
-        <div class="step-copy">
-          <h2 id="step-title">${esc(first.title)}</h2>
-          <p class="step-desc" id="step-desc">${esc(stepSummary(first))}</p>
-          <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
-        </div>
+        <div class="step-media" id="step-media">${stepMediaHtml(first)}</div>
+        <h2 id="step-title">${esc(first.title)}</h2>
+        <p class="step-desc" id="step-desc">${esc(stepSummary(first))}</p>
+        <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
         <div class="step-nav" id="step-nav">
           <button type="button" class="step-nav-btn" id="step-prev" data-step-dir="-1" disabled>Previous step</button>
           <button type="button" class="step-nav-btn" id="step-next" data-step-dir="1">Next step</button>
         </div>
-        <div id="step-video">${videoSlot(1)}</div>
       </div>
     </div>
   </section>
@@ -549,14 +599,15 @@ function processMediaBlocks(p) {
       photoItems.push({ real: false, caption: 'A photo from process ' + pad2(p.id) + '.', alt: 'Placeholder photo' });
     }
   }
-  const photoHtml = photoItems.map((item) => {
+  const photoItemHtml = (item) => {
     if (item.real) {
       const tag = item.sample ? '<span class="ph-tag">Sample photo</span>' : '';
       return `<figure class="pop-photo">${tag}<img src="${esc(M(item.src))}" alt="${esc(item.alt)}"><figcaption class="note">${esc(item.caption)}</figcaption></figure>`;
     }
     return `<figure class="pop-photo pop-photo--placeholder"><div class="pop-photo-slot" role="img" aria-label="${esc(item.alt)}"><span class="ph-tag">PLACEHOLDER</span><span class="pop-photo-label">${esc(item.caption)}</span></div><figcaption class="note">${esc(item.caption)}</figcaption></figure>`;
-  }).join('');
-  return { videoHtml, photoHtml };
+  };
+  const photoHtml = photoItems.map(photoItemHtml).join('');
+  return { videoHtml, photoHtml, photoItems, photoItemHtml };
 }
 function popShell(inner, extraClass) {
   return `<button type="button" class="tl-backdrop" data-pop-close aria-label="Close"></button><div class="tl-pop${extraClass ? ' ' + extraClass : ''}" role="dialog" aria-modal="true" aria-labelledby="pop-title"><button type="button" class="pop-close" data-pop-close aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="tl-pop-body">${inner}</div></div>`;
@@ -597,7 +648,16 @@ function openPop(kind, id) {
     if (!p) return;
     const text = p.description || p.craftNote || p.title;
     const media = processMediaBlocks(p);
-    html = popShell(`<p class="kicker">Process ${pad2(p.id)}</p><h2 id="pop-title">${esc(p.title)}</h2><p class="pop-status">${esc(statusWord(p.eff))}</p><p class="craft">${esc(text)}</p><section class="pop-media" aria-label="Video">${media.videoHtml}</section><section class="pop-photos" aria-label="Photos"><h3 class="pop-photos-k">Photos</h3><div class="pop-photo-row">${media.photoHtml}</div></section>`, 'tl-pop--step');
+    const lead = stepUpdate(p);
+    const leadSrc = lead && lead.src ? M(lead.src) : '';
+    const extraPhotos = (media.photoItems || []).filter((item) => {
+      if (!item.real || !item.src) return false;
+      return M(item.src) !== leadSrc;
+    });
+    const photosSection = extraPhotos.length
+      ? `<section class="pop-photos" aria-label="More photos"><h3 class="pop-photos-k">More photos</h3><div class="pop-photo-row">${extraPhotos.map((item) => media.photoItemHtml(item)).join('')}</div></section>`
+      : '';
+    html = popShell(`<p class="kicker">Process ${pad2(p.id)}</p><h2 id="pop-title">${esc(p.title)}</h2><p class="pop-status">${esc(statusWord(p.eff))}</p><p class="craft">${esc(text)}</p><section class="pop-media" aria-label="Photo or video update">${stepMediaHtml(p)}</section>${photosSection}`, 'tl-pop--step');
   } else if (kind === 'ms') {
     const n = Number(id);
     const p = App.d.byId[n * 6];
@@ -798,11 +858,11 @@ function paintStep(step) {
   const title = document.getElementById('step-title');
   const desc = document.getElementById('step-desc');
   const bullets = document.getElementById('step-bullets');
-  const video = document.getElementById('step-video');
+  const media = document.getElementById('step-media');
   if (title) title.textContent = proc.title;
   if (desc) desc.textContent = stepSummary(proc);
   if (bullets) bullets.innerHTML = stepBulletHtml(proc);
-  if (video) video.innerHTML = videoSlot(step);
+  if (media) media.innerHTML = stepMediaHtml(proc);
   document.querySelectorAll('.tick').forEach((el) => {
     const id = Number(el.dataset.jump);
     const on = id === step;
