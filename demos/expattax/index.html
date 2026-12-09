@@ -198,11 +198,10 @@
   }
   .hero-visual:hover .frame img { transform: scale(1.035); }
   .file-card {
-    position: absolute;
-    right: 12px;
-    bottom: 12px;
-    width: min(232px, 78%);
-    padding: 12px 14px 10px;
+    position: relative;
+    width: min(210px, 100%);
+    margin: 12px 0 0;
+    padding: 10px 12px 8px;
     border-radius: 14px;
     background: rgba(251, 248, 243, 0.94);
     color: var(--ink);
@@ -220,13 +219,15 @@
     text-transform: uppercase;
   }
   .file-card .card-title {
-    margin: 2px 0 8px;
+    margin: 1px 0 6px;
     font-family: var(--serif);
-    font-size: 1.55rem;
+    font-size: 1.28rem;
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1;
   }
+  .file-card .rows dt,
+  .file-card .rows dd { white-space: nowrap; }
   .nowrap { white-space: nowrap; }
   .rows { margin: 0; display: grid; gap: 4px; }
   .rows div {
@@ -426,6 +427,30 @@
       gap: 48px;
       align-items: center;
       padding: 36px 40px;
+    }
+    .file-card {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      width: 158px;
+      margin: 0;
+      padding: 6px 8px 5px;
+      border-radius: 12px;
+    }
+    .file-card .sample {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+    }
+    .file-card .card-title {
+      font-size: 1.05rem;
+      margin: 0 0 3px;
+    }
+    .file-card .rows { gap: 0; }
+    .file-card .rows div {
+      font-size: 10.5px;
+      line-height: 1.2;
+      gap: 6px;
+      padding-top: 2px;
     }
     .final { padding: 96px 0; }
   }
