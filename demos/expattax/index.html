@@ -4,11 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f4f3ef">
+<meta name="theme-color" content="#f4efe6">
 <title>ExpatTax.pro | US taxes for Americans abroad</title>
 <meta name="description" content="We specialize in US taxes for Americans abroad. A federal expat return is $249. See your price in about 2 minutes. Pay only when you approve the return.">
-<link rel="preload" href="/truckhouse/assets/fonts/mona-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-760.webp" imagesrcset="img/hero-760.webp 760w, img/hero-1100.webp 1100w" imagesizes="(max-width: 900px) calc(100vw - 40px), 480px" fetchpriority="high">
 <style>
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url("fonts/instrument-serif-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url("fonts/instrument-serif-latin-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
   @font-face {
     font-family: "Mona Sans";
     src: url("/truckhouse/assets/fonts/mona-sans-variable.woff2") format("woff2");
@@ -19,16 +34,18 @@
 
   :root {
     color-scheme: light;
-    --bg: #f4f3ef;
-    --ink: #1c1e21;
-    --soft: #343b44;
-    --line: #e1ddd4;
-    --accent: #1e4d3c;
-    --btn: #1c1e21;
-    --btn-text: #f7f6f3;
-    --dark: #1c1e21;
-    --dark-text: #f4f3ef;
-    --dark-soft: #d9d6cf;
+    --paper: #f4efe6;
+    --paper-deep: #e7dfd2;
+    --card: #fbf8f3;
+    --ink: #142033;
+    --soft: #3e4654;
+    --line: rgba(20, 32, 51, 0.12);
+    --forest: #1d4f3e;
+    --navy: #101a2c;
+    --navy-2: #18263d;
+    --cream: #f4efe6;
+    --cream-soft: #d9d3c7;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     --sans: "Mona Sans", "Segoe UI", system-ui, sans-serif;
   }
 
@@ -36,7 +53,10 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(980px 480px at -10% -10%, rgba(166, 124, 82, 0.18), transparent 55%),
+      radial-gradient(720px 420px at 110% 0%, rgba(16, 40, 72, 0.06), transparent 50%);
     color: var(--ink);
     font-family: var(--sans);
     font-size: 17px;
@@ -50,7 +70,9 @@
     background: #fff;
     caret-color: #1c1e21;
   }
+  img { max-width: 100%; display: block; }
   a { color: inherit; }
+  svg.icon { width: 22px; height: 22px; flex: none; display: block; }
   .skip {
     position: absolute;
     left: 16px;
@@ -61,16 +83,14 @@
     z-index: 20;
   }
   .skip:focus { top: 12px; }
-  .wrap {
-    width: min(1040px, calc(100% - 40px));
-    margin-inline: auto;
-  }
+  .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
   header {
     position: sticky;
     top: 0;
     z-index: 5;
-    background: rgba(244, 243, 239, 0.94);
-    border-bottom: 1px solid transparent;
+    background: rgba(244, 239, 230, 0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
   }
   .bar {
     display: flex;
@@ -81,11 +101,19 @@
   }
   .mark {
     color: var(--ink);
-    font-weight: 620;
-    font-size: 16px;
-    letter-spacing: -0.03em;
     text-decoration: none;
     white-space: nowrap;
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .mark .pro {
+    font-family: var(--sans);
+    font-size: 0.72em;
+    font-weight: 560;
+    letter-spacing: -0.02em;
+    color: var(--forest);
   }
   .btn {
     display: inline-flex;
@@ -93,134 +121,230 @@
     justify-content: center;
     height: 48px;
     padding: 0 18px;
-    background: var(--btn);
-    color: var(--btn-text);
-    border-radius: 8px;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 10px;
     font: 600 15px/1 var(--sans);
     letter-spacing: -0.01em;
     text-decoration: none;
     white-space: nowrap;
     flex: none;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+    transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
   }
-  .btn:hover { background: #2c3036; }
-  .btn:focus-visible,
-  summary:focus-visible,
-  a:focus-visible {
-    outline: 2px solid var(--accent);
+  .btn:hover {
+    background: var(--navy-2);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(16, 26, 44, 0.18);
+  }
+  a:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--forest);
     outline-offset: 3px;
   }
-  .hero { padding: 28px 0 56px; }
-  h1 {
-    margin: 0;
-    max-width: 11em;
-    font-size: clamp(2.35rem, 7.4vw, 4.5rem);
-    font-weight: 560;
-    letter-spacing: -0.045em;
-    line-height: 1.02;
-    text-wrap: balance;
-  }
-  .sub {
-    max-width: 38rem;
-    margin: 18px 0 0;
-    color: var(--soft);
-    font-size: 1.0625rem;
-    line-height: 1.5;
-  }
-  .hero .btn { margin-top: 24px; }
-  .fine {
-    margin: 12px 0 0;
-    color: var(--soft);
-    font-size: 0.94rem;
-  }
-  .trust {
-    margin: 6px 0 0;
-    color: var(--ink);
-    font-size: 0.94rem;
-    font-weight: 560;
-  }
-  .section { padding: 56px 0; border-top: 1px solid var(--line); }
-  h2 {
-    margin: 0 0 28px;
-    font-size: clamp(1.6rem, 3vw, 2rem);
-    font-weight: 560;
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-  .steps {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0;
-  }
-  .steps li {
-    padding: 22px 0;
-    border-top: 1px solid var(--line);
-  }
-  .steps li:first-child { border-top: 0; padding-top: 0; }
-  .num {
-    margin: 0 0 8px;
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 650;
-    letter-spacing: 0.08em;
-  }
-  .steps h3 {
-    margin: 0 0 6px;
-    font-size: 1.15rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .steps p { margin: 0; color: var(--soft); max-width: 36rem; }
-  .price-grid {
-    display: grid;
-    gap: 28px;
-  }
-  .kicker {
-    margin: 0 0 8px;
-    color: var(--accent);
+  .hero { padding: 22px 0 28px; }
+  .hero-grid { display: grid; gap: 22px; align-items: center; }
+  .eyebrow {
+    margin: 0 0 10px;
+    color: var(--forest);
     font-size: 12px;
     font-weight: 650;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
+  h1 {
+    margin: 0;
+    max-width: 11em;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.45rem, 8vw, 4.7rem);
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  h1 em { font-style: italic; font-weight: 400; }
+  .sub {
+    max-width: 38rem;
+    margin: 14px 0 0;
+    color: var(--soft);
+    font-size: 1.05rem;
+  }
+  .hero .btn { margin-top: 20px; }
+  .fine { margin: 12px 0 0; color: var(--soft); font-size: 0.94rem; }
+  .trust {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 8px 0 0;
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: 560;
+    max-width: 36rem;
+  }
+  .trust .icon { margin-top: 1px; color: var(--forest); }
+  .hero-visual { position: relative; margin: 0; }
+  .frame {
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(16, 26, 44, 0.16);
+    background: #c9d4df;
+  }
+  .frame img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1100 / 719;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+  .hero-visual:hover .frame img { transform: scale(1.035); }
+  .file-card {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: min(232px, 78%);
+    padding: 12px 14px 10px;
+    border-radius: 14px;
+    background: rgba(251, 248, 243, 0.94);
+    color: var(--ink);
+    box-shadow: 0 16px 40px rgba(16, 26, 44, 0.2);
+    backdrop-filter: blur(10px);
+    transition: transform .35s ease;
+  }
+  .hero-visual:hover .file-card { transform: translateY(-3px); }
+  .file-card .sample {
+    margin: 0;
+    color: var(--forest);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .file-card .card-title {
+    margin: 2px 0 8px;
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .nowrap { white-space: nowrap; }
+  .rows { margin: 0; display: grid; gap: 4px; }
+  .rows div {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+  }
+  .rows dt { font-weight: 600; }
+  .rows dd { margin: 0; color: var(--soft); }
+  .section { padding: 56px 0; }
+  h2.sec {
+    margin: 0 0 22px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .steps-sec { background: linear-gradient(180deg, rgba(231, 223, 210, 0.55), rgba(231, 223, 210, 0.2)); }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .steps li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 20px 22px;
+    box-shadow: 0 10px 28px rgba(16, 26, 44, 0.04);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .steps li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(16, 26, 44, 0.08);
+  }
+  .step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .num {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--navy);
+  }
+  .step-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    color: var(--forest);
+    background: rgba(29, 79, 62, 0.08);
+  }
+  .steps h3 {
+    margin: 0 0 6px;
+    font-size: 1.12rem;
+    font-weight: 620;
+    letter-spacing: -0.02em;
+  }
+  .steps p { margin: 0; color: var(--soft); }
+  .band {
+    background:
+      radial-gradient(640px 280px at 100% 0%, rgba(166, 124, 82, 0.28), transparent 60%),
+      var(--navy);
+    color: var(--cream);
+  }
+  .band h2.sec { color: var(--cream); }
+  .price-card {
+    display: grid;
+    gap: 22px;
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 26px 22px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  }
+  .kicker {
+    margin: 0 0 6px;
+    color: var(--forest);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
   .amount {
     margin: 0;
-    font-size: clamp(3.4rem, 12vw, 4.75rem);
-    font-weight: 560;
-    letter-spacing: -0.05em;
-    line-height: 0.95;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(4rem, 14vw, 5.4rem);
+    letter-spacing: -0.04em;
+    line-height: 0.9;
     font-variant-numeric: tabular-nums;
   }
-  .amount span { font-size: 0.55em; letter-spacing: -0.04em; }
   .price-lead { margin: 12px 0 0; color: var(--soft); max-width: 22rem; }
   .included { list-style: none; margin: 0; padding: 0; }
   .included li {
-    position: relative;
-    padding: 14px 0 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
-  .included li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 1.35em;
-    width: 8px;
-    height: 1.5px;
-    background: var(--accent);
-  }
-  .nowrap { white-space: nowrap; }
+  .included .icon { color: var(--forest); margin-top: 1px; }
   .extras {
-    margin: 22px 0 0;
-    color: var(--soft);
+    margin: 18px 0 0;
+    color: var(--cream-soft);
     font-size: 0.94rem;
-    max-width: 40rem;
+    max-width: 42rem;
   }
   .review-slot {
-    border: 1px dashed #b7b2a8;
-    border-radius: 10px;
+    border: 1px dashed rgba(20, 32, 51, 0.28);
+    border-radius: 16px;
     padding: 22px 20px;
     max-width: 40rem;
+    background: rgba(251, 248, 243, 0.55);
   }
   .review-slot p { margin: 0; color: var(--soft); }
   .faqs { border-top: 1px solid var(--line); }
@@ -230,12 +354,11 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    min-height: 56px;
+    min-height: 58px;
     padding: 8px 0;
     cursor: pointer;
-    font-weight: 600;
+    font-weight: 620;
     letter-spacing: -0.015em;
-    color: var(--ink);
     list-style: none;
   }
   summary::-webkit-details-marker { display: none; }
@@ -247,54 +370,63 @@
     border-bottom: 1.5px solid currentColor;
     transform: rotate(45deg) translateY(-2px);
     flex: none;
+    transition: transform .2s ease;
   }
   details[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
-  details p {
-    margin: 0;
-    padding: 0 28px 18px 0;
-    color: var(--soft);
-    max-width: 40rem;
-  }
+  details p { margin: 0; padding: 0 28px 16px 0; color: var(--soft); max-width: 40rem; }
   .final {
-    background: var(--dark);
-    color: var(--dark-text);
+    background:
+      radial-gradient(520px 220px at 0% 100%, rgba(166, 124, 82, 0.22), transparent 70%),
+      var(--navy-2);
+    color: var(--cream);
     padding: 64px 0;
   }
-  .final h2 { margin-bottom: 10px; }
-  .final p { margin: 0 0 22px; color: var(--dark-soft); max-width: 28rem; }
-  .final .btn { background: var(--bg); color: var(--ink); }
+  .final h2 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .final p { margin: 0 0 22px; color: var(--cream-soft); max-width: 28rem; }
+  .final .btn { background: var(--cream); color: var(--navy); }
   .final .btn:hover { background: #fff; }
-  .final .btn:focus-visible { outline-color: #f4f3ef; }
+  .final a:focus-visible { outline-color: var(--cream); }
   footer {
-    padding: 36px 0 48px;
-    color: var(--soft);
+    background: var(--navy);
+    color: var(--cream-soft);
+    padding: 32px 0 44px;
     font-size: 0.9rem;
   }
-  footer .mark { display: inline-block; margin-bottom: 10px; }
-  footer p { margin: 0 0 8px; max-width: 38rem; }
-  footer a { color: var(--ink); }
-  .legal { margin-top: 16px; font-size: 0.82rem; }
-
-  @media (min-width: 800px) {
-    .wrap { width: min(1040px, calc(100% - 80px)); }
-    .hero { padding: 72px 0 96px; }
-    .sub { font-size: 1.2rem; }
+  footer .mark { color: var(--cream); display: inline-block; margin-bottom: 10px; }
+  footer .mark .pro { color: #d7c4a4; }
+  footer p { margin: 0 0 8px; max-width: 40rem; }
+  footer a { color: var(--cream); }
+  .legal { margin-top: 14px; font-size: 0.82rem; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+  @media (min-width: 900px) {
+    .wrap { width: min(1080px, calc(100% - 80px)); }
+    .hero { padding: 36px 0 72px; }
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.9fr);
+      gap: 56px;
+    }
+    .sub { font-size: 1.15rem; }
     .section { padding: 88px 0; }
-    .steps {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .price-card {
+      grid-template-columns: minmax(240px, 0.85fr) 1.15fr;
+      gap: 48px;
+      align-items: center;
+      padding: 36px 40px;
     }
-    .steps li {
-      border-top: 1px solid var(--line);
-      padding: 20px 0 0;
-    }
-    .steps li:first-child { border-top: 1px solid var(--line); padding-top: 20px; }
-    .price-grid {
-      grid-template-columns: minmax(240px, 0.8fr) 1.2fr;
-      gap: 64px;
-      align-items: end;
-    }
-    .final { padding: 88px 0; }
+    .final { padding: 96px 0; }
   }
 </style>
 </head>
@@ -302,37 +434,80 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="mark" href="#top">ExpatTax.pro</a>
+    <a class="mark" href="#top">ExpatTax<span class="pro">.pro</span></a>
     <a class="btn" href="https://expattax.pro/sign-up">Start free</a>
   </div>
 </header>
 <main id="main">
   <section class="hero" id="top">
-    <div class="wrap">
-      <h1>Live abroad? We'll file your US taxes.</h1>
-      <p class="sub">We specialize in US taxes for Americans abroad. Your 1040, Foreign Earned Income Exclusion, and FBAR. See your price in about 2 minutes. Pay only when you're ready to file.</p>
-      <a class="btn" href="https://expattax.pro/sign-up">Start free</a>
-      <p class="fine">No credit card. You pay when you approve the return.</p>
-      <p class="trust">IRS-authorized e-file. Documents are encrypted in transit and at rest.</p>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">US citizens living abroad</p>
+        <h1>Live abroad?<br>We'll file your <em>US taxes.</em></h1>
+        <p class="sub">We specialize in US taxes for Americans abroad. Your 1040, Foreign Earned Income Exclusion, and FBAR. See your price in about 2 minutes. Pay only when you're ready to file.</p>
+        <a class="btn" href="https://expattax.pro/sign-up">Start free</a>
+        <p class="fine">No credit card. You pay when you approve the return.</p>
+        <p class="trust">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span>IRS-authorized e-file. Documents are encrypted in transit and at rest.</span>
+        </p>
+      </div>
+      <figure class="hero-visual">
+        <div class="frame">
+          <img
+            src="img/hero-760.webp"
+            srcset="img/hero-760.webp 760w, img/hero-1100.webp 1100w"
+            sizes="(max-width: 900px) calc(100vw - 40px), 480px"
+            width="1100"
+            height="719"
+            alt="Alfama and the Tagus River in Lisbon, seen from the castle hill"
+            fetchpriority="high"
+            decoding="async">
+        </div>
+        <aside class="file-card" aria-label="Sample of a filed expat return. Not a customer record.">
+          <p class="sample">Sample</p>
+          <p class="card-title">Return filed</p>
+          <dl class="rows">
+            <div><dt>1040</dt><dd>Included</dd></div>
+            <div><dt>Form 2555</dt><dd>Included</dd></div>
+            <div><dt>E-file</dt><dd>When you approve</dd></div>
+          </dl>
+        </aside>
+      </figure>
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-title">
+  <section class="section steps-sec" id="how" aria-labelledby="how-title">
     <div class="wrap">
-      <h2 id="how-title">How it works</h2>
+      <h2 class="sec" id="how-title">How it works</h2>
       <ol class="steps">
         <li>
-          <p class="num">01</p>
+          <div class="step-top">
+            <span class="num">01</span>
+            <span class="step-ico" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </span>
+          </div>
           <h3>Tell us your situation</h3>
           <p>Answer a few questions and see your price. About 2 minutes.</p>
         </li>
         <li>
-          <p class="num">02</p>
+          <div class="step-top">
+            <span class="num">02</span>
+            <span class="step-ico" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M12 16V6M8 10l4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
           <h3>Upload your documents</h3>
           <p>Send them through the encrypted portal. We cross-check your IRS transcript.</p>
         </li>
         <li>
-          <p class="num">03</p>
+          <div class="step-top">
+            <span class="num">03</span>
+            <span class="step-ico" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3.5V8h4.5M9 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </div>
           <h3>We file</h3>
           <p>An expat-specialized preparer builds your return, walks through it with you, and e-files it with the IRS. You pay only when you approve.</p>
         </li>
@@ -340,20 +515,32 @@
     </div>
   </section>
 
-  <section class="section" id="price" aria-labelledby="price-title">
+  <section class="section band" id="price" aria-labelledby="price-title">
     <div class="wrap">
-      <h2 id="price-title">What's included</h2>
-      <div class="price-grid">
+      <h2 class="sec" id="price-title">What's included</h2>
+      <div class="price-card">
         <div>
           <p class="kicker">Expat return</p>
-          <p class="amount"><span>$</span>249</p>
+          <p class="amount">$249</p>
           <p class="price-lead">Federal 1040 and Form 2555, the Foreign Earned Income Exclusion.</p>
         </div>
         <ul class="included">
-          <li>Federal 1040</li>
-          <li>Foreign Earned Income Exclusion <span class="nowrap">(Form 2555)</span></li>
-          <li>A walkthrough of your return before you file</li>
-          <li>E-file, and questions after you file</li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 12.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Federal 1040</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 12.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Foreign Earned Income Exclusion <span class="nowrap">(Form 2555)</span></span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 12.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>A walkthrough of your return before you file</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 12.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>E-file, and questions after you file</span>
+          </li>
         </ul>
       </div>
       <p class="extras">From the current rate card: federal 1040 is $199 and Form 2555 is $50. FBAR filing is $49, plus $10 per account. A state return is $50.</p>
@@ -363,7 +550,7 @@
   <section class="section" id="reviews" aria-labelledby="reviews-title">
     <div class="wrap">
       <p class="kicker">Placeholder</p>
-      <h2 id="reviews-title">Client reviews</h2>
+      <h2 class="sec" id="reviews-title">Client reviews</h2>
       <div class="review-slot">
         <p>Real client reviews will go here. This page does not show quotes, ratings, or customer counts until they are real.</p>
       </div>
@@ -372,7 +559,7 @@
 
   <section class="section" id="questions" aria-labelledby="faq-title">
     <div class="wrap">
-      <h2 id="faq-title">Questions</h2>
+      <h2 class="sec" id="faq-title">Questions</h2>
       <div class="faqs">
         <details>
           <summary>Do I have to file if I live abroad?</summary>
@@ -404,12 +591,13 @@
 </main>
 <footer>
   <div class="wrap">
-    <a class="mark" href="#top">ExpatTax.pro</a>
+    <a class="mark" href="#top">ExpatTax<span class="pro">.pro</span></a>
     <p>US tax preparation for Americans living abroad.</p>
     <p><a href="mailto:info@expattax.pro">info@expattax.pro</a></p>
     <p>Headquarters in San José, Costa Rica.</p>
     <p>ExpatTax Pro is not a CPA firm. It is an IRS-authorized ERO.</p>
     <p class="legal">FinStack Systems LLC, Series 2. A concept page. Start free opens sign-up on expattax.pro. This is general information, not tax advice.</p>
+    <p class="legal">Lisbon photograph by <a href="https://commons.wikimedia.org/wiki/File:Lisbon_Alfama_Sao_Vicente_Pantheon_from_Sao_Jorge_Castle,_20250604_1714_9404.jpg">Jakub Hałun</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>.</p>
   </div>
 </footer>
 </body>

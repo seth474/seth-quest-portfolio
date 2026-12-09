@@ -8,7 +8,8 @@ const vercel = fs.readFileSync(path.join(__dirname, '..', 'vercel.json'), 'utf8'
 
 test('expattax concept is a noindex page with one offer and one button label', () => {
   assert.match(html, /<meta name="robots" content="noindex">/);
-  assert.match(html, /Live abroad\? We'll file your US taxes\./);
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(text, /Live abroad\? We'll file your US taxes\./);
   assert.match(html, /We specialize in US taxes for Americans abroad/);
   assert.match(html, /\$249/);
   assert.match(html, /\$199/);
