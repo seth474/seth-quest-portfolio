@@ -308,7 +308,10 @@ function measureBulletSlot() {
 }
 /* Per-step media: set process.update to a single { type: 'photo'|'video', src, alt?, poster? }
    field when a new shot is ready. If update is missing, the first video or photo in
-   artifacts is used. If neither exists, a same-size placeholder is shown. */
+   artifacts is used. If neither exists, a same-size placeholder is shown.
+   Paint step photos (media/proof/p08-paint-booth-wide.webp and
+   p08-paint-booth-wheel.webp) were supplied by Seth as real TruckHouse booth shots.
+   They have no public source URL. */
 function stepUpdate(p) {
   if (p && p.update && p.update.src) {
     const u = p.update;
