@@ -39,8 +39,8 @@ test('expattax concept is a noindex page with one offer and one button label', (
   assert.match(html, /text-wrap:\s*balance/);
   assert.match(html, /text-wrap:\s*pretty/);
   assert.match(html, /href="\/demos\/expattax\/dashboard\/"/);
-  assert.match(html, /Andrés Góngora/);
-  assert.match(html, /https:\/\/www\.pexels\.com\/photo\/white-clouds-over-the-arenal-volcano-13068955\//);
+  assert.match(html, /Tomáš Malík/);
+  assert.match(html, /https:\/\/www\.pexels\.com\/photo\/view-of-the-nauyaca-waterfalls-costa-rica-24778644\//);
   assert.match(html, /Placeholder/);
   assert.match(html, /Real client reviews will go here/);
   assert.match(vercel, /\/demos\/expattax/);
