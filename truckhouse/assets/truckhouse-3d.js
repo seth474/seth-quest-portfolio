@@ -782,7 +782,7 @@ export class TruckStage {
   // show through the body, then the painted truck. Camera stays put.
   setBuild(step, { yawExtra = 0, paint, present = false, cab = 'crew', engine = 'diesel', options = {} } = {}) {
     if (!this.model) return;
-    const s = present ? 8 : Math.max(1, Math.min(24, step | 0));
+    const s = Math.max(1, Math.min(24, (present ? 1 : step) | 0));
     this._yawExtra = yawExtra || 0;
     this._buildPresent = !!present;
     this._buildStep = s;
@@ -795,7 +795,7 @@ export class TruckStage {
   }
 
   _applyBuildCamera() {
-    const t = this._buildPresent ? 0.34 : (Math.max(1, this._buildStep) - 1) / 23;
+    const t = (Math.max(1, this._buildStep) - 1) / 23;
     const yaw = -0.72 + t * 1.15 + (this._yawExtra || 0);
     const elev = 0.155 + Math.sin(t * Math.PI) * 0.04;
     const portrait = this.size.h > this.size.w + 40;
@@ -837,13 +837,7 @@ export class TruckStage {
     let catMax = { interior: 0, systems: 0, accessory: 0 };
     let houseOn = false;
 
-    if (present) {
-      builtUpTo = 8;
-      finish = 'carbon';
-      xray = 0.05;
-      houseOn = true;
-      catMax = { interior: 0, systems: 0, accessory: 0 };
-    } else if (s <= 2) {
+    if (s <= 2) {
       // Wheels are tagged process 2, so the purchased truck stays whole.
       // Step 2 adds the subframe and shocks (structure).
       builtUpTo = 2;

@@ -1,5 +1,5 @@
 // TruckHouse client build page, version 5.
-// Welcome gate, compact header, step ticks, previous/next step buttons,
+// Welcome gate, compact header, step ticks with previous/next arrows,
 // full-screen process modal, and the orange timeline.
 // Renders from build.json. Plain JavaScript. Prepared by Seth Quest.
 
@@ -354,8 +354,12 @@ function tracker() {
     return `<button type="button" class="${cls.join(' ')}" data-jump="${p.id}" ${p.id === viewed ? 'aria-current="step"' : ''} aria-label="${esc(label)}"><span class="tick-bar"></span><span class="tick-n">${pad2(p.id)}</span>${locked ? LOCK_ICON : ''}</button>`;
   }).join('');
   const stepLabel = viewed ? 'Showing step ' + viewed + '.' : 'Steps.';
-  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}"><span class="wordmark-line">TRUCK</span><span class="wordmark-line">HOUSE</span></a><p class="build-title"><span class="build-who">Matt's build</span><span class="build-no">No. <span class="build-num">${esc(App.data.buildNumber)}</span></span></p></div><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav></header>`;
+  const atStart = !viewed || viewed <= 1;
+  const atEnd = viewed >= 24;
+  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}"><span class="wordmark-line">TRUCK</span><span class="wordmark-line">HOUSE</span></a><p class="build-title"><span class="build-who">Matt's build</span><span class="build-no">No. <span class="build-num">${esc(App.data.buildNumber)}</span></span></p></div><div class="tick-row"><button type="button" class="tick-arrow tick-arrow--prev${atStart ? ' is-reserved' : ''}" id="tick-prev" data-step-dir="-1" aria-label="Previous step"${atStart ? ' aria-hidden="true" tabindex="-1"' : ''}>${TICK_ARROW_PREV}</button><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav><button type="button" class="tick-arrow tick-arrow--next" id="tick-next" data-step-dir="1" aria-label="Next step"${atEnd ? ' disabled aria-disabled="true"' : ''}>${TICK_ARROW_NEXT}</button></div></header>`;
 }
+const TICK_ARROW_PREV = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TICK_ARROW_NEXT = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function foot() {
   return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('timeline')}">The timeline</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
 }
@@ -422,10 +426,6 @@ function renderHome() {
         <h2 id="step-title">${esc(first.title)}</h2>
         <p class="step-desc" id="step-desc">${esc(stepSummary(first))}</p>
         <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
-        <div class="step-nav" id="step-nav">
-          <button type="button" class="step-nav-btn" id="step-prev" data-step-dir="-1" disabled>Previous step</button>
-          <button type="button" class="step-nav-btn" id="step-next" data-step-dir="1">Next step</button>
-        </div>
       </div>
     </div>
   </section>
@@ -557,7 +557,7 @@ function prepareGateAnim() {
   });
 }
 function renderGate() {
-  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 class="gate-hello" id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-step">${(App.d && App.d.current && App.d.current.id) || 1}</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
+  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 class="gate-hello" id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-step">1</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
 }
 
 function processMediaBlocks(p) {
@@ -841,7 +841,7 @@ function applyBuildStep(step) {
   stage.autoRotate = false;
   stage.onHotspots = null;
   stage.hotspotList = null;
-  stage.setBuild(welcome ? 8 : step, {
+  stage.setBuild(welcome ? 1 : step, {
     present: welcome,
     yawExtra: yawExtra(),
     paint: cfg.paint,
@@ -875,7 +875,9 @@ function paintStep(step) {
   const nav = document.querySelector('.ticks');
   const current = document.querySelector('.tick--view');
   if (current && nav && nav.scrollWidth > nav.clientWidth + 8) {
-    nav.scrollLeft = current.offsetLeft - nav.clientWidth / 2 + current.clientWidth / 2;
+    const navLeft = nav.getBoundingClientRect().left;
+    const tickLeft = current.getBoundingClientRect().left;
+    nav.scrollLeft += tickLeft - navLeft - nav.clientWidth / 2 + current.clientWidth / 2;
   }
   applyBuildStep(step);
   updateStepNav(step);
@@ -887,21 +889,24 @@ function paintStep(step) {
   }
 }
 function updateStepNav(step) {
-  const prev = document.getElementById('step-prev');
-  const next = document.getElementById('step-next');
-  if (!prev || !next) return;
+  const prev = document.getElementById('tick-prev');
+  const next = document.getElementById('tick-next');
   const atStart = step <= 1;
   const atEnd = step >= 24;
-  prev.disabled = atStart;
-  prev.setAttribute('aria-disabled', atStart ? 'true' : 'false');
-  next.disabled = false;
-  next.removeAttribute('aria-disabled');
-  if (atEnd) {
-    next.textContent = 'See the timeline';
-    next.dataset.stepDir = 'timeline';
-  } else {
-    next.textContent = 'Next step';
-    next.dataset.stepDir = '1';
+  if (prev) {
+    prev.classList.toggle('is-reserved', atStart);
+    if (atStart) {
+      prev.setAttribute('aria-hidden', 'true');
+      prev.tabIndex = -1;
+    } else {
+      prev.removeAttribute('aria-hidden');
+      prev.tabIndex = 0;
+    }
+  }
+  if (next) {
+    next.disabled = atEnd;
+    if (atEnd) next.setAttribute('aria-disabled', 'true');
+    else next.removeAttribute('aria-disabled');
   }
 }
 function goStep(dir) {
@@ -1122,7 +1127,9 @@ function centerHere() {
   const here = document.querySelector('.tick--view');
   const nav = document.querySelector('.ticks');
   if (!here || !nav || nav.scrollWidth <= nav.clientWidth + 8) return;
-  nav.scrollLeft = here.offsetLeft - nav.clientWidth / 2 + here.clientWidth / 2;
+  const navLeft = nav.getBoundingClientRect().left;
+  const tickLeft = here.getBoundingClientRect().left;
+  nav.scrollLeft += tickLeft - navLeft - nav.clientWidth / 2 + here.clientWidth / 2;
 }
 
 async function ensureStage() {
@@ -1214,8 +1221,14 @@ function onClick(e) {
     return;
   }
   const stepBtn = e.target.closest('[data-step-dir]');
-  if (stepBtn) {
-    goStep(stepBtn.dataset.stepDir);
+  if (stepBtn && !stepBtn.disabled && !stepBtn.classList.contains('is-reserved')) {
+    const dir = Number(stepBtn.dataset.stepDir) || 0;
+    if (parseRoute().name !== 'home') {
+      const next = Math.max(1, Math.min(24, (App.viewStep || 1) + dir));
+      history.pushState(null, '', ROOT + '/#step-' + next);
+      render();
+      requestAnimationFrame(() => jumpToStep(next));
+    } else goStep(dir);
     return;
   }
   const jump = e.target.closest('[data-jump]');
