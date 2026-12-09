@@ -310,8 +310,11 @@ function measureBulletSlot() {
    field when a new shot is ready. If update is missing, the first video or photo in
    artifacts is used. If neither exists, a same-size placeholder is shown.
    Paint step photos (media/proof/p08-paint-booth-wide.webp and
-   p08-paint-booth-wheel.webp) were supplied by Seth as real TruckHouse booth shots.
-   They have no public source URL. */
+   p08-paint-booth-wheel.webp), the foam stack (p03-foam-core-stack.webp),
+   the vacuum-infusion panel (p06-vacuum-infusion.webp, Autodesk logo cropped
+   off the bottom), and the raw shell interior (p07-raw-shell-interior.webp)
+   were supplied by Seth as real TruckHouse shop photos. They have no public
+   source URL. */
 function stepUpdate(p) {
   if (p && p.update && p.update.src) {
     const u = p.update;
@@ -747,7 +750,10 @@ function openPop(kind, id) {
       ? `<figure class="ms-figure"><img src="${esc(M(shot))}" alt="Placeholder image for milestone ${n}."><span class="ph-tag">PLACEHOLDER</span></figure>`
       : `<div class="ms-figure" role="img" aria-label="Placeholder image"><span>PLACEHOLDER</span></div>`;
     const title = n === 1 ? 'Shell complete' : (p ? p.title : 'Milestone ' + n);
-    html = popShell(`${fig}<p class="kicker">Milestone ${n}</p><h2 id="pop-title">${esc(title)}</h2><p class="pop-status">${p ? esc(statusWord(p.eff)) : ''}</p><p class="craft">${esc(text)}</p>`, 'tl-pop--milestone');
+    // Shell-complete photo supplied by Seth (no public URL): the raw carbon interior.
+    const shellFig = '<section class="pop-media" aria-label="Photo or video update"><div class="step-media-frame"><img src="' + esc(M('media/proof/p07-raw-shell-interior.webp')) + '" alt="Unpainted carbon fiber interior of a TruckHouse camper shell in the shop"></div></section>';
+    const milestoneFig = n === 1 ? shellFig : fig;
+    html = popShell(`${milestoneFig}<p class="kicker">Milestone ${n}</p><h2 id="pop-title">${esc(title)}</h2><p class="pop-status">${p ? esc(statusWord(p.eff)) : ''}</p><p class="craft">${esc(text)}</p>`, 'tl-pop--milestone');
   } else if (kind === 'meet') {
     const m = MEETUPS.find((x) => String(x.at) === String(id));
     if (!m) return;
