@@ -16,7 +16,7 @@ Do not add a second avatar, a business-entity offer, or a question that asks peo
 
 **CTA button:** Sign Up
 
-**Visual:** Arenal volcano and Lake Arenal in Costa Rica, clouds over the cone, forest at the shore, no people. A cream card sits in the lower left of the photo and reads "Return filed," with 1040 and Form 2555 underneath. No badges, no globe, no rocket.
+**Visual:** Nauyaca Waterfalls in Costa Rica in bright daylight: a white cascade into a turquoise pool, jungle on both sides, no people. A cream card sits in the lower left of the photo and reads "Return filed," with 1040 and Form 2555 underneath. No badges, no globe, no rocket.
 
 ## Variant 2
 
