@@ -358,8 +358,8 @@ function tracker() {
   const atEnd = viewed >= 24;
   return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}"><span class="wordmark-line">TRUCK</span><span class="wordmark-line">HOUSE</span></a><p class="build-title"><span class="build-who">Matt's build</span><span class="build-no">No. <span class="build-num">${esc(App.data.buildNumber)}</span></span></p></div><div class="tick-row"><button type="button" class="tick-arrow tick-arrow--prev${atStart ? ' is-reserved' : ''}" id="tick-prev" data-step-dir="-1" aria-label="Previous step"${atStart ? ' aria-hidden="true" tabindex="-1"' : ''}>${TICK_ARROW_PREV}</button><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav><button type="button" class="tick-arrow tick-arrow--next" id="tick-next" data-step-dir="1" aria-label="Next step"${atEnd ? ' disabled aria-disabled="true"' : ''}>${TICK_ARROW_NEXT}</button></div></header>`;
 }
-const TICK_ARROW_PREV = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const TICK_ARROW_NEXT = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TICK_ARROW_PREV = '<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TICK_ARROW_NEXT = '<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function foot() {
   return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('timeline')}">The timeline</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
 }
@@ -422,10 +422,10 @@ function renderHome() {
         <p class="hero-hint">Drag to turn</p>
       </div>
       <div class="step-panel" id="step-panel">
-        <div class="step-media" id="step-media">${stepMediaHtml(first)}</div>
         <h2 id="step-title">${esc(first.title)}</h2>
         <p class="step-desc" id="step-desc">${esc(stepSummary(first))}</p>
         <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
+        <div class="step-media" id="step-media">${stepMediaHtml(first)}</div>
       </div>
     </div>
   </section>
