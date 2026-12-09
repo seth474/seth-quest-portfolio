@@ -831,7 +831,25 @@
    "flags": [
     "ASSUMPTION"
    ],
+   "update": {
+    "type": "photo",
+    "src": "media/proof/p08-paint-booth-wide.webp",
+    "alt": "TruckHouse camper shell being painted in the paint booth",
+    "caption": "TruckHouse camper shell being painted in the paint booth."
+   },
    "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p08-paint-booth-wide.webp",
+     "alt": "TruckHouse camper shell being painted in the paint booth",
+     "caption": "A painter on a ladder spraying the TruckHouse shell in the booth."
+    },
+    {
+     "type": "photo",
+     "src": "media/proof/p08-paint-booth-wheel.webp",
+     "alt": "TruckHouse camper shell being painted in the paint booth",
+     "caption": "A painter spraying the wheel-well area of the TruckHouse shell."
+    },
     {
      "type": "photo",
      "src": "media/ribbon/p08.webp",

@@ -124,11 +124,18 @@ const PROCESS_PLACEHOLDERS = {
   23: { video: 'Video of quality-control testing on the finished systems.', photos: ['A systems test on the shop floor.', 'The QC ledger at sign-off.'] },
   24: { video: 'Video of the handover walkthrough on delivery day.', photos: ['Final inspection and polish inside the cabin.', 'The finished truck, ready to leave the shop.'] },
 };
+// Two real TruckHouse BCRs parked together. Official homepage photo.
+// Source: https://www.truckhouse.co/ (Instagram could not be fetched).
+// Image: https://static.wixstatic.com/media/8c90fe_39daaa662e584fd499aa2b88836dbc26~mv2.jpg
+const MEETUP_PHOTO = {
+  src: 'media/meetup/truckhouse-two-bcrs.webp',
+  alt: 'Two TruckHouse BCR campers parked side by side on a beach.',
+};
 const MEETUPS = [
-  { at: 3, name: 'Owner Demo Day', text: 'Placeholder. Owner Demo Day is a meetup for owners. Details are not set.' },
-  { at: 9, name: 'Build Camp Weekend', text: 'Placeholder. Build Camp Weekend is a meetup for owners. Details are not set.' },
-  { at: 15, name: 'Owner Gathering', text: 'Placeholder. Owner Gathering is a meetup for owners. Details are not set.' },
-  { at: 21, name: 'Camping Trip', text: 'Placeholder. Camping Trip is a meetup for owners. Details are not set.' },
+  { at: 3, name: 'Owner Demo Day', text: 'Owner Demo Day is a meetup for owners.' },
+  { at: 9, name: 'Build Camp Weekend', text: 'Build Camp Weekend is a meetup for owners.' },
+  { at: 15, name: 'Owner Gathering', text: 'Owner Gathering is a meetup for owners.' },
+  { at: 21, name: 'Camping Trip', text: 'Camping Trip is a meetup for owners.' },
 ];
 
 const App = {
@@ -301,7 +308,10 @@ function measureBulletSlot() {
 }
 /* Per-step media: set process.update to a single { type: 'photo'|'video', src, alt?, poster? }
    field when a new shot is ready. If update is missing, the first video or photo in
-   artifacts is used. If neither exists, a same-size placeholder is shown. */
+   artifacts is used. If neither exists, a same-size placeholder is shown.
+   Paint step photos (media/proof/p08-paint-booth-wide.webp and
+   p08-paint-booth-wheel.webp) were supplied by Seth as real TruckHouse booth shots.
+   They have no public source URL. */
 function stepUpdate(p) {
   if (p && p.update && p.update.src) {
     const u = p.update;
@@ -758,7 +768,7 @@ function openPop(kind, id) {
   } else if (kind === 'meet') {
     const m = MEETUPS.find((x) => String(x.at) === String(id));
     if (!m) return;
-    html = popShell(`<p class="kicker">Placeholder</p><h2 id="pop-title">${esc(m.name)}</h2><p class="craft">${esc(m.text)}</p>`);
+    html = popShell(`<p class="kicker">Meetup</p><h2 id="pop-title">${esc(m.name)}</h2><p class="craft">${esc(m.text)}</p><section class="pop-media" aria-label="Photo or video update"><div class="step-media-frame"><img src="${esc(M(MEETUP_PHOTO.src))}" alt="${esc(MEETUP_PHOTO.alt)}"></div></section>`);
   }
   if (!html) return;
   bindPopKeys();
