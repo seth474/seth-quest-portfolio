@@ -313,8 +313,10 @@ function measureBulletSlot() {
    p08-paint-booth-wheel.webp), the foam stack (p03-foam-core-stack.webp),
    the vacuum-infusion panel (p06-vacuum-infusion.webp, Autodesk logo cropped
    off the bottom), the raw shell interior (p07-raw-shell-interior.webp), and
-   the CNC mill (p04-cnc-aluminum.webp) were supplied by Seth as real TruckHouse
-   shop photos. They have no public source URL. */
+   the CNC mill (p04-cnc-aluminum.webp, lead on process 4) were supplied by Seth
+   as real TruckHouse shop photos. They have no public source URL. Process 3
+   leads with the CNC video of the number 67 (p04-etched-67.mp4); the foam
+   stack is the next photo on that step. */
 function stepUpdate(p) {
   if (p && p.update && p.update.src) {
     const u = p.update;

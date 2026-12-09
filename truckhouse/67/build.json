@@ -514,12 +514,20 @@
     "INFERRED"
    ],
    "update": {
-    "type": "photo",
-    "src": "media/proof/p03-foam-core-stack.webp",
-    "alt": "CNC-cut foam core panels stacked in the TruckHouse shop",
-    "caption": "CNC-cut foam core panels stacked in the TruckHouse shop."
+    "type": "video",
+    "src": "media/proof/p04-etched-67.mp4",
+    "poster": "media/proof/p04-etched-67.webp",
+    "alt": "A CNC spindle engraves the number 67 into a pale foam panel.",
+    "caption": "A CNC spindle machines the number 67 into a foam panel."
    },
    "artifacts": [
+    {
+     "type": "video",
+     "src": "media/proof/p04-etched-67.mp4",
+     "poster": "media/proof/p04-etched-67.webp",
+     "alt": "A CNC spindle engraves the number 67 into a pale foam panel.",
+     "caption": "A CNC spindle machines the number 67 into a foam panel."
+    },
     {
      "type": "photo",
      "src": "media/proof/p03-foam-core-stack.webp",
@@ -603,15 +611,6 @@
      "src": "media/proof/p04-cnc-aluminum.webp",
      "alt": "CNC mill cutting an aluminum part for the camper",
      "caption": "CNC mill cutting an aluminum part for the camper."
-    },
-    {
-     "type": "video",
-     "src": "media/proof/p04-etched-67.mp4",
-     "poster": "media/proof/p04-etched-67.webp",
-     "alt": "A CNC spindle engraves the number 67 into a pale foam panel.",
-     "caption": "Demo concept: a CNC etching the build number into a panel.",
-     "label": "Demo concept: etched build number.",
-     "sample": true
     },
     {
      "type": "photo",
@@ -3205,7 +3204,7 @@
   },
   {
    "id": "etched-67",
-   "where": "Process 4",
+   "where": "Process 3",
    "file": "media/proof/p04-etched-67.mp4",
    "label": "Demo concept: etched build number. Placeholder video.",
    "status": "Requested demo concept; not confirmed in the Autodesk tour",
