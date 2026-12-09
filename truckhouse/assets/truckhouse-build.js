@@ -1,5 +1,5 @@
 // TruckHouse client build page, version 5.
-// Welcome gate, compact header, step ticks, previous/next step buttons,
+// Welcome gate, compact header, step ticks with previous/next arrows,
 // full-screen process modal, and the orange timeline.
 // Renders from build.json. Plain JavaScript. Prepared by Seth Quest.
 
@@ -265,6 +265,58 @@ function stepBullets(p) {
 function stepBulletHtml(p) {
   return stepBullets(p).map((b) => `<li>${esc(b)}</li>`).join('');
 }
+/* Per-step media: set process.update to a single { type: 'photo'|'video', src, alt?, poster? }
+   field when a new shot is ready. If update is missing, the first video or photo in
+   artifacts is used. If neither exists, a same-size placeholder is shown. */
+function stepUpdate(p) {
+  if (p && p.update && p.update.src) {
+    const u = p.update;
+    return {
+      type: u.type === 'video' ? 'video' : 'photo',
+      src: u.src,
+      poster: u.poster,
+      alt: u.alt || u.caption || p.title,
+      caption: u.caption || u.alt || p.title,
+      sample: !!u.sample,
+    };
+  }
+  const arts = (p && p.artifacts) || [];
+  const video = arts.find((a) => a.type === 'video' && a.src);
+  if (video) {
+    return {
+      type: 'video',
+      src: video.src,
+      poster: video.poster,
+      alt: video.alt || video.caption || (p && p.title) || 'Process video',
+      caption: video.caption || video.alt || (p && p.title),
+      sample: !!video.sample,
+    };
+  }
+  const photo = arts.find((a) => (a.type === 'photo' || !a.type) && a.src);
+  if (photo) {
+    return {
+      type: 'photo',
+      src: photo.src,
+      alt: photo.alt || photo.caption || (p && p.title) || 'Process photo',
+      caption: photo.caption || photo.alt || (p && p.title),
+      sample: !!photo.sample,
+    };
+  }
+  return null;
+}
+const MEDIA_PLACEHOLDER_LABEL = 'Photo or video update coming';
+const MEDIA_PLACEHOLDER_ICON = '<svg class="step-media-icon" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="25" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M28 12l3.2-5h7.6L42 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 22l12 7-12 7v-14z" fill="currentColor"/></svg>';
+function stepMediaHtml(p) {
+  const u = stepUpdate(p);
+  if (u && u.type === 'video' && u.src) {
+    const poster = u.poster ? ` poster="${esc(M(u.poster))}"` : '';
+    return `<div class="step-media-frame"><video controls preload="metadata" src="${esc(M(u.src))}"${poster} playsinline></video></div>`;
+  }
+  if (u && u.src) {
+    return `<div class="step-media-frame"><img src="${esc(M(u.src))}" alt="${esc(u.alt)}"></div>`;
+  }
+  return `<div class="step-media-frame step-media-frame--placeholder" role="img" aria-label="${MEDIA_PLACEHOLDER_LABEL}">${MEDIA_PLACEHOLDER_ICON}<span class="step-media-label">${MEDIA_PLACEHOLDER_LABEL}</span></div>`;
+}
 function stepDone(p) { return !!(p && p.eff === 'complete'); }
 function buildAtNow() { return App.d.delivered ? 24 : App.d.current.id; }
 const SOURCE_LABEL = {
@@ -302,8 +354,12 @@ function tracker() {
     return `<button type="button" class="${cls.join(' ')}" data-jump="${p.id}" ${p.id === viewed ? 'aria-current="step"' : ''} aria-label="${esc(label)}"><span class="tick-bar"></span><span class="tick-n">${pad2(p.id)}</span>${locked ? LOCK_ICON : ''}</button>`;
   }).join('');
   const stepLabel = viewed ? 'Showing step ' + viewed + '.' : 'Steps.';
-  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}"><span class="wordmark-line">TRUCK</span><span class="wordmark-line">HOUSE</span></a><p class="build-title"><span class="build-who">Matt's build</span><span class="build-no">No. <span class="build-num">${esc(App.data.buildNumber)}</span></span></p></div><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav></header>`;
+  const atStart = !viewed || viewed <= 1;
+  const atEnd = viewed >= 24;
+  return `<header class="topbar"><div class="topbar-row"><a class="wordmark" href="${homeUrl()}"><span class="wordmark-line">TRUCK</span><span class="wordmark-line">HOUSE</span></a><p class="build-title"><span class="build-who">Matt's build</span><span class="build-no">No. <span class="build-num">${esc(App.data.buildNumber)}</span></span></p></div><div class="tick-row"><button type="button" class="tick-arrow tick-arrow--prev${atStart ? ' is-reserved' : ''}" id="tick-prev" data-step-dir="-1" aria-label="Previous step"${atStart ? ' aria-hidden="true" tabindex="-1"' : ''}>${TICK_ARROW_PREV}</button><nav class="ticks" aria-label="${stepLabel}">${ticks}</nav><button type="button" class="tick-arrow tick-arrow--next" id="tick-next" data-step-dir="1" aria-label="Next step"${atEnd ? ' disabled aria-disabled="true"' : ''}>${TICK_ARROW_NEXT}</button></div></header>`;
 }
+const TICK_ARROW_PREV = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TICK_ARROW_NEXT = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function foot() {
   return `<footer class="byline"><nav class="foot"><a href="${ROOT}/#tour">Letter from the shop</a><a href="${ROOT}/#specification">Your specification</a><a href="${ROOT}/#materials">Studio</a><a href="${ROOT}/#letters">Earlier letters</a><a href="${ROOT}/email">Sample weekly email</a><a href="${homeUrl('timeline')}">The timeline</a></nav><p>Concept prepared by Seth Quest for TruckHouse. Sample build. Photos, names, the VIN, and dates are placeholders.</p></footer>`;
 }
@@ -366,16 +422,10 @@ function renderHome() {
         <p class="hero-hint">Drag to turn</p>
       </div>
       <div class="step-panel" id="step-panel">
-        <div class="step-copy">
-          <h2 id="step-title">${esc(first.title)}</h2>
-          <p class="step-desc" id="step-desc">${esc(stepSummary(first))}</p>
-          <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
-        </div>
-        <div class="step-nav" id="step-nav">
-          <button type="button" class="step-nav-btn" id="step-prev" data-step-dir="-1" disabled>Previous step</button>
-          <button type="button" class="step-nav-btn" id="step-next" data-step-dir="1">Next step</button>
-        </div>
-        <div id="step-video">${videoSlot(1)}</div>
+        <div class="step-media" id="step-media">${stepMediaHtml(first)}</div>
+        <h2 id="step-title">${esc(first.title)}</h2>
+        <p class="step-desc" id="step-desc">${esc(stepSummary(first))}</p>
+        <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
       </div>
     </div>
   </section>
@@ -507,7 +557,7 @@ function prepareGateAnim() {
   });
 }
 function renderGate() {
-  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 class="gate-hello" id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-step">${(App.d && App.d.current && App.d.current.id) || 1}</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
+  return `<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-hello"><div class="gate-card"><p class="wordmark">TRUCKHOUSE</p><h1 class="gate-hello" id="gate-hello">Welcome back, Matt</h1><p class="gate-sub">Build No. <span class="build-num">${esc(App.data.buildNumber)}</span></p><p class="gate-status">currently on step <span class="gate-step">1</span> in the process</p><form id="gate-form"><p class="gate-cta" id="gate-cta">view your build</p><label class="gate-label" for="gate-pass">Password</label><input id="gate-pass" type="password" name="password" autocomplete="off" aria-describedby="gate-cta gate-error"><button type="submit">Enter</button><p class="gate-error" id="gate-error" role="alert" hidden>Incorrect password</p></form></div></div>`;
 }
 
 function processMediaBlocks(p) {
@@ -549,14 +599,15 @@ function processMediaBlocks(p) {
       photoItems.push({ real: false, caption: 'A photo from process ' + pad2(p.id) + '.', alt: 'Placeholder photo' });
     }
   }
-  const photoHtml = photoItems.map((item) => {
+  const photoItemHtml = (item) => {
     if (item.real) {
       const tag = item.sample ? '<span class="ph-tag">Sample photo</span>' : '';
       return `<figure class="pop-photo">${tag}<img src="${esc(M(item.src))}" alt="${esc(item.alt)}"><figcaption class="note">${esc(item.caption)}</figcaption></figure>`;
     }
     return `<figure class="pop-photo pop-photo--placeholder"><div class="pop-photo-slot" role="img" aria-label="${esc(item.alt)}"><span class="ph-tag">PLACEHOLDER</span><span class="pop-photo-label">${esc(item.caption)}</span></div><figcaption class="note">${esc(item.caption)}</figcaption></figure>`;
-  }).join('');
-  return { videoHtml, photoHtml };
+  };
+  const photoHtml = photoItems.map(photoItemHtml).join('');
+  return { videoHtml, photoHtml, photoItems, photoItemHtml };
 }
 function popShell(inner, extraClass) {
   return `<button type="button" class="tl-backdrop" data-pop-close aria-label="Close"></button><div class="tl-pop${extraClass ? ' ' + extraClass : ''}" role="dialog" aria-modal="true" aria-labelledby="pop-title"><button type="button" class="pop-close" data-pop-close aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="tl-pop-body">${inner}</div></div>`;
@@ -597,7 +648,16 @@ function openPop(kind, id) {
     if (!p) return;
     const text = p.description || p.craftNote || p.title;
     const media = processMediaBlocks(p);
-    html = popShell(`<p class="kicker">Process ${pad2(p.id)}</p><h2 id="pop-title">${esc(p.title)}</h2><p class="pop-status">${esc(statusWord(p.eff))}</p><p class="craft">${esc(text)}</p><section class="pop-media" aria-label="Video">${media.videoHtml}</section><section class="pop-photos" aria-label="Photos"><h3 class="pop-photos-k">Photos</h3><div class="pop-photo-row">${media.photoHtml}</div></section>`, 'tl-pop--step');
+    const lead = stepUpdate(p);
+    const leadSrc = lead && lead.src ? M(lead.src) : '';
+    const extraPhotos = (media.photoItems || []).filter((item) => {
+      if (!item.real || !item.src) return false;
+      return M(item.src) !== leadSrc;
+    });
+    const photosSection = extraPhotos.length
+      ? `<section class="pop-photos" aria-label="More photos"><h3 class="pop-photos-k">More photos</h3><div class="pop-photo-row">${extraPhotos.map((item) => media.photoItemHtml(item)).join('')}</div></section>`
+      : '';
+    html = popShell(`<p class="kicker">Process ${pad2(p.id)}</p><h2 id="pop-title">${esc(p.title)}</h2><p class="pop-status">${esc(statusWord(p.eff))}</p><p class="craft">${esc(text)}</p><section class="pop-media" aria-label="Photo or video update">${stepMediaHtml(p)}</section>${photosSection}`, 'tl-pop--step');
   } else if (kind === 'ms') {
     const n = Number(id);
     const p = App.d.byId[n * 6];
@@ -781,7 +841,7 @@ function applyBuildStep(step) {
   stage.autoRotate = false;
   stage.onHotspots = null;
   stage.hotspotList = null;
-  stage.setBuild(welcome ? 8 : step, {
+  stage.setBuild(welcome ? 1 : step, {
     present: welcome,
     yawExtra: yawExtra(),
     paint: cfg.paint,
@@ -798,11 +858,11 @@ function paintStep(step) {
   const title = document.getElementById('step-title');
   const desc = document.getElementById('step-desc');
   const bullets = document.getElementById('step-bullets');
-  const video = document.getElementById('step-video');
+  const media = document.getElementById('step-media');
   if (title) title.textContent = proc.title;
   if (desc) desc.textContent = stepSummary(proc);
   if (bullets) bullets.innerHTML = stepBulletHtml(proc);
-  if (video) video.innerHTML = videoSlot(step);
+  if (media) media.innerHTML = stepMediaHtml(proc);
   document.querySelectorAll('.tick').forEach((el) => {
     const id = Number(el.dataset.jump);
     const on = id === step;
@@ -815,7 +875,9 @@ function paintStep(step) {
   const nav = document.querySelector('.ticks');
   const current = document.querySelector('.tick--view');
   if (current && nav && nav.scrollWidth > nav.clientWidth + 8) {
-    nav.scrollLeft = current.offsetLeft - nav.clientWidth / 2 + current.clientWidth / 2;
+    const navLeft = nav.getBoundingClientRect().left;
+    const tickLeft = current.getBoundingClientRect().left;
+    nav.scrollLeft += tickLeft - navLeft - nav.clientWidth / 2 + current.clientWidth / 2;
   }
   applyBuildStep(step);
   updateStepNav(step);
@@ -827,21 +889,24 @@ function paintStep(step) {
   }
 }
 function updateStepNav(step) {
-  const prev = document.getElementById('step-prev');
-  const next = document.getElementById('step-next');
-  if (!prev || !next) return;
+  const prev = document.getElementById('tick-prev');
+  const next = document.getElementById('tick-next');
   const atStart = step <= 1;
   const atEnd = step >= 24;
-  prev.disabled = atStart;
-  prev.setAttribute('aria-disabled', atStart ? 'true' : 'false');
-  next.disabled = false;
-  next.removeAttribute('aria-disabled');
-  if (atEnd) {
-    next.textContent = 'See the timeline';
-    next.dataset.stepDir = 'timeline';
-  } else {
-    next.textContent = 'Next step';
-    next.dataset.stepDir = '1';
+  if (prev) {
+    prev.classList.toggle('is-reserved', atStart);
+    if (atStart) {
+      prev.setAttribute('aria-hidden', 'true');
+      prev.tabIndex = -1;
+    } else {
+      prev.removeAttribute('aria-hidden');
+      prev.tabIndex = 0;
+    }
+  }
+  if (next) {
+    next.disabled = atEnd;
+    if (atEnd) next.setAttribute('aria-disabled', 'true');
+    else next.removeAttribute('aria-disabled');
   }
 }
 function goStep(dir) {
@@ -1062,7 +1127,9 @@ function centerHere() {
   const here = document.querySelector('.tick--view');
   const nav = document.querySelector('.ticks');
   if (!here || !nav || nav.scrollWidth <= nav.clientWidth + 8) return;
-  nav.scrollLeft = here.offsetLeft - nav.clientWidth / 2 + here.clientWidth / 2;
+  const navLeft = nav.getBoundingClientRect().left;
+  const tickLeft = here.getBoundingClientRect().left;
+  nav.scrollLeft += tickLeft - navLeft - nav.clientWidth / 2 + here.clientWidth / 2;
 }
 
 async function ensureStage() {
@@ -1154,8 +1221,14 @@ function onClick(e) {
     return;
   }
   const stepBtn = e.target.closest('[data-step-dir]');
-  if (stepBtn) {
-    goStep(stepBtn.dataset.stepDir);
+  if (stepBtn && !stepBtn.disabled && !stepBtn.classList.contains('is-reserved')) {
+    const dir = Number(stepBtn.dataset.stepDir) || 0;
+    if (parseRoute().name !== 'home') {
+      const next = Math.max(1, Math.min(24, (App.viewStep || 1) + dir));
+      history.pushState(null, '', ROOT + '/#step-' + next);
+      render();
+      requestAnimationFrame(() => jumpToStep(next));
+    } else goStep(dir);
     return;
   }
   const jump = e.target.closest('[data-jump]');
