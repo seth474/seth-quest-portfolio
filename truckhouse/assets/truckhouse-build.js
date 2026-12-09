@@ -265,6 +265,40 @@ function stepBullets(p) {
 function stepBulletHtml(p) {
   return stepBullets(p).map((b) => `<li>${esc(b)}</li>`).join('');
 }
+function measureBulletSlot() {
+  const list = document.getElementById('step-bullets');
+  const title = document.getElementById('step-title');
+  if (!list || !title || !App.d) return;
+  const listWidth = list.getBoundingClientRect().width;
+  const titleWidth = title.getBoundingClientRect().width;
+  if (listWidth < 8 || titleWidth < 8) return;
+  const probe = document.createElement('ul');
+  probe.className = 'step-bullets step-bullets--probe';
+  probe.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(probe);
+  probe.style.width = listWidth + 'px';
+  let maxBullets = 0;
+  App.d.procs.forEach((p) => {
+    probe.innerHTML = stepBulletHtml(p);
+    maxBullets = Math.max(maxBullets, probe.offsetHeight);
+  });
+  probe.remove();
+  const titleProbe = document.createElement('h2');
+  titleProbe.className = 'step-title step-title--probe';
+  titleProbe.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(titleProbe);
+  titleProbe.style.width = titleWidth + 'px';
+  let maxTitle = 0;
+  App.d.procs.forEach((p) => {
+    titleProbe.textContent = p.title || '';
+    maxTitle = Math.max(maxTitle, titleProbe.offsetHeight);
+  });
+  titleProbe.remove();
+  const line = parseFloat(getComputedStyle(title).lineHeight) || 0;
+  if (line) maxTitle = Math.max(maxTitle, Math.ceil(line * 2 + 4));
+  document.documentElement.style.setProperty('--step-bullets-min', Math.ceil(maxBullets) + 'px');
+  document.documentElement.style.setProperty('--step-title-min', Math.ceil(maxTitle) + 'px');
+}
 /* Per-step media: set process.update to a single { type: 'photo'|'video', src, alt?, poster? }
    field when a new shot is ready. If update is missing, the first video or photo in
    artifacts is used. If neither exists, a same-size placeholder is shown. */
@@ -422,7 +456,7 @@ function renderHome() {
         <p class="hero-hint">Drag to turn</p>
       </div>
       <div class="step-panel" id="step-panel">
-        <h2 id="step-title">${esc(first.title)}</h2>
+        <h2 id="step-title" class="step-title">${esc(first.title)}</h2>
         <p class="step-desc" id="step-desc">${esc(stepSummary(first))}</p>
         <ul class="step-bullets" id="step-bullets">${stepBulletHtml(first)}</ul>
         <div class="step-media" id="step-media">${stepMediaHtml(first)}</div>
@@ -451,9 +485,9 @@ function renderTimeline() {
     const locked = isLocked(p);
     const st = now ? 'now' : done ? 'done' : locked ? 'locked' : 'upcoming';
     const nowMark = now ? '<span class="tl-now">Now</span>' : '';
-    const lock = locked ? LOCK_ICON : '';
     const label = 'Process ' + i + ', ' + p.title + (now ? ', where your truck is now' : locked ? ', locked, coming up' : '');
-    rows.push(`<div class="tl-row tl-step tl-row--${side} tl-row--${st}"><div class="tl-main"><button type="button" class="tl-card" data-pop="step" data-id="${i}" aria-expanded="false" aria-label="${esc(label)}"><span class="tl-num">${pad2(i)}</span><span class="tl-rule" aria-hidden="true"></span><span class="tl-copy"><span class="tl-k">Process ${i}</span><span class="tl-name">${esc(p.title)}${nowMark}</span></span><span class="tl-go" aria-hidden="true">${locked ? lock : '+'}</span></button></div></div>`);
+    const lockSlot = locked ? `<span class="tl-go" aria-hidden="true">${LOCK_ICON}</span>` : '';
+    rows.push(`<div class="tl-row tl-step tl-row--${side} tl-row--${st}"><div class="tl-main"><button type="button" class="tl-card" data-pop="step" data-id="${i}" aria-expanded="false" aria-label="${esc(label)}"><span class="tl-num">${pad2(i)}</span><span class="tl-rule" aria-hidden="true"></span><span class="tl-copy"><span class="tl-k">Process ${i}</span><span class="tl-name">${esc(p.title)}${nowMark}</span></span>${lockSlot}</button></div></div>`);
     if (i % 6 === 3) {
       const m = MEETUPS.find((x) => x.at === i);
       const meetLocked = i > here && !App.d.delivered;
@@ -500,11 +534,44 @@ function syncGateViewport() {
   const gate = document.getElementById('gate');
   if (!gate) return;
   const vv = window.visualViewport;
+  const small = window.matchMedia('(max-width: 900px)').matches;
   if (!vv) return;
-  const insetTop = Math.max(0, Math.round(vv.offsetTop));
-  const insetBottom = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-  gate.style.paddingTop = 'max(12px, env(safe-area-inset-top, 0px), ' + insetTop + 'px)';
-  gate.style.paddingBottom = 'max(16px, env(safe-area-inset-bottom, 0px), ' + insetBottom + 'px)';
+  const offsetTop = Math.max(0, vv.offsetTop);
+  const visible = Math.max(0, Math.round(vv.height));
+  const keyboard = window.innerHeight - visible - offsetTop > 80;
+  gate.classList.toggle('is-keyboard', !!(small && keyboard));
+  if (small || keyboard) {
+    gate.style.top = offsetTop + 'px';
+    gate.style.height = visible + 'px';
+    gate.style.bottom = 'auto';
+    gate.style.justifyContent = 'flex-start';
+  } else {
+    gate.style.top = '';
+    gate.style.height = '';
+    gate.style.bottom = '';
+    gate.style.justifyContent = '';
+  }
+  if (document.activeElement && document.activeElement.id === 'gate-pass') {
+    requestAnimationFrame(liftGateField);
+  }
+}
+function liftGateField() {
+  const input = document.getElementById('gate-pass');
+  const button = document.querySelector('#gate-form button[type="submit"]');
+  const card = document.querySelector('.gate-card');
+  if (!input || !card) return;
+  const vv = window.visualViewport;
+  const topLimit = (vv ? vv.offsetTop : 0) + 8;
+  const bottomLimit = (vv ? vv.offsetTop + vv.height : window.innerHeight) - 8;
+  const target = button || input;
+  const targetBottom = target.getBoundingClientRect().bottom;
+  if (targetBottom > bottomLimit) card.scrollTop += targetBottom - bottomLimit;
+  const inputTop = input.getBoundingClientRect().top;
+  if (inputTop < topLimit) card.scrollTop -= topLimit - inputTop;
+  const again = input.getBoundingClientRect();
+  if (again.top < topLimit || again.bottom > bottomLimit) {
+    input.scrollIntoView({ block: 'center', inline: 'nearest' });
+  }
 }
 function onGateScrollGuard(e) {
   if (!document.body.classList.contains('is-gated')) return;
@@ -524,6 +591,25 @@ function lockPageScroll() {
     document.addEventListener('touchmove', onGateScrollGuard, { passive: false });
     document.addEventListener('wheel', onGateScrollGuard, { passive: false });
   }
+}
+function pinScrollTop() {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  if (document.body) document.body.scrollTop = 0;
+}
+function settleScrollTop() {
+  pinScrollTop();
+  requestAnimationFrame(() => {
+    pinScrollTop();
+    requestAnimationFrame(pinScrollTop);
+  });
+  if (window.visualViewport) {
+    const again = () => pinScrollTop();
+    window.visualViewport.addEventListener('resize', again, { once: true });
+    window.visualViewport.addEventListener('scroll', again, { once: true });
+  }
+  setTimeout(pinScrollTop, 60);
+  setTimeout(pinScrollTop, 350);
 }
 function unlockPageScroll() {
   if (!App.scrollLocked) {
@@ -620,6 +706,7 @@ function closePop(opts) {
   if (host) { host.hidden = true; host.innerHTML = ''; }
   document.querySelectorAll('[data-pop][aria-expanded="true"]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
   document.body.classList.remove('is-pop-open');
+  document.documentElement.classList.remove('is-pop-open');
   if (App.popFocus && typeof App.popFocus.focus === 'function') {
     try { App.popFocus.focus(); } catch (err) { /* button may be gone */ }
   }
@@ -681,7 +768,11 @@ function openPop(kind, id) {
   const btn = document.querySelector(`[data-pop="${kind}"][data-id="${id}"]`);
   if (btn) btn.setAttribute('aria-expanded', 'true');
   App.popFocus = btn;
+  if (host.parentElement !== document.body) document.body.appendChild(host);
+  document.documentElement.classList.add('is-pop-open');
   document.body.classList.add('is-pop-open');
+  document.documentElement.scrollLeft = 0;
+  document.body.scrollLeft = 0;
   const closeBtn = host.querySelector('.pop-close');
   if (closeBtn) closeBtn.focus();
   if (!App.popPushed) {
@@ -1184,6 +1275,7 @@ function render() {
   centerHere();
   syncChrome();
   bindTimeline();
+  requestAnimationFrame(measureBulletSlot);
   const pass = document.getElementById('gate-pass');
   if (pass && window.matchMedia('(pointer: fine) and (hover: hover)').matches) pass.focus();
   prepareGateAnim();
@@ -1265,6 +1357,7 @@ function onClick(e) {
 }
 
 function boot(data) {
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (err) { /* ignore */ }
   App.data = data;
   const q = new URLSearchParams(location.search);
   const demo = q.get('demo');
@@ -1279,18 +1372,26 @@ function boot(data) {
       if (err) err.hidden = true;
     }
   });
+  document.addEventListener('focusin', (e) => {
+    if (!e.target || e.target.id !== 'gate-pass') return;
+    syncGateViewport();
+    requestAnimationFrame(() => {
+      syncGateViewport();
+      liftGateField();
+    });
+  });
   window.addEventListener('popstate', () => {
     if (App.popClosing) { App.popClosing = false; return; }
     if (App.pop) { closePop({ fromHistory: true }); App.popPushed = false; return; }
     render();
   });
   window.addEventListener('scroll', onJourneyScroll, { passive: true });
-  window.addEventListener('resize', () => { syncChrome(); syncGateViewport(); });
+  window.addEventListener('resize', () => { syncChrome(); syncGateViewport(); measureBulletSlot(); });
   if (window.visualViewport) {
     window.visualViewport.addEventListener('resize', syncGateViewport);
     window.visualViewport.addEventListener('scroll', syncGateViewport);
   }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncChrome);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { syncChrome(); measureBulletSlot(); });
   render();
 }
 
@@ -1301,14 +1402,17 @@ function onGateSubmit(e) {
   const err = document.getElementById('gate-error');
   const val = (input && input.value ? input.value : '').trim();
   if (val.toUpperCase() === 'TRUCKHOUSE') {
+    if (input) input.blur();
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (err) { /* ignore */ }
     App.gateOpen = true;
     App.spinYaw = 0;
     App.dragYaw = 0;
     App.lastInput = performance.now();
+    App.gateScrollY = 0;
     unlockPageScroll();
     const gate = document.getElementById('gate');
     if (gate) gate.remove();
-    window.scrollTo(0, 0);
+    settleScrollTop();
     if (parseRoute().name === 'home') {
       App.viewStep = 0;
       paintStep(1);
