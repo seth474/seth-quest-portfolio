@@ -591,7 +591,19 @@
    "flags": [
     "ASSUMPTION"
    ],
+   "update": {
+    "type": "photo",
+    "src": "media/proof/p04-cnc-aluminum.webp",
+    "alt": "CNC mill cutting an aluminum part for the camper",
+    "caption": "CNC mill cutting an aluminum part for the camper."
+   },
    "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p04-cnc-aluminum.webp",
+     "alt": "CNC mill cutting an aluminum part for the camper",
+     "caption": "CNC mill cutting an aluminum part for the camper."
+    },
     {
      "type": "video",
      "src": "media/proof/p04-etched-67.mp4",
