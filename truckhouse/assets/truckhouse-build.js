@@ -1016,7 +1016,11 @@ function syncChrome() {
   const header = document.querySelector('.topbar');
   if (header) document.documentElement.style.setProperty('--top', header.offsetHeight + 'px');
   const tl = document.getElementById('timeline');
-  document.body.classList.toggle('nav-hidden', !!(tl && tl.getBoundingClientRect().top < 64));
+  const journey = document.getElementById('journey');
+  const headerH = header ? header.offsetHeight : 0;
+  const pastDetail = !!(journey && journey.getBoundingClientRect().bottom < headerH + 16);
+  const intoTimeline = !!(tl && tl.getBoundingClientRect().top < window.innerHeight * 0.72);
+  document.body.classList.toggle('nav-hidden', pastDetail || intoTimeline);
 }
 function onJourneyScroll() {
   if (App.scrollRaf) return;
