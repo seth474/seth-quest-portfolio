@@ -513,7 +513,19 @@
    "flags": [
     "INFERRED"
    ],
+   "update": {
+    "type": "photo",
+    "src": "media/proof/p03-foam-core-stack.webp",
+    "alt": "CNC-cut foam core panels stacked in the TruckHouse shop",
+    "caption": "CNC-cut foam core panels stacked in the TruckHouse shop."
+   },
    "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p03-foam-core-stack.webp",
+     "alt": "CNC-cut foam core panels stacked in the TruckHouse shop",
+     "caption": "CNC-cut foam core panels stacked in the TruckHouse shop."
+    },
     {
      "type": "photo",
      "src": "media/proof/p03-foam-core.webp",
@@ -701,7 +713,19 @@
    "flags": [
     "INFERRED"
    ],
+   "update": {
+    "type": "photo",
+    "src": "media/proof/p06-vacuum-infusion.webp",
+    "alt": "A TruckHouse panel in a mold under blue vacuum-bagging film, with resin lines attached",
+    "caption": "A TruckHouse panel in a mold under blue vacuum-bagging film, with resin lines attached."
+   },
    "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p06-vacuum-infusion.webp",
+     "alt": "A TruckHouse panel in a mold under blue vacuum-bagging film, with resin lines attached",
+     "caption": "A TruckHouse panel in a mold under blue vacuum-bagging film, with resin lines attached."
+    },
     {
      "type": "video",
      "src": "media/proof/p06-infusion.mp4",
@@ -772,7 +796,19 @@
    "flags": [
     "INFERRED"
    ],
+   "update": {
+    "type": "photo",
+    "src": "media/proof/p07-raw-shell-interior.webp",
+    "alt": "Unpainted carbon fiber interior of a TruckHouse camper shell in the shop",
+    "caption": "Unpainted carbon fiber interior of a TruckHouse camper shell in the shop."
+   },
    "artifacts": [
+    {
+     "type": "photo",
+     "src": "media/proof/p07-raw-shell-interior.webp",
+     "alt": "Unpainted carbon fiber interior of a TruckHouse camper shell in the shop",
+     "caption": "Unpainted carbon fiber interior of a TruckHouse camper shell in the shop."
+    },
     {
      "type": "photo",
      "src": "media/proof/p07-raw-shell.webp",
