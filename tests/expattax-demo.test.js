@@ -26,4 +26,10 @@ test('expattax concept is a noindex page with one offer and one button label', (
   assert.equal(/[\u2014\u2013]/.test(html), false);
   assert.equal(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(html), false);
   assert.match(html, /input, textarea, select \{\s*color: #1c1e21;/);
+  assert.match(html, /src="\/demos\/expattax\/img\/hero-760\.webp"/);
+  assert.match(html, /srcset="\/demos\/expattax\/img\/hero-760\.webp 760w, \/demos\/expattax\/img\/hero-1100\.webp 1100w"/);
+  assert.match(html, /url\("\/demos\/expattax\/fonts\/instrument-serif-latin\.woff2"\)/);
+  assert.match(html, /url\("\/demos\/expattax\/fonts\/instrument-serif-latin-italic\.woff2"\)/);
+  assert.match(html, /property="og:image" content="https:\/\/sethquest\.com\/demos\/expattax\/img\/hero-1100\.webp"/);
+  assert.equal(/["'(](?:img|fonts)\//.test(html), false);
 });
