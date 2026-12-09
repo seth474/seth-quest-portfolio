@@ -1,6 +1,6 @@
-# Meta ads for the US expat page
+# Meta ads for Americans in Costa Rica
 
-One ad, one avatar, one page. These three are for a US citizen living abroad who needs a US return (1040, Form 2555, and often an FBAR). Send each ad to this page, `/demos/expattax`, not to the full expattax.pro homepage. The only button on the page is Start free, which opens sign-up.
+One ad, one avatar, one page. These three are for a US citizen living in Costa Rica who needs a US return (1040, Form 2555, and often an FBAR, the yearly report of foreign bank accounts over $10,000). Send each ad to this page, `/demos/expattax`, not to the full expattax.pro homepage. The only button on the page is Start free, which opens sign-up.
 
 Meta does not offer a custom "Start free" button. The CTA below is the closest standard button.
 
@@ -8,7 +8,7 @@ Do not add a second avatar, a business-entity offer, or a question that asks peo
 
 ## Variant 1
 
-**Primary text:** You live abroad, and the IRS still expects a US return. We prepare your 1040 and Foreign Earned Income Exclusion, then e-file when you approve. The expat return is $249. No credit card to start.
+**Primary text:** You live in Costa Rica, and the IRS still expects a US return. We prepare your 1040 and foreign earned income exclusion, then e-file when you approve. The expat return is $249. No credit card to start.
 
 **Headline:** We'll file your US taxes
 
@@ -16,25 +16,25 @@ Do not add a second avatar, a business-entity offer, or a question that asks peo
 
 **CTA button:** Sign Up
 
-**Visual:** Alfama in Lisbon in warm afternoon light: terracotta roofs, the river, no faces. A cream card sits on the photo and reads "Return filed," with 1040 and Form 2555 underneath. No badges, no globe, no rocket.
+**Visual:** Arenal volcano and Lake Arenal in Costa Rica, clouds over the cone, forest at the shore, no people. A cream card sits in the lower left of the photo and reads "Return filed," with 1040 and Form 2555 underneath. No badges, no globe, no rocket.
 
 ## Variant 2
 
-**Primary text:** We specialize in US taxes for Americans abroad. Your 1040, Foreign Earned Income Exclusion, and FBAR. See your price in about 2 minutes. Pay only when you approve the return.
+**Primary text:** The easiest way to file your US taxes from Costa Rica. Your 1040 and foreign earned income exclusion. Pay only when you approve the return.
 
-**Headline:** US taxes, handled abroad
+**Headline:** US taxes, filed from Costa Rica
 
 **Description:** Pay when you approve
 
 **CTA button:** Get Started
 
-**Visual:** A cafe table by a tall window, laptop closed, one cup of coffee, a European street soft outside the glass. One line of type across the lower third: "Live abroad? We'll file it." No people in frame.
+**Visual:** A cafe table by a tall window, laptop closed, one cup of coffee, a Costa Rica garden soft outside the glass. One line of type across the lower third: "Living in Costa Rica? We'll file it." No people in frame.
 
 ## Variant 3
 
-**Primary text:** Living abroad does not pause a US tax return. Expats get an automatic extension to June 15. Interest accrues from April 15. Start free, see your price, and pay only when you approve.
+**Primary text:** Living in Costa Rica does not pause a US tax return. You get an automatic extension to June 15. Interest accrues from April 15. Start free and pay only when you approve.
 
-**Headline:** File your US return abroad
+**Headline:** File your US return from Costa Rica
 
 **Description:** See your price first
 
