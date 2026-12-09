@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4efe6">
-<title>ExpatTax.pro | US taxes for Americans abroad</title>
-<meta name="description" content="We specialize in US taxes for Americans abroad. A federal expat return is $249. See your price in about 2 minutes. Pay only when you approve the return.">
+<title>ExpatTax.pro | US taxes for Americans in Costa Rica</title>
+<meta name="description" content="The easiest way to file your US taxes from Costa Rica. A federal return is $249. Pay only when you approve the return.">
 <meta property="og:image" content="https://sethquest.com/demos/expattax/img/hero-1100.webp">
 <link rel="preload" href="/demos/expattax/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="/demos/expattax/img/hero-760.webp" imagesrcset="/demos/expattax/img/hero-760.webp 760w, /demos/expattax/img/hero-1100.webp 1100w" imagesizes="(max-width: 900px) calc(100vw - 40px), 480px" fetchpriority="high">
@@ -138,6 +138,18 @@
     transform: translateY(-1px);
     box-shadow: 0 10px 22px rgba(16, 26, 44, 0.18);
   }
+  header .btn {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .24s ease, visibility 0s linear .24s, transform .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+  header .btn.is-shown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity .24s ease, visibility 0s linear 0s, transform .18s ease, background .18s ease, box-shadow .18s ease;
+  }
   a:focus-visible, summary:focus-visible {
     outline: 2px solid var(--forest);
     outline-offset: 3px;
@@ -151,6 +163,12 @@
     font-weight: 650;
     letter-spacing: 0.14em;
     text-transform: uppercase;
+  }
+  h1, h2, h3, .card-title, .eyebrow, .kicker, summary {
+    text-wrap: balance;
+  }
+  p, li {
+    text-wrap: pretty;
   }
   h1 {
     margin: 0;
@@ -461,42 +479,44 @@
 <header>
   <div class="wrap bar">
     <a class="mark" href="#top">ExpatTax<span class="pro">.pro</span></a>
-    <a class="btn" href="https://expattax.pro/sign-up">Start free</a>
+    <a class="btn" href="https://expattax.pro/sign-up" aria-hidden="true" tabindex="-1">Start&nbsp;free</a>
   </div>
 </header>
 <main id="main">
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">US citizens living abroad</p>
-        <h1>Live abroad?<br>We'll file your <em>US taxes.</em></h1>
-        <p class="sub">We specialize in US taxes for Americans abroad. Your 1040, Foreign Earned Income Exclusion, and FBAR. See your price in about 2 minutes. Pay only when you're ready to file.</p>
-        <a class="btn" href="https://expattax.pro/sign-up">Start free</a>
-        <p class="fine">No credit card. You pay when you approve the return.</p>
+        <p class="eyebrow">US citizens in Costa&nbsp;Rica</p>
+        <h1>Living in Costa&nbsp;Rica?<br>We'll file your <em>US&nbsp;taxes.</em></h1>
+        <p class="sub">The easiest way to file your US taxes from Costa Rica. We prepare your 1040 and the foreign earned income exclusion. Pay only when you're ready to&nbsp;file.</p>
+        <a class="btn" href="https://expattax.pro/sign-up">Start&nbsp;free</a>
         <p class="trust">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>IRS-authorized e-file. Documents are encrypted in transit and at rest.</span>
+          <span>IRS-authorized e-file. Documents are encrypted in transit and at&nbsp;rest.</span>
         </p>
       </div>
       <figure class="hero-visual">
         <div class="frame">
+          <!-- Hero photograph: Arenal volcano and Lake Arenal, Costa Rica.
+               Photo by Andrés Góngora on Pexels, Pexels License.
+               https://www.pexels.com/photo/white-clouds-over-the-arenal-volcano-13068955/ -->
           <img
             src="/demos/expattax/img/hero-760.webp"
             srcset="/demos/expattax/img/hero-760.webp 760w, /demos/expattax/img/hero-1100.webp 1100w"
             sizes="(max-width: 900px) calc(100vw - 40px), 480px"
             width="1100"
             height="719"
-            alt="Alfama and the Tagus River in Lisbon, seen from the castle hill"
+            alt="Arenal volcano above Lake Arenal in Costa Rica, with forest along the shore"
             fetchpriority="high"
             decoding="async">
         </div>
         <aside class="file-card" aria-label="Sample of a filed expat return. Not a customer record.">
           <p class="sample">Sample</p>
-          <p class="card-title">Return filed</p>
+          <p class="card-title">Return&nbsp;filed</p>
           <dl class="rows">
             <div><dt>1040</dt><dd>Included</dd></div>
             <div><dt>Form 2555</dt><dd>Included</dd></div>
-            <div><dt>E-file</dt><dd>When you approve</dd></div>
+            <div><dt>E-file</dt><dd>When you&nbsp;approve</dd></div>
           </dl>
         </aside>
       </figure>
@@ -505,7 +525,7 @@
 
   <section class="section steps-sec" id="how" aria-labelledby="how-title">
     <div class="wrap">
-      <h2 class="sec" id="how-title">How it works</h2>
+      <h2 class="sec" id="how-title">How it&nbsp;works</h2>
       <ol class="steps">
         <li>
           <div class="step-top">
@@ -514,8 +534,8 @@
               <svg class="icon" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 8h6M9 12h6M9 16h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
             </span>
           </div>
-          <h3>Tell us your situation</h3>
-          <p>Answer a few questions and see your price. About 2 minutes.</p>
+          <h3>Tell us your&nbsp;situation</h3>
+          <p>Answer a few questions and see your price. About 2&nbsp;minutes.</p>
         </li>
         <li>
           <div class="step-top">
@@ -524,8 +544,8 @@
               <svg class="icon" viewBox="0 0 24 24"><path d="M12 16V6M8 10l4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </div>
-          <h3>Upload your documents</h3>
-          <p>Send them through the encrypted portal. We cross-check your IRS transcript.</p>
+          <h3>Upload your&nbsp;documents</h3>
+          <p>Send them through the encrypted portal. We cross-check your IRS&nbsp;transcript.</p>
         </li>
         <li>
           <div class="step-top">
@@ -534,8 +554,8 @@
               <svg class="icon" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3.5V8h4.5M9 14.5l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
           </div>
-          <h3>We file</h3>
-          <p>An expat-specialized preparer builds your return, walks through it with you, and e-files it with the IRS. You pay only when you approve.</p>
+          <h3>We&nbsp;file</h3>
+          <p>An expat-specialized preparer builds your return, walks through it with you, and e-files it with the IRS. You pay only when you&nbsp;approve.</p>
         </li>
       </ol>
     </div>
@@ -543,42 +563,42 @@
 
   <section class="section band" id="price" aria-labelledby="price-title">
     <div class="wrap">
-      <h2 class="sec" id="price-title">What's included</h2>
+      <h2 class="sec" id="price-title">What's&nbsp;included</h2>
       <div class="price-card">
         <div>
-          <p class="kicker">Expat return</p>
+          <p class="kicker">Expat&nbsp;return</p>
           <p class="amount">$249</p>
-          <p class="price-lead">Federal 1040 and Form 2555, the Foreign Earned Income Exclusion.</p>
+          <p class="price-lead">Federal 1040 and Form 2555, the Foreign Earned Income&nbsp;Exclusion.</p>
         </div>
         <ul class="included">
           <li>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 12.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Federal 1040</span>
+            <span>Federal&nbsp;1040</span>
           </li>
           <li>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 12.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Foreign Earned Income Exclusion <span class="nowrap">(Form 2555)</span></span>
+            <span>Foreign Earned Income&nbsp;Exclusion <span class="nowrap">(Form&nbsp;2555)</span></span>
           </li>
           <li>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 12.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>A walkthrough of your return before you file</span>
+            <span>A walkthrough of your return before you&nbsp;file</span>
           </li>
           <li>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8.2 12.3l2.4 2.4 5.2-5.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>E-file, and questions after you file</span>
+            <span>E-file, and questions after you&nbsp;file</span>
           </li>
         </ul>
       </div>
-      <p class="extras">From the current rate card: federal 1040 is $199 and Form 2555 is $50. FBAR filing is $49, plus $10 per account. A state return is $50.</p>
+      <p class="extras">From the current rate card: federal 1040 is $199 and Form 2555 is $50. FBAR filing (the yearly report of foreign bank accounts over $10,000) is $49, plus $10 per account. A state return is&nbsp;$50.</p>
     </div>
   </section>
 
   <section class="section" id="reviews" aria-labelledby="reviews-title">
     <div class="wrap">
       <p class="kicker">Placeholder</p>
-      <h2 class="sec" id="reviews-title">Client reviews</h2>
+      <h2 class="sec" id="reviews-title">Client&nbsp;reviews</h2>
       <div class="review-slot">
-        <p>Real client reviews will go here. This page does not show quotes, ratings, or customer counts until they are real.</p>
+        <p>Real client reviews will go here. This page does not show quotes, ratings, or customer counts until they are&nbsp;real.</p>
       </div>
     </div>
   </section>
@@ -588,20 +608,28 @@
       <h2 class="sec" id="faq-title">Questions</h2>
       <div class="faqs">
         <details>
-          <summary>Do I have to file if I live abroad?</summary>
-          <p>If your income meets the filing threshold, yes. US citizens report worldwide income on a US return, even when they live abroad.</p>
+          <summary>Do I have to file a US return from Costa&nbsp;Rica?</summary>
+          <p>If your income meets the filing threshold, yes. US citizens report worldwide income on a US return, even when they live in Costa Rica. There is no income tax treaty between the United States and Costa&nbsp;Rica.</p>
         </details>
         <details>
-          <summary>When is it due?</summary>
-          <p>Expats get an automatic extension to June 15, but interest accrues from April 15.</p>
+          <summary>When is it&nbsp;due?</summary>
+          <p>You get an automatic extension to June 15 when you live outside the United States. Interest accrues from April&nbsp;15.</p>
         </details>
         <details>
-          <summary>What if I'm behind?</summary>
-          <p>We can help you catch up on past years, including Streamlined filing.</p>
+          <summary>Can the exclusion or the credit lower my US&nbsp;tax?</summary>
+          <p>Often, yes. For 2025, the foreign earned income exclusion is about $130,000 of foreign earned income. The foreign tax credit can reduce or eliminate US&nbsp;tax.</p>
         </details>
         <details>
-          <summary>When do I pay?</summary>
-          <p>Nothing to start. You see your price first and pay only when you approve your return. No credit card to sign up.</p>
+          <summary>What is an&nbsp;FBAR?</summary>
+          <p>If your foreign bank accounts total more than $10,000, you file an FBAR (the yearly report of foreign bank accounts over&nbsp;$10,000).</p>
+        </details>
+        <details>
+          <summary>What if I'm&nbsp;behind?</summary>
+          <p>We can help you catch up on past years, including Streamlined&nbsp;filing.</p>
+        </details>
+        <details>
+          <summary>When do I&nbsp;pay?</summary>
+          <p>Nothing to start. You see your price first and pay only when you approve your return. No credit card to sign&nbsp;up.</p>
         </details>
       </div>
     </div>
@@ -609,23 +637,62 @@
 
   <section class="final" id="start" aria-labelledby="start-title">
     <div class="wrap">
-      <h2 id="start-title">See your price first.</h2>
-      <p>No credit card to start. You pay only when you approve the return.</p>
-      <a class="btn" href="https://expattax.pro/sign-up">Start free</a>
+      <h2 id="start-title">See your price&nbsp;first.</h2>
+      <p>No credit card to start. You pay only when you approve the&nbsp;return.</p>
+      <a class="btn" href="https://expattax.pro/sign-up">Start&nbsp;free</a>
     </div>
   </section>
 </main>
 <footer>
   <div class="wrap">
     <a class="mark" href="#top">ExpatTax<span class="pro">.pro</span></a>
-    <p>US tax preparation for Americans living abroad.</p>
+    <p>US tax preparation for Americans living in Costa&nbsp;Rica.</p>
     <p><a href="mailto:info@expattax.pro">info@expattax.pro</a></p>
-    <p>Headquarters in San José, Costa Rica.</p>
-    <p>ExpatTax Pro is not a CPA firm. It is an IRS-authorized ERO.</p>
-    <p class="legal">FinStack Systems LLC, Series 2. A concept page. Start free opens sign-up on expattax.pro. This is general information, not tax advice.</p>
-    <p class="legal"><a href="/demos/expattax/dashboard/">See the dashboard concept</a></p>
-    <p class="legal">Lisbon photograph by <a href="https://commons.wikimedia.org/wiki/File:Lisbon_Alfama_Sao_Vicente_Pantheon_from_Sao_Jorge_Castle,_20250604_1714_9404.jpg">Jakub Hałun</a>, <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>.</p>
+    <p>Headquarters in San José, Costa&nbsp;Rica.</p>
+    <p>ExpatTax Pro is not a CPA firm. It is an IRS-authorized&nbsp;ERO.</p>
+    <p class="legal">FinStack Systems LLC, Series 2. A concept page. Start free opens sign-up on expattax.pro. This is general information, not tax&nbsp;advice.</p>
+    <p class="legal"><a href="/demos/expattax/dashboard/">See the dashboard&nbsp;concept</a></p>
+    <p class="legal">Costa Rica photograph by <a href="https://www.pexels.com/photo/white-clouds-over-the-arenal-volcano-13068955/">Andrés Góngora</a> on&nbsp;<a href="https://www.pexels.com/license/">Pexels</a>.</p>
   </div>
 </footer>
+<script>
+  (function () {
+    var photo = document.querySelector(".hero-visual .frame");
+    var button = document.querySelector("header .btn");
+    if (!button) return;
+
+    function barHeight() {
+      var bar = document.querySelector("header");
+      return bar ? bar.getBoundingClientRect().height : 64;
+    }
+
+    function setShown(shown) {
+      button.classList.toggle("is-shown", shown);
+      if (shown) {
+        button.removeAttribute("aria-hidden");
+        button.removeAttribute("tabindex");
+      } else {
+        button.setAttribute("aria-hidden", "true");
+        button.setAttribute("tabindex", "-1");
+      }
+    }
+
+    if (!photo || !("IntersectionObserver" in window)) {
+      setShown(true);
+      return;
+    }
+
+    function pastPhoto() {
+      return photo.getBoundingClientRect().bottom <= barHeight() + 0.5;
+    }
+
+    var observer = new IntersectionObserver(function () {
+      setShown(pastPhoto());
+    }, { rootMargin: "-64px 0px 0px 0px", threshold: [0, 1] });
+
+    observer.observe(photo);
+    setShown(pastPhoto());
+  })();
+</script>
 </body>
 </html>
