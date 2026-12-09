@@ -74,11 +74,11 @@ function derive(data, demoPos) {
       else p.eff = 'upcoming';
     }
   } else {
-    // Sample page: show the snapshot so visitors see a build in progress at step 8.
+    // Sample page: steps before the snapshot are done. The snapshot step is not
+    // marked current, so no process gets the Now highlight.
     P = snap;
     for (const p of procs) {
       if (P >= 25 || p.id < P) p.eff = 'complete';
-      else if (p.id === P) p.eff = 'in_progress';
       else p.eff = 'upcoming';
     }
   }
@@ -432,7 +432,6 @@ function renderCheckInCard() {
 }
 function renderHome() {
   const d = App.d;
-  const data = App.data;
   const first = d.byId[1];
   const poster = posterFor(1);
   const chips = CHIPS.map((chip) => {
@@ -440,22 +439,6 @@ function renderHome() {
     const label = st === 'done' ? 'Done' : st === 'current' ? 'Current' : 'Upcoming';
     return `<button type="button" class="phase phase--${st}" data-jump="${chipTarget(chip)}"><span class="phase-k">${esc(chip.label)}</span><span class="phase-s">${label}</span></button>`;
   }).join('');
-  const w = d.weekly[0];
-  let card = '';
-  if (w) {
-    const seen = store.get(seenKey());
-    const isNew = !seen || w.date > seen;
-    store.set(seenKey(), data.lastUpdated || w.date);
-    const proc = d.byId[w.process];
-    let src = w.photo;
-    let alt = w.text;
-    if (!src && proc) {
-      const art = (proc.artifacts || []).find((a) => a.type !== 'video' && a.src);
-      if (art) { src = art.src; alt = art.alt || w.text; }
-    }
-    if (!src) src = poster;
-    card = `<a class="whats" id="whats-new" href="${processUrl(w.process)}"><span class="whats-img"><img src="${esc(M(src))}" alt="${esc(alt)}"><span class="ph-tag">3D RENDER</span></span><span><span class="whats-k">What's new${isNew ? '<span class="new">New</span>' : ''}</span><p>${esc(w.text)}</p></span></a>`;
-  }
   const decision = renderCheckInCard();
   const invite = tourSeen() ? '' : `<p class="tour-invite" id="tour-invite">First visit. <a href="${ROOT}/#tour">Read Sam's letter</a><button type="button" data-skip-tour>Skip</button></p>`;
   return `<section class="journey" id="journey" style="--steps:24" aria-label="Build processes, step 1 of 24">
@@ -473,7 +456,7 @@ function renderHome() {
       </div>
     </div>
   </section>
-  <div class="below"><div class="phases">${chips}</div>${card}${decision}${invite}</div>
+  <div class="below"><div class="phases">${chips}</div>${decision}${invite}</div>
   ${renderTimeline()}
   ${renderClosing()}`;
 }
@@ -490,7 +473,7 @@ function renderTimeline() {
   for (let i = 1; i <= 24; i++) {
     const p = App.d.byId[i];
     const side = i % 2 === 1 ? 'left' : 'right';
-    const now = !App.d.delivered && i === here;
+    const now = !App.d.delivered && p.eff === 'in_progress';
     const done = stepDone(p);
     const locked = isLocked(p);
     const st = now ? 'now' : done ? 'done' : locked ? 'locked' : 'upcoming';
@@ -507,7 +490,7 @@ function renderTimeline() {
       const n = i / 6;
       const msLocked = i > here && !App.d.delivered;
       const msDone = i < here || App.d.delivered;
-      const title = (p && p.title) || ('Milestone ' + n);
+      const title = n === 1 ? 'Shell complete' : ((p && p.title) || ('Milestone ' + n));
       rows.push(`<div class="tl-row tl-ms${msLocked ? ' tl-row--locked' : ''}${msDone ? ' tl-row--done' : ''}"><button type="button" class="tl-ms-card" data-pop="ms" data-id="${n}" aria-expanded="false" aria-label="Milestone ${n}"><span class="tl-ms-k">Milestone ${n}</span><span class="tl-ms-name">${esc(title)}</span></button></div>`);
     }
   }
@@ -763,7 +746,7 @@ function openPop(kind, id) {
     const fig = shot
       ? `<figure class="ms-figure"><img src="${esc(M(shot))}" alt="Placeholder image for milestone ${n}."><span class="ph-tag">PLACEHOLDER</span></figure>`
       : `<div class="ms-figure" role="img" aria-label="Placeholder image"><span>PLACEHOLDER</span></div>`;
-    const title = p ? p.title : 'Milestone ' + n;
+    const title = n === 1 ? 'Shell complete' : (p ? p.title : 'Milestone ' + n);
     html = popShell(`${fig}<p class="kicker">Milestone ${n}</p><h2 id="pop-title">${esc(title)}</h2><p class="pop-status">${p ? esc(statusWord(p.eff)) : ''}</p><p class="craft">${esc(text)}</p>`, 'tl-pop--milestone');
   } else if (kind === 'meet') {
     const m = MEETUPS.find((x) => String(x.at) === String(id));
