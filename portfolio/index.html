@@ -430,7 +430,7 @@
         <div class="cat" id="dlg-cat"></div>
         <h2 id="dlg-title"></h2>
         <p class="line" id="dlg-line"></p>
-        <a class="demo" id="dlg-demo" hidden>View demo</a>
+        <a class="demo" id="dlg-demo" hidden>View project</a>
       </div>
       <div class="viewer-count" id="dlg-count"></div>
     </div>
@@ -467,7 +467,7 @@ function cardHTML(p, entry){
   if (p.href) {
     return `<article class="card reveal${size}" data-id="${p.id}" data-filters="${p.category}">
       <button class="card-open" type="button" data-id="${p.id}">${inner}</button>
-      <a class="demo" href="${p.href}">View demo</a>
+      <a class="demo" href="${p.href}">View project</a>
     </article>`;
   }
   return `<button class="card reveal${size}" type="button" data-id="${p.id}" data-filters="${p.category}">${inner}</button>`;
