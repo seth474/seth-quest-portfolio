@@ -70,7 +70,7 @@
     backdrop-filter:blur(12px); background:rgba(244,240,230,0.7); border-bottom:1px solid var(--line);
     transition:padding 0.4s ease;
   }
-  nav.top .mark{font-family:'Inter Tight',sans-serif; font-weight:600; font-size:17px; letter-spacing:-0.02em;}
+  nav.top .mark{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}
   nav.top .mark .dot{color:var(--amber);}
   nav.top .links{display:flex; gap:10px; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.1em; text-transform:uppercase;}
   nav.top .links a{
@@ -107,8 +107,14 @@
   .built-card{min-width:0}
   .built-frame{position:relative; display:grid; place-items:center; aspect-ratio:4/3; background:#e6e0d2; overflow:hidden}
   .built-frame.portrait{aspect-ratio:4/5}
-  .built-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#e6e0d2}
-  .built-frame img.soft{position:relative; inset:auto; width:auto; height:auto; max-width:100%; max-height:100%}
+  .built-frame img, .built-frame img.soft{position:absolute; inset:0; width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; object-position:center; background:#e6e0d2}
+  .built-frame.crop-fusb img{object-position:0% 0%; transform:none;}
+  .built-frame.crop-mola img{object-position:center; transform:scale(1.28);}
+  .built-frame.crop-knot-light img{transform:scale(1.2);}
+  .built-frame.crop-supermodel img{object-position:center 58%; transform:scale(1.12);}
+  .built-frame.crop-google img{transform:scale(1.42);}
+  .built-frame.crop-riot-games img{transform:scale(1.32);}
+  .built-frame.crop-carbon-bath img{object-position:center 46%;}
   .built-meta{display:flex; flex-direction:column; gap:4px; padding:12px 14px 14px}
   .built-meta b{font-family:'Space Grotesk',sans-serif; font-weight:500; font-size:22px; letter-spacing:-0.03em}
   .built-meta span{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber)}
@@ -162,78 +168,11 @@
     nav.top .links a:not(.contact-link){display:none;}
   }
 
-  /* ============ CHOICE HERO ============ */
-  .choice{
-    height:100svh; max-height:100svh;
-    display:flex; flex-direction:column;
-    padding:78px 16px 14px;
-    box-sizing:border-box;
-  }
-  .choice-q{
-    margin:0 0 12px; text-align:center;
-    font-family:'Inter Tight',sans-serif; font-weight:500;
-    font-size:15px; letter-spacing:-0.01em; color:var(--bone-dim);
-  }
-  .choice-grid{
-    flex:1 1 auto; min-height:0;
-    display:grid; grid-template-columns:1fr; grid-template-rows:1fr 1fr; gap:10px;
-  }
-  .choice-card{
-    position:relative; display:flex; align-items:flex-end; min-height:0;
-    border-radius:18px; overflow:hidden;
-    border:1px solid rgba(26,24,20,0.18);
-    isolation:isolate;
-  }
-  .choice-card:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
-  .choice-card img{
-    position:absolute; inset:0; width:100%; height:100%;
-    object-fit:cover; object-position:center;
-    transform:scale(1.01);
-    transition:transform .7s cubic-bezier(.2,.7,.2,1);
-  }
-  .choice-card[href="#ai"] img{object-position:62% 32%;}
-  .choice-card[href="#built"] img{
-    width:128%; height:128%; max-width:none;
-    left:-16%; top:-42%;
-    object-fit:cover; object-position:center;
-    transform:none;
-  }
-  .choice-card::after{
-    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:linear-gradient(to top, rgba(8,7,6,0.96) 0%, rgba(8,7,6,0.96) 14%, rgba(8,7,6,0.45) 32%, rgba(8,7,6,0) 54%);
-  }
-  .choice-label{
-    position:relative; z-index:2;
-    padding:18px 16px 16px;
-    color:#F4F0E6;
-    font-family:'Space Grotesk',sans-serif; font-weight:500;
-    font-size:clamp(28px, 8vw, 40px); letter-spacing:-0.035em; line-height:0.95;
-    text-shadow:0 2px 18px rgba(0,0,0,0.35);
-  }
-  @media (max-width:859px){
-    .choice-card::after{
-      background:linear-gradient(to top, rgba(8,7,6,0.96) 0%, rgba(8,7,6,0.96) 24%, rgba(8,7,6,0.4) 44%, rgba(8,7,6,0) 64%);
-    }
-  }
-  @media (min-width:860px){
-    .choice{padding:96px 28px 22px;}
-    .choice-q{font-size:17px; margin-bottom:16px;}
-    .choice-grid{grid-template-columns:1fr 1fr; grid-template-rows:1fr; gap:16px;}
-    .choice-label{font-size:clamp(40px, 3.6vw, 64px); padding:28px 26px 24px;}
-  }
-  @media (hover:hover){
-    .choice-card:hover img{transform:scale(1.045);}
-    .choice-card[href="#built"]:hover img{transform:none;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .choice-card img{transition:none;}
-  }
-
   /* ============ HERO ============ */
-  .hero{padding-top:150px; padding-bottom:30px; position:relative;}
-  .first-screen{min-height:100svh; display:flex; flex-direction:column;}
-  .first-screen .hero{flex:1 1 auto;}
-  .hero-inner{display:grid; grid-template-columns:1fr; gap:48px; width:100%;}
+  .hero{padding-top:108px; padding-bottom:18px; position:relative;}
+  .first-screen{display:flex; flex-direction:column;}
+  .first-screen .hero{flex:0 0 auto;}
+  .hero-inner{display:grid; grid-template-columns:1fr; gap:0; width:100%;}
 
   .hero .eyebrow{
     font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.18em;
@@ -254,14 +193,28 @@
     line-height:0.9; letter-spacing:-0.03em; margin-top:22px;
     color:var(--bone);
   }
-  .hero-row{display:flex; align-items:center; gap:34px; flex-wrap:wrap; margin-top:90px;}
+  .hero-row{display:flex; align-items:center; gap:34px; flex-wrap:wrap; margin-top:28px;}
   .hero-row h1{margin-top:0;}
   .hero-divider{align-self:stretch; width:2px; min-height:1.6em; background:var(--line-strong); flex:0 0 auto;}
   .hero-right{display:flex; flex-direction:column; align-items:flex-start; gap:24px;}
   .hero-tag{font-family:'Inter Tight',sans-serif; font-weight:500; font-size:clamp(20px,2.6vw,32px); letter-spacing:-0.02em; line-height:1.12; color:var(--bone); margin:0; white-space:nowrap;}
-  .hero-right .snap-trigger{margin-top:0;}
+  .hero-pills{
+    display:flex; flex-direction:column; align-items:stretch;
+    gap:10px; width:max-content; max-width:100%; margin-top:18px;
+  }
+  .hero-pills .snap-trigger{
+    width:100%; height:52px; min-height:52px; justify-content:space-between; box-sizing:border-box;
+    text-decoration:none; padding-top:0; padding-bottom:0;
+  }
+  .hero-pills .choice-card{animation:none;}
+  .hero-pills .snap-trigger .jump{
+    display:inline-flex; flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--amber); color:var(--amber);
+    align-items:center; justify-content:center; font-size:16px; line-height:1;
+  }
+  .hero-pills .snap-trigger .play{padding:0;}
   @media (max-width:820px){
-    .hero-row{flex-direction:column; align-items:flex-start; gap:18px; margin-top:22px;}
+    .hero-row{flex-direction:column; align-items:flex-start; gap:6px; margin-top:4px;}
     .hero-divider{display:none;}
   }
   .hero h1 .row{display:block; overflow:hidden; padding-bottom:0.18em; margin-bottom:-0.18em;}
@@ -275,7 +228,9 @@
   .hero-meta .hero-range strong{color:var(--bone); font-weight:500;}
 
   @media (max-width:720px){
-    .hero{padding-top:96px; padding-bottom:40px;}
+    .hero{padding-top:78px; padding-bottom:10px;}
+    .hero-pills{margin-top:12px; gap:8px;}
+    .hero-pills .snap-trigger{height:46px; min-height:46px;}
     .hero-meta{margin-top:40px;}
   }
 
@@ -318,6 +273,11 @@
 
   /* ============ SECTION KICKER ============ */
   .section{padding-top:120px; padding-bottom:120px; position:relative;}
+  #ai.section{padding-top:48px;}
+  @media (max-width:720px){
+    #ai.section{padding-top:28px;}
+    #ai .section-title{margin-bottom:36px;}
+  }
   #work{padding-top:46px; padding-bottom:0; scroll-margin-top:90px;}
   .modules article.module{scroll-margin-top:96px;}
   .section-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:24px; margin-bottom:64px;}
@@ -740,7 +700,11 @@
   .work-intro{margin:30px 0 0; font-family:'Inter Tight',sans-serif; font-size:clamp(18px,2vw,24px); line-height:1.5; color:var(--bone-dim); max-width:60ch; text-wrap:balance;}
   /* ===== 60-SECOND SNAPSHOT ===== */
   .snap-trigger{margin-top:0; display:inline-flex; align-items:center; gap:14px; white-space:nowrap; background:var(--ink); color:var(--bone); border:1px solid var(--amber); font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:0.07em; text-transform:uppercase; padding:9px 11px 9px 26px; border-radius:40px; cursor:pointer; transition:all .2s ease; animation:ctaPulse 2.4s infinite;}
-  @media (max-width:600px){ .snap-trigger{font-size:11px; letter-spacing:0.04em; padding:8px 9px 8px 20px; gap:11px;} .snap-trigger .play{width:28px; height:28px; font-size:11px;} }
+  @media (max-width:600px){
+    .snap-trigger{font-size:11px; letter-spacing:0.04em; padding:8px 9px 8px 20px; gap:11px;}
+    .snap-trigger .play, .hero-pills .snap-trigger .jump{width:28px; height:28px; font-size:11px;}
+    .hero-pills .snap-trigger .jump{font-size:14px;}
+  }
   .snap-trigger:hover{background:var(--ink-2); color:var(--bone); border-color:var(--amber-bright); transform:translateY(-2px);}
   @keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(176,108,40,0.5);}70%{box-shadow:0 0 0 16px rgba(176,108,40,0);}100%{box-shadow:0 0 0 0 rgba(176,108,40,0);}}
   .snap-trigger .play{display:inline-flex; flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--amber); color:#fff; align-items:center; justify-content:center; font-size:13px; padding:0 0 2px 2px; transition:background .2s;}
@@ -779,7 +743,7 @@
   .pr-item{font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.04em; text-transform:uppercase; color:var(--bone-dim); background:none; border:1px solid transparent; border-radius:40px; padding:6px 11px; cursor:pointer; transition:all .2s; white-space:nowrap;}
   .pr-item:hover{color:var(--bone); border-color:var(--line-strong);}
   .pr-item.active{color:#fff; background:var(--amber); border-color:var(--amber);}
-  nav.top .mark{flex:0 0 auto;}
+  nav.top .mark{flex:0 0 auto; position:absolute;}
   nav.top .links{flex:0 0 auto;}
   nav.top .nav-projects{display:flex; gap:4px; align-items:center; justify-content:center; flex:1 1 auto; overflow-x:auto; margin:0 16px; scrollbar-width:none;}
   nav.top .nav-projects::-webkit-scrollbar{display:none;}
@@ -797,6 +761,7 @@
     position:fixed; inset:0; z-index:2000; display:none;
     background:rgba(8,7,6,0.94); align-items:center; justify-content:center;
     padding:108px 28px 40px;
+    width:100%; height:100%; height:100dvh;
   }
   .vid-fs.open{display:flex;}
   .vid-fs-x{
@@ -813,14 +778,36 @@
   }
   .vid-fs-stage{max-width:min(960px,100%); max-height:100%; display:flex; align-items:center; justify-content:center;}
   .vid-fs-stage video{
-    max-width:100%; max-height:calc(100vh - 160px); width:auto; height:auto;
+    max-width:100%; max-height:calc(100dvh - 160px); width:auto; height:auto;
+    object-fit:contain; object-position:center;
     background:#000; border-radius:12px; box-shadow:0 24px 80px rgba(0,0,0,0.5);
+    transition:opacity .18s ease;
   }
-  @media (max-width:720px){
-    .vid-fs{padding:96px 12px 24px;}
-    .vid-fs-x{width:64px; height:64px; font-size:44px; top:14px; right:14px;}
-    .vid-fs-label{top:28px; left:16px; font-size:11px;}
-    .vid-fs-stage video{max-height:calc(100vh - 132px); border-radius:8px;}
+  @media (max-width:920px){
+    .vid-fs{
+      padding:0; background:#000;
+      align-items:stretch; justify-content:stretch;
+    }
+    .vid-fs-x{
+      width:52px; height:52px; font-size:36px;
+      top:max(12px, env(safe-area-inset-top, 0px));
+      right:max(12px, env(safe-area-inset-right, 0px));
+    }
+    .vid-fs-label{
+      top:max(22px, calc(env(safe-area-inset-top, 0px) + 10px));
+      left:16px; font-size:11px;
+      text-shadow:0 1px 10px rgba(0,0,0,0.75);
+    }
+    .vid-fs-stage{
+      position:absolute; inset:0;
+      width:100%; height:100%; max-width:none; max-height:none;
+    }
+    .vid-fs-stage video{
+      position:absolute; inset:0;
+      width:100%; height:100%; max-width:none; max-height:none;
+      object-fit:cover; object-position:center;
+      border-radius:0; box-shadow:none;
+    }
   }
 </style>
 </head>
@@ -845,32 +832,17 @@
   </div>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span><span></span></button>
   <div class="site-menu" id="site-menu" hidden>
-    <a class="menu-top" href="/#built">Architecture &amp; Build</a>
-    <a class="menu-sub" href="/architecture-build">Design. Prototype. Build.</a>
-    <a class="menu-sub" href="/prism/">Prism</a>
-    <a class="menu-top" href="/#industrial">Industrial Design</a>
-    <a class="menu-top" href="/#rooms">Furniture, Lighting &amp; Interiors</a>
     <a class="menu-top" href="/#ai">AI &amp; Web</a>
     <a class="menu-sub" href="/portfolio#web">Web Design</a>
+    <a class="menu-top" href="/#built">Architecture &amp; Build</a>
+    <a class="menu-sub" href="/architecture-build">Design. Prototype. Build.</a>
+    <a class="menu-top" href="/#industrial">Industrial Design</a>
+    <a class="menu-top" href="/#rooms">Furniture, Lighting &amp; Interiors</a>
     <a class="menu-top" href="/#contact">Contact</a>
   </div>
 </nav>
 
 <div class="content">
-
-  <section class="choice" aria-label="What do you want to see?">
-    <p class="choice-q">What do you want to see?</p>
-    <div class="choice-grid">
-      <a class="choice-card" href="#ai">
-        <img src="/oceanis/oceanis-dashboard.png" alt="" />
-        <span class="choice-label">Built with AI</span>
-      </a>
-      <a class="choice-card" href="#built">
-        <img src="/portfolio/img/fusb-a.webp" alt="" />
-        <span class="choice-label">Built in the real world</span>
-      </a>
-    </div>
-  </section>
 
   <!-- HERO -->
   <div class="first-screen">
@@ -884,8 +856,12 @@
         <span class="hero-divider" aria-hidden="true"></span>
         <div class="hero-right">
           <p class="hero-tag">AI-Native Builder</p>
-          <button class="snap-trigger" id="snapTrigger" type="button">60-Second Highlight Reel <span class="play">&#9654;</span></button>
         </div>
+      </div>
+      <div class="hero-pills" aria-label="Jump to work">
+        <a class="snap-trigger choice-card" href="#ai">Built with AI <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+        <a class="snap-trigger choice-card" href="#built">Built in the real world <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+        <button class="snap-trigger" id="snapTrigger" type="button">60-Second Highlight Reel <span class="play">&#9654;</span></button>
       </div>
     </div>
   </section>
@@ -904,22 +880,6 @@
 
   <!-- WORK -->
   <div id="work">
-  <section id="built" class="section wrap">
-    <a class="ab-hero" id="architecture" href="/architecture-build">
-      <span class="ab-hero-copy">
-        <span>Architecture &amp; Build</span>
-        <strong>Architecture &amp; Build</strong>
-        <em>Design. Prototype. Build.</em>
-      </span>
-      <span class="ab-hero-visual">
-        <img src="/portfolio/img/architecture-build/ab-40-finished-interior.webp" width="1080" height="836" alt="Finished Spyglass interior, curved wood ceiling, round glass end, and bed" />
-      </span>
-    </a>
-    <h2 class="work-h" id="industrial">Industrial Design</h2>
-    <div class="built-grid" id="industrialGrid"></div>
-    <h2 class="work-h" id="rooms">Furniture, Lighting &amp; Interiors</h2>
-    <div class="built-grid quiet" id="roomsGrid"></div>
-  </section>
   <section id="ai" class="section wrap">
     <div class="section-title reveal">
       <h2>AI &amp; Web</h2>
@@ -1282,6 +1242,22 @@
     <div class="ai-extra" id="aiExtra"></div>
   </section>
 
+  <section id="built" class="section wrap">
+    <a class="ab-hero" id="architecture" href="/architecture-build">
+      <span class="ab-hero-copy">
+        <span>Architecture &amp; Build</span>
+        <strong>Architecture &amp; Build</strong>
+        <em>Design. Prototype. Build.</em>
+      </span>
+      <span class="ab-hero-visual">
+        <img src="/portfolio/img/architecture-build/ab-40-finished-interior.webp" width="1080" height="836" alt="Finished Spyglass interior, curved wood ceiling, round glass end, and bed" />
+      </span>
+    </a>
+    <h2 class="work-h" id="industrial">Industrial Design</h2>
+    <div class="built-grid" id="industrialGrid"></div>
+    <h2 class="work-h" id="rooms">Furniture, Lighting &amp; Interiors</h2>
+    <div class="built-grid quiet" id="roomsGrid"></div>
+  </section>
   </div>
 
   <!-- CONTACT -->
@@ -1677,6 +1653,7 @@
   var player = shell.querySelector('video');
   var open = false, closing = false, usedFs = false, sawFs = false, iosFs = false;
   var capTimer = null, seq = null, seqI = 0, seqCap = 0;
+  var revealTimer = null;
 
   document.querySelectorAll('.phone-frame').forEach(function(frame){
     if(!frame.querySelector('video')) return;
@@ -1702,6 +1679,26 @@
     });
   }
   function clearCap(){ if(capTimer){ clearTimeout(capTimer); capTimer = null; } player.ontimeupdate = null; player.onended = null; }
+  function fitShell(){
+    if(!open) return;
+    var vv = window.visualViewport;
+    var h = vv ? vv.height : window.innerHeight;
+    var w = vv ? vv.width : window.innerWidth;
+    shell.style.width = w + 'px';
+    shell.style.height = h + 'px';
+    shell.style.top = (vv ? vv.offsetTop : 0) + 'px';
+    shell.style.left = (vv ? vv.offsetLeft : 0) + 'px';
+  }
+  function clearFit(){
+    shell.style.width = '';
+    shell.style.height = '';
+    shell.style.top = '';
+    shell.style.left = '';
+  }
+  function revealPlayer(){
+    if(revealTimer){ clearTimeout(revealTimer); revealTimer = null; }
+    player.style.opacity = '1';
+  }
   function exitNative(){
     var fs = document.fullscreenElement || document.webkitFullscreenElement;
     if(fs){
@@ -1715,6 +1712,8 @@
   function teardown(){
     open = false; closing = false; usedFs = false; sawFs = false; iosFs = false;
     seq = null; clearCap();
+    revealPlayer();
+    clearFit();
     shell.classList.remove('open');
     document.body.style.overflow = '';
     if(window.__lenis && window.__lenis.start){ try{ window.__lenis.start(); }catch(_){} }
@@ -1748,13 +1747,18 @@
     document.body.style.overflow = 'hidden';
     if(window.__lenis && window.__lenis.stop){ try{ window.__lenis.stop(); }catch(_){} }
     open = true; closing = false;
+    fitShell();
   }
   function playSrc(src, cap, onDone){
     clearCap();
     player.muted = false;
     player.loop = false;
+    player.style.opacity = '0';
     player.src = src;
     try{ player.currentTime = 0; }catch(_){}
+    player.addEventListener('loadeddata', revealPlayer, { once: true });
+    if(revealTimer) clearTimeout(revealTimer);
+    revealTimer = setTimeout(revealPlayer, 280);
     var p; try{ p = player.play(); }catch(_){}
     if(p && p.catch) p.catch(function(){});
     if(!cap){
@@ -1813,6 +1817,12 @@
     else if(open && sawFs && !closing) close();
   });
   player.addEventListener('webkitendfullscreen', function(){ if(open) close(); });
+  window.addEventListener('resize', fitShell);
+  window.addEventListener('orientationchange', fitShell);
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', fitShell);
+    window.visualViewport.addEventListener('scroll', fitShell);
+  }
 })();
 </script>
 <script src="/portfolio/work.js"></script>
@@ -1825,7 +1835,8 @@
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
   function homeCard(entry){
     if (entry.image) {
-      var frame = '<span class="built-frame"><img src="'+esc(entry.image)+'" width="'+entry.width+'" height="'+entry.height+'" alt="'+esc(entry.alt)+'" loading="lazy"></span>';
+      var imageCrop = entry.href === "/carbon-bath" ? " crop-carbon-bath" : "";
+      var frame = '<span class="built-frame'+imageCrop+'"><img src="'+esc(entry.image)+'" width="'+entry.width+'" height="'+entry.height+'" alt="'+esc(entry.alt)+'" loading="lazy"></span>';
       var meta = '<span class="built-meta"><span>'+esc(entry.label)+'</span><b>'+esc(entry.title)+'</b><span class="built-line">'+esc(entry.line)+'</span></span>';
       return '<a class="built-card" href="'+esc(entry.href)+'">'+frame+meta+'</a>';
     }
@@ -1842,6 +1853,7 @@
     var card = p.soft ? full : full.replace(/\.webp$/, "-800.webp");
     var cls = p.soft ? ' class="soft"' : "";
     var frameClass = (img[2] * 5 === img[3] * 4) ? " portrait" : "";
+    frameClass += " crop-" + p.id;
     var frame = '<span class="built-frame'+frameClass+'"><img'+cls+' src="'+card+'" width="'+img[2]+'" height="'+img[3]+'" alt="'+esc(img[1])+'" loading="lazy"></span>';
     var label = entry.label || cats[p.category] || "";
     var meta = '<span class="built-meta"><span>'+esc(label)+'</span><b>'+esc(p.title)+'</b><span class="built-line">'+esc(p.line)+'</span></span>';

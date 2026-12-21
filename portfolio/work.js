@@ -258,13 +258,6 @@ window.SITE_INDEX = {
   },
   industrial: [
     {
-      title: "Prism",
-      label: "Architecture",
-      line: "One pavilion. A studio, an apartment, an office, a guest house, or a gallery.",
-      href: "/prism/",
-      placeholder: "Render: exterior, glass wall"
-    },
-    {
       title: "Carbon Bath",
       label: "Product Design",
       line: "A full bathroom designed for overlanding with a Lexus GX550 or Rivian SUV.",
