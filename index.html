@@ -168,56 +168,11 @@
     nav.top .links a:not(.contact-link){display:none;}
   }
 
-  /* Compact jump cards under the highlight reel */
-  .choice-grid{
-    display:grid; grid-template-columns:1fr 1fr; gap:10px;
-    width:min(520px,100%); margin-top:22px;
-  }
-  .choice-card{
-    position:relative; display:flex; align-items:flex-end;
-    min-height:84px; aspect-ratio:16/10;
-    border-radius:12px; overflow:hidden;
-    border:1px solid rgba(26,24,20,0.18);
-    isolation:isolate;
-  }
-  .choice-card:focus-visible{outline:2px solid var(--amber); outline-offset:3px;}
-  .choice-card img{
-    position:absolute; inset:0; width:100%; height:100%;
-    object-fit:cover; object-position:center;
-    transform:scale(1.01);
-    transition:transform .7s cubic-bezier(.2,.7,.2,1);
-  }
-  .choice-card[href="#ai"] img{object-position:62% 32%;}
-  .choice-card[href="#built"] img{object-position:center 42%;}
-  .choice-card::after{
-    content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
-    background:linear-gradient(to top, rgba(8,7,6,0.92) 0%, rgba(8,7,6,0.55) 46%, rgba(8,7,6,0) 78%);
-  }
-  .choice-label{
-    position:relative; z-index:2;
-    padding:10px 10px 9px;
-    color:#F4F0E6;
-    font-family:'Space Grotesk',sans-serif; font-weight:500;
-    font-size:clamp(13px, 3.4vw, 16px); letter-spacing:-0.03em; line-height:1.05;
-    text-shadow:0 2px 12px rgba(0,0,0,0.35);
-  }
-  @media (min-width:860px){
-    .choice-grid{width:min(560px,100%); gap:12px; margin-top:26px;}
-    .choice-card{min-height:108px; aspect-ratio:16/9;}
-    .choice-label{font-size:18px; padding:12px 14px 11px;}
-  }
-  @media (hover:hover){
-    .choice-card:hover img{transform:scale(1.045);}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .choice-card img{transition:none;}
-  }
-
   /* ============ HERO ============ */
-  .hero{padding-top:108px; padding-bottom:30px; position:relative;}
-  .first-screen{min-height:100svh; display:flex; flex-direction:column;}
-  .first-screen .hero{flex:1 1 auto;}
-  .hero-inner{display:grid; grid-template-columns:1fr; gap:48px; width:100%;}
+  .hero{padding-top:108px; padding-bottom:18px; position:relative;}
+  .first-screen{display:flex; flex-direction:column;}
+  .first-screen .hero{flex:0 0 auto;}
+  .hero-inner{display:grid; grid-template-columns:1fr; gap:0; width:100%;}
 
   .hero .eyebrow{
     font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.18em;
@@ -243,9 +198,23 @@
   .hero-divider{align-self:stretch; width:2px; min-height:1.6em; background:var(--line-strong); flex:0 0 auto;}
   .hero-right{display:flex; flex-direction:column; align-items:flex-start; gap:24px;}
   .hero-tag{font-family:'Inter Tight',sans-serif; font-weight:500; font-size:clamp(20px,2.6vw,32px); letter-spacing:-0.02em; line-height:1.12; color:var(--bone); margin:0; white-space:nowrap;}
-  .hero-reel{margin-top:22px;}
+  .hero-pills{
+    display:flex; flex-direction:column; align-items:stretch;
+    gap:10px; width:max-content; max-width:100%; margin-top:18px;
+  }
+  .hero-pills .snap-trigger{
+    width:100%; height:52px; min-height:52px; justify-content:space-between; box-sizing:border-box;
+    text-decoration:none; padding-top:0; padding-bottom:0;
+  }
+  .hero-pills .choice-card{animation:none;}
+  .hero-pills .snap-trigger .jump{
+    display:inline-flex; flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+    border:1px solid var(--amber); color:var(--amber);
+    align-items:center; justify-content:center; font-size:16px; line-height:1;
+  }
+  .hero-pills .snap-trigger .play{padding:0;}
   @media (max-width:820px){
-    .hero-row{flex-direction:column; align-items:flex-start; gap:14px; margin-top:8px;}
+    .hero-row{flex-direction:column; align-items:flex-start; gap:6px; margin-top:4px;}
     .hero-divider{display:none;}
   }
   .hero h1 .row{display:block; overflow:hidden; padding-bottom:0.18em; margin-bottom:-0.18em;}
@@ -259,7 +228,9 @@
   .hero-meta .hero-range strong{color:var(--bone); font-weight:500;}
 
   @media (max-width:720px){
-    .hero{padding-top:88px; padding-bottom:40px;}
+    .hero{padding-top:78px; padding-bottom:10px;}
+    .hero-pills{margin-top:12px; gap:8px;}
+    .hero-pills .snap-trigger{height:46px; min-height:46px;}
     .hero-meta{margin-top:40px;}
   }
 
@@ -302,6 +273,11 @@
 
   /* ============ SECTION KICKER ============ */
   .section{padding-top:120px; padding-bottom:120px; position:relative;}
+  #ai.section{padding-top:48px;}
+  @media (max-width:720px){
+    #ai.section{padding-top:28px;}
+    #ai .section-title{margin-bottom:36px;}
+  }
   #work{padding-top:46px; padding-bottom:0; scroll-margin-top:90px;}
   .modules article.module{scroll-margin-top:96px;}
   .section-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:24px; margin-bottom:64px;}
@@ -724,7 +700,11 @@
   .work-intro{margin:30px 0 0; font-family:'Inter Tight',sans-serif; font-size:clamp(18px,2vw,24px); line-height:1.5; color:var(--bone-dim); max-width:60ch; text-wrap:balance;}
   /* ===== 60-SECOND SNAPSHOT ===== */
   .snap-trigger{margin-top:0; display:inline-flex; align-items:center; gap:14px; white-space:nowrap; background:var(--ink); color:var(--bone); border:1px solid var(--amber); font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:0.07em; text-transform:uppercase; padding:9px 11px 9px 26px; border-radius:40px; cursor:pointer; transition:all .2s ease; animation:ctaPulse 2.4s infinite;}
-  @media (max-width:600px){ .snap-trigger{font-size:11px; letter-spacing:0.04em; padding:8px 9px 8px 20px; gap:11px;} .snap-trigger .play{width:28px; height:28px; font-size:11px;} }
+  @media (max-width:600px){
+    .snap-trigger{font-size:11px; letter-spacing:0.04em; padding:8px 9px 8px 20px; gap:11px;}
+    .snap-trigger .play, .hero-pills .snap-trigger .jump{width:28px; height:28px; font-size:11px;}
+    .hero-pills .snap-trigger .jump{font-size:14px;}
+  }
   .snap-trigger:hover{background:var(--ink-2); color:var(--bone); border-color:var(--amber-bright); transform:translateY(-2px);}
   @keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(176,108,40,0.5);}70%{box-shadow:0 0 0 16px rgba(176,108,40,0);}100%{box-shadow:0 0 0 0 rgba(176,108,40,0);}}
   .snap-trigger .play{display:inline-flex; flex:0 0 auto; width:32px; height:32px; border-radius:50%; background:var(--amber); color:#fff; align-items:center; justify-content:center; font-size:13px; padding:0 0 2px 2px; transition:background .2s;}
@@ -878,18 +858,10 @@
           <p class="hero-tag">AI-Native Builder</p>
         </div>
       </div>
-      <div class="hero-reel">
+      <div class="hero-pills" aria-label="Jump to work">
+        <a class="snap-trigger choice-card" href="#ai">Built with AI <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
+        <a class="snap-trigger choice-card" href="#built">Built in the real world <span class="jump" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></a>
         <button class="snap-trigger" id="snapTrigger" type="button">60-Second Highlight Reel <span class="play">&#9654;</span></button>
-      </div>
-      <div class="choice-grid" aria-label="Jump to work">
-        <a class="choice-card" href="#ai">
-          <img src="/oceanis/oceanis-dashboard.png" alt="" />
-          <span class="choice-label">Built with AI</span>
-        </a>
-        <a class="choice-card" href="#built">
-          <img src="/portfolio/img/fusb-a.webp" alt="" />
-          <span class="choice-label">Built in the real world</span>
-        </a>
       </div>
     </div>
   </section>
